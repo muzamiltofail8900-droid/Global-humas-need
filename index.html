@@ -40,7 +40,7 @@ footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);fon
 <div class="wrap">
 <header>
 <a class="brand" href="./" aria-label="WORLDHUB home"><span class="mark">W</span><span>WORLDHUB</span></a>
-<nav aria-label="Main navigation"><a href="#explore">Explore</a><a href="#globalData">Global Data</a><a href="#quickTools">Tools</a><a href="#workspace">Workspace</a><a href="#about">About</a></nav>
+<nav aria-label="Main navigation"><a href="#explore">Explore</a><a href="#globalData">Global Data</a><a href="#nasaData">NASA Data</a><a href="#quickTools">Tools</a><a href="#workspace">Workspace</a><a href="#about">About</a></nav>
 </header>
 <main>
 <div class="hero">
@@ -82,7 +82,16 @@ footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);fon
 <div class="calcresult" id="calcResult" aria-live="polite">Your result will appear here.<small>Calculations happen in your browser; nothing is uploaded.</small></div>
 </div>
 </section>
-<section id="globalData">
+<section id="nasaData">
+<div class="head"><div><div class="eyebrow">NASA open science</div><h2>NASA Data & Research Hub</h2><p>Explore NASA's public dataset catalogue, science archives, Earth observations, mission research and developer APIs. NASA catalog entries often describe datasets and link to the archive hosting the actual files.</p></div></div>
+<div class="panel">
+<div class="search" style="margin:0;max-width:none"><input id="nasaSearch" type="search" placeholder="Search NASA data areas…" aria-label="Search NASA data areas"><button class="btn" id="clearNasaSearch" type="button">Clear</button></div>
+<div class="filters" id="nasaFilters" aria-label="Filter NASA data areas"></div>
+<p class="status" id="nasaCount" aria-live="polite"></p>
+<div class="grid" id="nasaSources"></div>
+<p class="notice" style="margin-top:14px">Coverage note: this hub connects to NASA's public catalogues and archives; it does not download or mirror every NASA dataset into WORLDHUB. Some archives require separate accounts, specialist software, or access conditions. NASA's API catalogue is not exhaustive.</p>
+</div>
+</section><section id="globalData">
 <div class="head"><div><div class="eyebrow">Connected knowledge</div><h2>Global Data Directory</h2><p>Find trusted public information from international organisations. WORLDHUB links to these sources; it does not copy private databases.</p></div></div>
 <div class="panel">
 <div class="search" style="margin:0;max-width:none"><input id="dataSearch" type="search" placeholder="Search health, education, food, economy…" aria-label="Search global data sources"><button class="btn" id="clearDataSearch" type="button">Clear</button></div>
@@ -147,6 +156,30 @@ $("clearDataSearch").addEventListener("click",()=>{$("dataSearch").value="";data
 
 const $=id=>document.getElementById(id);
 const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nasaSources=[
+{name:"NASA Open Data Catalogue",area:"Master Catalogue",icon:"🛰️",desc:"NASA's public dataset metadata catalogue spanning science, space, aeronautics and agency data.",url:"https://data.nasa.gov/",tags:"all datasets metadata catalogue open data"},
+{name:"Complete NASA Catalogue Metadata (JSON)",area:"Master Catalogue",icon:"🗂️",desc:"NASA's published machine-readable catalogue metadata file. It describes datasets; it is not a download of every underlying data file.",url:"https://data.nasa.gov/data.json",tags:"json metadata full catalogue download"},
+{name:"NASA Open APIs",area:"Developer APIs",icon:"🔌",desc:"Browse NASA's public APIs, documentation and developer key information.",url:"https://api.nasa.gov/",tags:"api developer imagery astronomy earth"},
+{name:"NASA Earthdata Search",area:"Earth & Climate",icon:"🌎",desc:"Discover Earth-observation datasets from NASA's distributed data archives.",url:"https://search.earthdata.nasa.gov/",tags:"earth climate satellite atmosphere ocean land"},
+{name:"NASA Earthdata",area:"Earth & Climate",icon:"🌦️",desc:"NASA Earth science data, tools, documentation and archive access.",url:"https://www.earthdata.nasa.gov/",tags:"earth science climate environment"},
+{name:"NASA GIBS",area:"Earth & Climate",icon:"🗺️",desc:"Global Imagery Browse Services for viewing NASA Earth-observation imagery layers.",url:"https://www.earthdata.nasa.gov/data/tools/gibs",tags:"imagery maps satellite visualization"},
+{name:"Planetary Data System (PDS)",area:"Planets & Missions",icon:"🪐",desc:"NASA's long-term archive for data from planetary science missions and research.",url:"https://pds.nasa.gov/",tags:"mars moon planets spacecraft mission"},
+{name:"NASA Science Data",area:"Science Archives",icon:"🔭",desc:"Explore data and resources across NASA science disciplines and missions.",url:"https://science.nasa.gov/data/",tags:"science astrophysics heliophysics planetary earth"},
+{name:"NASA Technical Reports Server",area:"Research & Publications",icon:"📚",desc:"Search NASA technical reports, publications and aerospace research records.",url:"https://ntrs.nasa.gov/",tags:"technical reports research publications papers"},
+{name:"NASA Open Science Data Repository",area:"Life & Space Biology",icon:"🧬",desc:"Research datasets on biological responses to spaceflight and related life sciences.",url:"https://osdr.nasa.gov/",tags:"biology life science spaceflight gene lab"},
+{name:"NASA Open Source Code",area:"Developer APIs",icon:"💻",desc:"Discover publicly released NASA software and open-source code projects.",url:"https://code.nasa.gov/",tags:"code software github open source"}
+];
+let nasaArea="All",nasaQuery="";
+function renderNasaSources(){
+ const areas=["All",...new Set(nasaSources.map(x=>x.area))];
+ $("nasaFilters").innerHTML=areas.map(a=>'<button class="chip" type="button" data-nasa-area="'+escapeHTML(a)+'" aria-pressed="'+(nasaArea===a)+'">'+escapeHTML(a)+'</button>').join("");
+ const rows=nasaSources.filter(x=>(nasaArea==="All"||x.area===nasaArea)&&(x.name+" "+x.area+" "+x.desc+" "+x.tags).toLowerCase().includes(nasaQuery));
+ $("nasaSources").innerHTML=rows.length?rows.map(x=>'<article class="tile"><div class="emoji" aria-hidden="true">'+x.icon+'</div><h3>'+escapeHTML(x.name)+'</h3><p>'+escapeHTML(x.desc)+'</p><p style="margin-top:12px"><a class="btn secondary small" href="'+x.url+'" target="_blank" rel="noopener noreferrer">Open NASA resource ↗</a></p></article>').join(""):'<div class="empty">No NASA resources match this search.</div>';
+ $("nasaCount").textContent=rows.length+" NASA resource"+(rows.length===1?"":"s")+" shown · Official NASA destinations";
+}
+$("nasaFilters").addEventListener("click",e=>{const b=e.target.closest("[data-nasa-area]");if(!b)return;nasaArea=b.dataset.nasaArea;renderNasaSources()});
+$("nasaSearch").addEventListener("input",e=>{nasaQuery=e.target.value.trim().toLowerCase();renderNasaSources()});
+$("clearNasaSearch").addEventListener("click",()=>{$("nasaSearch").value="";nasaQuery="";nasaArea="All";renderNasaSources()});
 function calculatePercentage(){const amount=Number($("calcAmount").value),percent=Number($("calcPercent").value),mode=$("calcMode").value;if($("calcAmount").value.trim()===""||$("calcPercent").value.trim()===""||!Number.isFinite(amount)||!Number.isFinite(percent)||amount<0||percent<0){$("calcResult").textContent="Please enter valid non-negative numbers.";return}const part=amount*percent/100;const result=mode==="add"?amount+part:mode==="subtract"?amount-part:part;$("calcResult").innerHTML=escapeHTML(result.toLocaleString(undefined,{maximumFractionDigits:6}))+'<small>'+(mode==="of"?"Percentage amount":mode==="add"?"Amount including percentage":"Amount after percentage deduction")+'</small>'}
 $("calculatePercent").addEventListener("click",calculatePercentage);
 function loadData(){try{const raw=localStorage.getItem("worldhub_demo_v2");if(!raw)return;const parsed=JSON.parse(raw);for(const key of Object.keys(db)){if(Array.isArray(parsed[key]))db[key]=parsed[key].filter(x=>x&&typeof x==="object").slice(0,200)}}catch{db={business:[],market:[],people:[]};$("saveStatus").textContent="Saved demo data could not be read; a fresh local workspace is ready."}}
@@ -160,7 +193,7 @@ $("searchInput").addEventListener("input",e=>{query=e.target.value.trim().toLowe
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===b.dataset.view))}));
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addRecord(b.dataset.add)));
 document.querySelector("#workspace").addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;const kind=b.dataset.delete,index=Number(b.dataset.index);if(!Number.isInteger(index)||!db[kind])return;db[kind].splice(index,1);if(persist()){renderRecords();$("saveStatus").textContent="Local note deleted."}});
-$("year").textContent=String(new Date().getFullYear());loadData();renderCategories();renderRecords();renderGlobalSources();
+$("year").textContent=String(new Date().getFullYear());loadData();renderCategories();renderRecords();renderGlobalSources();renderNasaSources();
 
 const SUPABASE_URL="https://fhwtjzvlnusexvuqbcek.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_L3vtaKwrkn3s2b-CVCc8dA_KsB8cTA_";
