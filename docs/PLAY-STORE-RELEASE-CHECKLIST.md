@@ -13,11 +13,12 @@
 ## Required before production upload
 
 - [ ] Install the debug APK on supported physical Android devices and test first launch, navigation, sign-in, sign-out, network loss/recovery, external links, and back navigation.
-- [ ] Test Supabase sign-up, email verification, sign-in, session expiry, profile changes, listing creation, moderation, messaging, saved listings, and report flows using dedicated test accounts.
+- [ ] Test Supabase sign-up, email verification, sign-in, session expiry, profile changes, listing creation, moderation, messaging, saved listings, report flows, and account deletion using dedicated test accounts.
 - [ ] Review all data collection and third-party network calls. Complete the Play Console Data safety form accurately; do not infer answers from this checklist.
 - [ ] Publish a real, accessible privacy policy that identifies the operator, collected data, purposes, retention/deletion practices, third-party processors, and contact route. The policy must match the shipped app and backend configuration.
 - [ ] Provide working support/contact details and complete store listing assets, app description, screenshots, and content rating.
 - [ ] Complete Play Console app-access instructions for any gated features and provide reviewer-safe test credentials through Play Console's secure mechanism only, if required.
+- [x] Implement self-service account deletion with fresh password re-authentication and server-side cleanup of user-owned profiles, listings, saved items, reports and messages. The endpoint is deployed as `worldhub-delete-account` v1. End-to-end deletion testing remains required before release.
 - [ ] Confirm target audience, age suitability, ads declaration, permissions, account deletion requirements, and all other Play Console declarations against actual product behavior and current Google policies.
 - [ ] Configure a production upload key using a secure, adult-managed process. Never commit the keystore or passwords. The current CI artifact is not confirmed to be signed with a production upload key.
 - [ ] Build and verify the production-signed AAB, record its SHA-256 digest, and retain a protected backup of the signing material.
