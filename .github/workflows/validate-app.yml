@@ -21,7 +21,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Validate manifest and required PWA files
         run: |
           python - <<'PY'
@@ -47,7 +47,6 @@ jobs:
                   self.ids = set()
                   self.title = False
                   self.manifest = False
-                  self.scripts = 0
               def handle_starttag(self, tag, attrs):
                   a = dict(attrs)
                   if "id" in a:
@@ -56,7 +55,6 @@ jobs:
                       self.ids.add(a["id"])
                   if tag == "title": self.title = True
                   if tag == "link" and a.get("rel") == "manifest": self.manifest = True
-                  if tag == "script": self.scripts += 1
 
           html = Path("index.html").read_text()
           parser = Checker()
