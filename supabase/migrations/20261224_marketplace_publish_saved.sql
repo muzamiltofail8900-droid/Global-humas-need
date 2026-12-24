@@ -2,11 +2,9 @@
 create unique index if not exists saved_items_user_listing_uidx
   on public.saved_items(user_id, listing_id);
 
+-- Remove the obsolete direct-publish policy. The active moderation policy
+-- permits owners to move drafts only to pending_review; admins approve them.
 drop policy if exists "Users can publish own draft listings" on public.listings;
-create policy "Users can publish own draft listings"
-  on public.listings for update to authenticated
-  using (owner_id = auth.uid() and status = 'draft')
-  with check (owner_id = auth.uid() and status = 'active');
 
 create index if not exists listings_public_created_idx
   on public.listings(status, created_at desc);
