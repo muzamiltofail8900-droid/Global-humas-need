@@ -22,7 +22,7 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 - Local business and contact notes stored in the current browser.
 - Supabase email/password sign-up, sign-in, sign-out, and secure self-service account deletion with fresh password verification and server-side cleanup of associated cloud records.
 - Private listing drafts, moderation queue and admin approval/rejection using trusted `app_metadata.role = admin`.
-- Private member messaging and community report review, protected by row-level security.
+- Private member messaging and community report review, protected by row-level security; listing reports use an in-page form designed to work in mobile browsers and Android WebView.
 - NASA Astronomy Picture of the Day and Near-Earth Object summaries through NASA's public API.
 - World Bank GDP and population indicators and a selected historical-indicator explorer.
 - Basic offline shell caching and PWA installation prompt support.
@@ -39,7 +39,7 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 
 ## Deployment
 
-The deployment workflow is `.github/workflows/deploy-pages.yml`. Latest recorded successful deployment:
+The deployment workflow is `.github/workflows/deploy-pages.yml`. It now checks inline JavaScript syntax before publishing the site. Latest recorded successful deployment:
 - [Website deployment run 51539145255](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51539145255)
 - [Android APK/AAB build run 51539080549](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51539080549)
 - [ZIP archive validation run 51539145324](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51539145324)
