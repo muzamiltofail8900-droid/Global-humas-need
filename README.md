@@ -20,7 +20,7 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 
 - Responsive dashboard and category search/filter.
 - Local business and contact notes stored in the current browser.
-- Supabase email/password sign-up, sign-in and sign-out.
+- Supabase email/password sign-up, sign-in, sign-out, and secure self-service account deletion with fresh password verification and server-side cleanup of associated cloud records.
 - Private listing drafts, moderation queue and admin approval/rejection using trusted `app_metadata.role = admin`.
 - Private member messaging and community report review, protected by row-level security.
 - NASA Astronomy Picture of the Day and Near-Earth Object summaries through NASA's public API.
@@ -35,7 +35,7 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 - The historical-data explorer queries selected World Bank series on demand; it is not a complete mirrored global database.
 - The Android debug APK is for testing and uses a debug signing certificate. It is not a signed production APK. The release AAB build output has not been signed with a production upload key or submitted to Google Play. Physical-device installation and acceptance testing remain outstanding.
 - There is no live payment collection, subscription billing, or payout integration. The separate payment sandbox only simulates order states locally and never moves money. No income or earnings are promised.
-- Public launch requires privacy, abuse-reporting, moderation, reliability and security review. Do not enter passwords, identity numbers, bank details, card details, PINs or OTPs into demo fields.
+- Public launch requires a complete privacy policy, support contact, abuse-reporting, moderation, reliability and security review. Account deletion is implemented but still needs end-to-end testing with a dedicated test account. Device-only notes remain on the device and are not deleted with the cloud account. Do not enter passwords, identity numbers, bank details, card details, PINs or OTPs into demo fields.
 
 ## Deployment
 
@@ -63,3 +63,12 @@ The workflow `.github/workflows/build-android.yml` runs `assembleDebug bundleRel
 ## Security
 
 Never commit passwords, API keys, service-role keys, payment secrets, bank-card details, PINs or OTPs. Real payment processing requires a regulated provider integration, server-side verification, compliance review and secure merchant configuration.
+
+
+### Account deletion endpoint
+
+- Function: `worldhub-delete-account` (active, version 1).
+- Endpoint: `https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-delete-account`.
+- Requires a freshly re-authenticated user session (last sign-in within five minutes), and performs server-side cleanup before deleting the authenticated user.
+- Never expose the service-role key in the browser. The endpoint validates the caller's bearer token and uses the server-side secret only inside the Edge Function.
+- Account deletion is irreversible. Test only with dedicated test accounts. The app does not delete device-only local notes.
