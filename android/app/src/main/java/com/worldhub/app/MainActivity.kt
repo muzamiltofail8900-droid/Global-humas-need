@@ -11,7 +11,7 @@ import android.view.KeyEvent
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
-    private val homeUrl = "https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/"
+    private val homeUrl = "https://muzamiltofail8900-droid.github.io/Global-humas-need/"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,7 +24,7 @@ class MainActivity : Activity() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
                 val host = uri.host ?: return true
-                if (uri.scheme == "https" && (host == "fhwtjzvlnusexvuqbcek.supabase.co")) {
+                if (uri.scheme == "https" && (host == "muzamiltofail8900-droid.github.io" || host == "fhwtjzvlnusexvuqbcek.supabase.co")) {
                     return false
                 }
                 if (uri.scheme == "https" || uri.scheme == "mailto" || uri.scheme == "tel") {
