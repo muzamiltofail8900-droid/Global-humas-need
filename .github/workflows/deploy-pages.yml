@@ -1,3 +1,4 @@
+# WORLDHUB Pages deployment workflow
 name: Deploy WORLDHUB to GitHub Pages
 
 on:
