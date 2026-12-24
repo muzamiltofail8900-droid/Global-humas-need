@@ -17,40 +17,67 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - name: Extract uploaded archives
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Inspect uploaded archives safely
         run: |
           python - <<'PY'
-          from pathlib import Path
+          from pathlib import Path, PurePosixPath
           from zipfile import ZipFile, BadZipFile
           import json
-          out = Path("inspection")
-          out.mkdir()
+
           names = ["WORLDHUB-starter.zip", "WORLDHUB-starter (1).zip",
                    "worldhub_installable_pwa.zip", "Global-humas-need-main.zip"]
           report = []
+          max_files = 10000
+          max_uncompressed = 250 * 1024 * 1024
+          max_member = 100 * 1024 * 1024
+
           for name in names:
               src = Path(name)
               if not src.exists():
                   continue
-              target = out / src.stem.replace(" ", "_").replace("(", "").replace(")", "")
-              target.mkdir(parents=True, exist_ok=True)
               try:
-                  with ZipFile(src) as z:
-                      bad = z.testzip()
-                      if bad: raise RuntimeError(f"corrupt member: {bad}")
-                      z.extractall(target)
-                      report.append({"archive": name, "status": "valid", "files": z.namelist()})
+                  with ZipFile(src) as archive:
+                      infos = archive.infolist()
+                      if len(infos) > max_files:
+                          raise RuntimeError("archive contains too many entries")
+                      total = sum(item.file_size for item in infos)
+                      if total > max_uncompressed:
+                          raise RuntimeError("uncompressed archive exceeds size limit")
+                      listing = []
+                      for item in infos:
+                          path = PurePosixPath(item.filename)
+                          if path.is_absolute() or ".." in path.parts:
+                              raise RuntimeError(f"unsafe archive path: {item.filename}")
+                          if item.file_size > max_member:
+                              raise RuntimeError(f"archive member exceeds size limit: {item.filename}")
+                          if item.flag_bits & 0x1:
+                              raise RuntimeError(f"encrypted archive member: {item.filename}")
+                          listing.append(item.filename)
+                      bad = archive.testzip()
+                      if bad:
+                          raise RuntimeError(f"corrupt archive member: {bad}")
+                      report.append({"archive": name, "status": "valid", "entries": len(infos),
+                                     "uncompressed_bytes": total, "files": listing})
               except BadZipFile:
                   report.append({"archive": name, "status": "invalid zip"})
-          (out / "archive-report.json").write_text(json.dumps(report, indent=2))
+              except RuntimeError as error:
+                  report.append({"archive": name, "status": "rejected", "reason": str(error)})
+
+          Path("archive-report.json").write_text(json.dumps(report, indent=2))
           print(json.dumps(report, indent=2))
+          if any(item["status"] != "valid" for item in report):
+              raise SystemExit("One or more uploaded archives failed inspection")
+          if not report:
+              raise SystemExit("No configured archive files were found")
           PY
-      - name: Upload extracted source for review
+      - name: Upload inspection report
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: worldhub-source-inspection
-          path: inspection/
+          path: archive-report.json
           if-no-files-found: error
           retention-days: 7
