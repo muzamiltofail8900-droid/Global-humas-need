@@ -26,7 +26,8 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 - NASA Astronomy Picture of the Day and Near-Earth Object summaries through NASA's public API.
 - World Bank GDP and population indicators and a selected historical-indicator explorer.
 - Basic offline shell caching and PWA installation prompt support.
-- WORLDHUB Enterprise Suite starter: editable browser-based spreadsheet with common range formulas and CSV export; local inventory manager; local sales/order register; official SAP, Odoo, ERPNext, Microsoft Excel and Google Sheets product links.
+- WORLDHUB Enterprise Suite starter: editable browser-based spreadsheet with common range formulas and CSV export; local inventory manager; local sales/order register; double-entry journal voucher and trial balance; official SAP, Odoo, ERPNext, Microsoft Excel and Google Sheets product links.
+- WORLDHUB Operations Center (`operations.html`): local CRM contact register, invoice/receivables register, expense register with totals, HR attendance register, project task board, pricing/margin calculator, CSV exports and JSON backup/restore.
 - GitHub Actions workflows for Pages deployment, Android builds and archive/app validation.
 
 ## Important limitations — not production complete
@@ -35,7 +36,7 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 - Business and contact notes remain local to each browser; this is not a verified business directory.
 - The historical-data explorer queries selected World Bank series on demand; it is not a complete mirrored global database.
 - The Android debug APK is for testing and uses a debug signing certificate. It is not a signed production APK. The release AAB build output has not been signed with a production upload key or submitted to Google Play. Physical-device installation and acceptance testing remain outstanding.
-- The spreadsheet and ERP starter modules currently store data only in the current browser/device. They are not yet cloud-synchronised and are not a replacement for SAP, Microsoft Excel desktop, accounting software, or a production ERP. AI provider connectivity and external ERP OAuth/API integrations are not yet implemented.
+- Spreadsheet, ERP starter and Operations Center records currently store data only in the current browser/device. They are not yet cloud-synchronised or multi-user. Invoice and expense registers do not automatically post to the general ledger, reconcile bank statements, calculate tax, run payroll or move money. These modules are starter tools, not a replacement for SAP, Microsoft Excel desktop or a production ERP. AI provider connectivity and external ERP OAuth/API integrations are not yet implemented.
 - There is no live payment collection, subscription billing, or payout integration. The separate payment sandbox only simulates order states locally and never moves money. No income or earnings are promised.
 - Public launch requires a complete privacy policy, support contact, abuse-reporting, moderation, reliability and security review. Account deletion is implemented but still needs end-to-end testing with a dedicated test account. Device-only notes remain on the device and are not deleted with the cloud account. Do not enter passwords, identity numbers, bank details, card details, PINs or OTPs into demo fields.
 
