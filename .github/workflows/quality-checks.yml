@@ -31,7 +31,7 @@ jobs:
           python - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
-          import sys
+          import re, sys
 
           source = Path("index.html").read_text(encoding="utf-8")
           class Audit(HTMLParser):
