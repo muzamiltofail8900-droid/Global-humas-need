@@ -55,7 +55,7 @@ footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);fon
 <div class="head"><div><div class="eyebrow">Secure account</div><h2>WORLDHUB account</h2><p>Create an account or sign in to save listing drafts to your cloud database.</p></div></div>
 <div class="panel">
 <div class="formgrid"><input class="field" id="authName" autocomplete="name" placeholder="Display name (for sign up)"><input class="field" id="authEmail" type="email" autocomplete="email" placeholder="Email address"><input class="field" id="authPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
-<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn small" id="signUpBtn" type="button">Create account</button><button class="btn secondary small" id="signInBtn" type="button">Sign in</button><button class="btn secondary small" id="signOutBtn" type="button" hidden>Sign out</button><button class="btn secondary small" id="deleteAccountBtn" type="button" hidden>Delete account</button></div><p class="status" id="deleteAccountNote">Account deletion permanently removes your cloud profile, listings, saved items, reports and messages. Device-only notes are not included.</p>
+<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn small" id="signUpBtn" type="button">Create account</button><button class="btn secondary small" id="signInBtn" type="button">Sign in</button><button class="btn secondary small" id="signOutBtn" type="button" hidden>Sign out</button><button class="btn secondary small" id="deleteAccountBtn" type="button" hidden>Delete account</button></div><div class="panel" id="deleteAccountPanel" hidden style="margin-top:14px"><strong>Confirm permanent account deletion</strong><p class="status">This permanently deletes your cloud profile, listings, saved items, reports and messages. Device-only notes on this browser are not included. Re-enter your password and type DELETE to confirm.</p><div class="formgrid"><input class="field" id="deleteAccountPassword" type="password" autocomplete="current-password" placeholder="Current account password"><input class="field" id="deleteAccountConfirm" autocomplete="off" placeholder="Type DELETE to confirm"></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px"><button class="btn secondary small" id="cancelDeleteAccount" type="button">Cancel</button><button class="btn small" id="confirmDeleteAccount" type="button">Permanently delete account</button></div></div><p class="status" id="deleteAccountNote">Account deletion is irreversible. Device-only notes are not included.</p>
 <p class="status" id="authStatus" aria-live="polite">Connecting to secure account service…</p>
 <p class="status" id="authUser" aria-live="polite"></p>
 </div>
@@ -446,14 +446,18 @@ loadWorldBankLiveData();
 $("signUpBtn").addEventListener("click",async()=>{if(!cloudClient)return setAuthMessage("Account service is not ready.");const email=$("authEmail").value.trim(),password=$("authPassword").value,display_name=$("authName").value.trim();if(!email||password.length<8)return setAuthMessage("Enter a valid email and a password with at least 8 characters.");const {error}=await cloudClient.auth.signUp({email,password,options:{data:{display_name},emailRedirectTo:location.href.split("#")[0]}});setAuthMessage(error?"Sign-up failed: "+error.message:"Account request submitted. Check your email for a confirmation link if email confirmation is enabled.")});
 $("signInBtn").addEventListener("click",async()=>{if(!cloudClient)return setAuthMessage("Account service is not ready.");const {error}=await cloudClient.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});setAuthMessage(error?"Sign-in failed: "+error.message:"Signed in successfully.");if(!error)await refreshAuth()});
 $("signOutBtn").addEventListener("click",async()=>{const {error}=await cloudClient.auth.signOut();setAuthMessage(error?"Sign-out failed: "+error.message:"Signed out.");if(!error)await refreshAuth()});
-$("deleteAccountBtn").addEventListener("click",async()=>{
+$("deleteAccountBtn").addEventListener("click",()=>{$("deleteAccountPanel").hidden=false;$("deleteAccountPassword").focus()});
+$("cancelDeleteAccount").addEventListener("click",()=>{$("deleteAccountPanel").hidden=true;$("deleteAccountPassword").value="";$("deleteAccountConfirm").value=""});
+$("confirmDeleteAccount").addEventListener("click",async()=>{
  if(!cloudClient||!currentUser)return setAuthMessage("Sign in before requesting account deletion.");
+ if($("deleteAccountConfirm").value.trim()!=="DELETE")return setAuthMessage("Type DELETE exactly to confirm account deletion.");
+ const password=$("deleteAccountPassword").value;
+ if(!password)return setAuthMessage("Enter your current password to verify your identity.");
  const email=currentUser.email||"";
- if(prompt("This permanently deletes your WORLDHUB cloud account and associated app data. Type DELETE to continue:")!=="DELETE")return setAuthMessage("Account deletion cancelled.");
- const password=prompt("Re-enter your account password to verify your identity. This is sent only to Supabase Auth.");
- if(!password)return setAuthMessage("Account deletion cancelled.");
+ $("confirmDeleteAccount").disabled=true;
+ setAuthMessage("Verifying your password…");
  const {data,error}=await cloudClient.auth.signInWithPassword({email,password});
- if(error||!data?.session?.access_token)return setAuthMessage("Identity verification failed. Your account was not deleted.");
+ if(error||!data?.session?.access_token){$("confirmDeleteAccount").disabled=false;return setAuthMessage("Identity verification failed. Your account was not deleted.");}
  setAuthMessage("Identity verified. Processing account deletion…");
  try{
   const response=await fetch(SUPABASE_URL+"/functions/v1/worldhub-delete-account",{
@@ -462,12 +466,16 @@ $("deleteAccountBtn").addEventListener("click",async()=>{
    body:"{}"
   });
   const result=await response.json().catch(()=>({}));
-  if(!response.ok||!result.success)return setAuthMessage(result.error||"Account deletion could not be completed. Contact support.");
+  if(!response.ok||!result.success){$("confirmDeleteAccount").disabled=false;return setAuthMessage(result.error||"Account deletion could not be completed. Contact support.");}
   await cloudClient.auth.signOut({scope:"local"});
   currentUser=null;
+  $("deleteAccountPanel").hidden=true;
+  $("deleteAccountPassword").value="";
+  $("deleteAccountConfirm").value="";
   await refreshAuth();
   setAuthMessage("Your WORLDHUB account and associated cloud data were deleted. Device-only notes remain on this browser.");
  }catch(error){
+  $("confirmDeleteAccount").disabled=false;
   setAuthMessage("Account deletion request failed. Your account may still be active; contact support before retrying.");
  }
 });
