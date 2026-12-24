@@ -12,6 +12,8 @@ import android.content.Intent
 import android.content.ActivityNotFoundException
 import android.net.Uri
 import android.view.KeyEvent
+import android.view.Gravity
+import android.widget.TextView
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
@@ -26,7 +28,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        try {
         webView = WebView(this)
         webView.settings.apply {
             javaScriptEnabled = true
@@ -87,6 +89,20 @@ class MainActivity : Activity() {
         } else {
             loadHomeUrl(0)
         }
+        } catch (error: Exception) {
+            // Keep the launcher activity alive if Android's WebView provider fails to initialize.
+            showStartupError()
+        }
+    }
+
+    private fun showStartupError() {
+        val message = TextView(this).apply {
+            text = "WORLDHUB could not start its web component. Please update Android System WebView or Chrome, then reopen the app."
+            textSize = 16f
+            gravity = Gravity.CENTER
+            setPadding(32, 32, 32, 32)
+        }
+        setContentView(message)
     }
 
     private fun routeUrl(uri: Uri): Boolean {
