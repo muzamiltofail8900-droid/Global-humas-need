@@ -56,6 +56,12 @@ jobs:
           test -s android/app/build/outputs/bundle/release/app-release.aab
           unzip -t android/app/build/outputs/apk/debug/app-debug.apk
           unzip -t android/app/build/outputs/bundle/release/app-release.aab
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs android/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -v 4 android/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging android/app/build/outputs/apk/debug/app-debug.apk | tee /tmp/worldhub-apk-badging.txt
+          grep -F "package: name='com.worldhub.app.fresh'" /tmp/worldhub-apk-badging.txt
+          grep -F "sdkVersion:'23'" /tmp/worldhub-apk-badging.txt
+          grep -F "targetSdkVersion:'35'" /tmp/worldhub-apk-badging.txt
           ls -lh android/app/build/outputs/apk/debug/app-debug.apk
           ls -lh android/app/build/outputs/bundle/release/app-release.aab
 
