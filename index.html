@@ -273,7 +273,7 @@ async function loadHistoricalData(){
  const status=$("historyStatus"),host=$("historyResults"),indicator=$("historyIndicator").value;
  const country=$("historyCountry").value.trim().toUpperCase()||"ALL",years=$("historyYears").value.trim();
  if(!/^(ALL|[A-Z]{3})$/.test(country)){status.textContent="Enter ALL or a three-letter country code.";return}
- if(!/^\\d{4}:\\d{4}$/.test(years)){status.textContent="Enter a year range like 2000:2024.";return}
+ if(!/^\d{4}:\d{4}$/.test(years)){status.textContent="Enter a year range like 2000:2024.";return}
  const [from,to]=years.split(":").map(Number);
  if(from<1960||to>new Date().getFullYear()||from>to||to-from>100){status.textContent="Use years from 1960 to the current year, with a maximum 100-year range.";return}
  status.textContent="Loading World Bank historical observations…";host.innerHTML="";
