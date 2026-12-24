@@ -1,0 +1,38 @@
+# WORLDHUB Pages recovery workflow
+name: WORLDHUB Pages Recovery
+
+on:
+  workflow_dispatch:
+
+# Use a unique group for every run so an older queued run cannot block recovery.
+concurrency:
+  group: worldhub-pages-recovery-${{ github.run_id }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    name: Build and deploy WORLDHUB website
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
