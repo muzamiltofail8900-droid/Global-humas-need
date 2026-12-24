@@ -169,6 +169,10 @@ footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);fon
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 <script>
 "use strict";
+const $=id=>document.getElementById(id);
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function safeExternalURL(value){try{const url=new URL(String(value??""));return url.protocol==="https:"?escapeHTML(url.href):"#"}catch{return "#"}}
+
 const categories=[
 {name:"Business & Services",cat:"Business",icon:"🏢",desc:"Explore business resources and everyday services."},
 {name:"Learning & Education",cat:"Learning",icon:"📚",desc:"Discover learning resources and skills."},
@@ -198,9 +202,6 @@ $("dataFilters").addEventListener("click",e=>{const b=e.target.closest("[data-da
 $("dataSearch").addEventListener("input",e=>{dataQuery=e.target.value.trim().toLowerCase();renderGlobalSources()});
 $("clearDataSearch").addEventListener("click",()=>{$("dataSearch").value="";dataQuery="";dataArea="All";renderGlobalSources()});
 
-const $=id=>document.getElementById(id);
-const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function safeExternalURL(value){try{const url=new URL(String(value??""));return url.protocol==="https:"?escapeHTML(url.href):"#"}catch{return "#"}}
 let nasaSources=[
 {name:"NASA Open Data Catalogue",area:"Master Catalogue",icon:"🛰️",desc:"NASA's public dataset metadata catalogue spanning science, space, aeronautics and agency data.",url:"https://data.nasa.gov/",tags:"all datasets metadata catalogue open data"},
 {name:"Complete NASA Catalogue Metadata (JSON)",area:"Master Catalogue",icon:"🗂️",desc:"NASA's published machine-readable catalogue metadata file. It describes datasets; it is not a download of every underlying data file.",url:"https://data.nasa.gov/data.json",tags:"json metadata full catalogue download"},
