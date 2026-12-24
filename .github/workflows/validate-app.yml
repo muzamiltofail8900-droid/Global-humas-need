@@ -77,7 +77,7 @@ jobs:
               raise SystemExit("No Supabase migrations found")
           for path in migrations:
               sql = path.read_text()
-              if re.search(r'create\\s+policy\\s+"Users can publish own draft listings"', sql, re.I):
+              if re.search(r'create\s+policy\s+"Users can publish own draft listings"', sql, re.I):
                   raise SystemExit(f"Unsafe direct-publish policy found in {path}")
           print(f"PASS: checked {len(migrations)} migration file(s); no direct-publish bypass")
           PY
