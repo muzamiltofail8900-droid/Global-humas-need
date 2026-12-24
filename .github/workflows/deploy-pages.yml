@@ -2,14 +2,8 @@ name: Deploy WORLDHUB to GitHub Pages
 
 on:
   push:
-    branches: [main]
-    paths:
-      - "index.html"
-      - "manifest.webmanifest"
-      - "sw.js"
-      - "icon.svg"
-      - ".nojekyll"
-      - ".github/workflows/deploy-pages.yml"
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
