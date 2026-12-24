@@ -19,6 +19,7 @@ WORLDHUB is a local-first web/PWA prototype for exploring business, learning, ca
 - Private member messaging using optional public usernames; message rows are protected by row-level security.
 - Live NASA Astronomy Picture of the Day and Near-Earth Object summaries using NASA's public API.
 - Live World Bank GDP and population indicators for Pakistan and the world.
+- World Bank historical-data explorer for selected global indicators, country codes and year ranges (live API queries; not a complete mirrored archive).
 - Local note deletion.
 - Basic offline shell caching and PWA installation prompt support.
 - GitHub Actions archive and app validation workflows.
@@ -42,4 +43,4 @@ Never commit passwords, API keys, service-role keys, payment secrets, bank-card 
 
 ## Current hosted build
 
-The active Supabase Edge Function is `worldhub-web` (Version 10): https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/ . NASA and World Bank feeds are fetched from their public APIs at page load and are not mirrored as a complete historical dataset. Supabase security, performance and health checks completed; eight informational unused-index notices remain because the application tables have little or no activity. The GitHub Pages deployment runs are currently queued, so use the active Supabase-hosted URL above as the available HTTPS website while Pages deployment is unresolved. The GitHub repository's `main` branch and the hosted Edge Function HTML were checked and match exactly (53,848 characters); the Edge Function is ACTIVE. Real payment processing and payouts are not configured; do not enter bank-card details or payment credentials into this prototype.
+The active Supabase Edge Function is `worldhub-web` (Version 12): https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/ . NASA and World Bank feeds are fetched from their public APIs at page load. The historical-data explorer queries selected World Bank country/indicator time series on demand; this is not a complete mirrored historical database. Supabase security, performance and health checks completed; eight informational unused-index notices remain because the application tables have little or no activity. The GitHub Pages deployment runs are currently queued, so use the active Supabase-hosted URL above as the available HTTPS website while Pages deployment is unresolved. The GitHub repository's `main` branch and the hosted Edge Function HTML were checked and match exactly (53,848 characters); the Edge Function is ACTIVE. Real payment processing and payouts are not configured; do not enter bank-card details or payment credentials into this prototype.
