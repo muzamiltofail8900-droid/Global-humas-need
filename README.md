@@ -6,7 +6,7 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 
 - GitHub Pages: https://muzamiltofail8900-droid.github.io/Global-humas-need/
 - Supabase-hosted fallback: https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/
-- Latest recorded GitHub Pages deployment completed successfully on 2026-12-24 (run 51539145255).
+- Latest recorded GitHub Pages deployment completed successfully on 2026-12-24 (run 51542401901).
 
 ## Open and install
 
@@ -40,9 +40,9 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 ## Deployment
 
 The deployment workflow is `.github/workflows/deploy-pages.yml`. It now checks inline JavaScript syntax before publishing the site. Latest recorded successful deployment:
-- [Website deployment run 51539145255](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51539145255)
+- [Website deployment run 51542401901](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51542401901)
 - [Android APK/AAB build run 51539080549](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51539080549)
-- [ZIP archive validation run 51539145324](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51539145324)
+- [ZIP archive validation run 51542451295](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51542451295)
 
 These successful CI runs verify the recorded build/deployment tasks only. They do not replace physical-device testing, dedicated test-account testing, production signing, privacy-policy approval or Google Play review.
 
