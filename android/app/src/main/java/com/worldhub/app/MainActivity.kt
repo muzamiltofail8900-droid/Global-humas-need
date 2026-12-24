@@ -24,7 +24,7 @@ class MainActivity : Activity() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
                 val host = uri.host ?: return true
-                if (uri.scheme == "https" && (host == "fhwtjzvlnusexvuqbcek.supabase.co" || host.endsWith(".supabase.co"))) {
+                if (uri.scheme == "https" && (host == "fhwtjzvlnusexvuqbcek.supabase.co")) {
                     return false
                 }
                 if (uri.scheme == "https" || uri.scheme == "mailto" || uri.scheme == "tel") {
