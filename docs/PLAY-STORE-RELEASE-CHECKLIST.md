@@ -13,7 +13,7 @@
 - Community listing reports now use a mobile-safe in-page form instead of a browser prompt. Automated syntax/structure checks passed; actual report submission still requires end-to-end testing with a dedicated test account.
 - Supabase Security Advisor: no findings at last check (24 December 2026).
 - Supabase Health Advisor: no findings at last check (24 December 2026).
-- Supabase Performance Advisor: 8 informational unused-index notices. These indexes have not been removed because usage should be reviewed over a representative workload before changing production schema.
+- Supabase Performance Advisor (latest review, 24 December 2026): 7 informational unused-index notices. These indexes have not been removed because usage should be reviewed over a representative workload before changing production schema.
 - Supabase Edge Functions `worldhub`, `worldhub-site`, `worldhub-web`, and `worldhub-delete-account` are ACTIVE.
 
 ## Required before production upload
