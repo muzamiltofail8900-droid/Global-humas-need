@@ -23,13 +23,14 @@ android {
         versionCode = 2
         versionName = "1.0.1"
     }
-}
 
-// Give the fresh installable debug APK its own package ID so an older
-// WORLDHUB install or a different signing certificate cannot block installation.
-buildTypes {
-    getByName("debug") {
-        applicationIdSuffix = ".fresh"
-        versionNameSuffix = "-fresh"
+
+    // Give the fresh installable debug APK its own package ID so an older
+    // WORLDHUB install or a different signing certificate cannot block installation.
+    buildTypes {
+        getByName("debug") {
+            applicationIdSuffix = ".fresh"
+            versionNameSuffix = "-fresh"
+        }
     }
 }
