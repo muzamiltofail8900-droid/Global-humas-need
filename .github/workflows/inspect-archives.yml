@@ -1,0 +1,56 @@
+name: WORLDHUB source archive inspection
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "WORLDHUB-starter.zip"
+      - "WORLDHUB-starter (1).zip"
+      - "worldhub_installable_pwa.zip"
+      - "Global-humas-need-main.zip"
+      - ".github/workflows/inspect-archives.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract uploaded archives
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, BadZipFile
+          import json
+          out = Path("inspection")
+          out.mkdir()
+          names = ["WORLDHUB-starter.zip", "WORLDHUB-starter (1).zip",
+                   "worldhub_installable_pwa.zip", "Global-humas-need-main.zip"]
+          report = []
+          for name in names:
+              src = Path(name)
+              if not src.exists():
+                  continue
+              target = out / src.stem.replace(" ", "_").replace("(", "").replace(")", "")
+              target.mkdir(parents=True, exist_ok=True)
+              try:
+                  with ZipFile(src) as z:
+                      bad = z.testzip()
+                      if bad: raise RuntimeError(f"corrupt member: {bad}")
+                      z.extractall(target)
+                      report.append({"archive": name, "status": "valid", "files": z.namelist()})
+              except BadZipFile:
+                  report.append({"archive": name, "status": "invalid zip"})
+          (out / "archive-report.json").write_text(json.dumps(report, indent=2))
+          print(json.dumps(report, indent=2))
+          PY
+      - name: Upload extracted source for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: worldhub-source-inspection
+          path: inspection/
+          if-no-files-found: error
+          retention-days: 7
