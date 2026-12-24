@@ -46,6 +46,29 @@ footer{border-top:1px solid #ffffff18;padding:22px 0 34px;color:var(--muted);fon
 </div>
 <aside class="hero-card"><h2 style="margin:0 0 8px">Your world, organised</h2><p style="color:var(--muted);margin-top:0">A simple starting point for useful discovery.</p><div class="stats"><div class="stat"><strong>6</strong><span>Discovery areas</span></div><div class="stat"><strong>Offline</strong><span>After first visit</span></div></div><p class="status" id="installStatus" aria-live="polite"></p><button class="btn small" id="installBtn" hidden>Install WORLDHUB</button></aside>
 </div>
+<section id="account">
+<div class="head"><div><div class="eyebrow">Secure account</div><h2>WORLDHUB account</h2><p>Create an account or sign in to save listing drafts to your cloud database.</p></div></div>
+<div class="panel">
+<div class="formgrid"><input class="field" id="authName" autocomplete="name" placeholder="Display name (for sign up)"><input class="field" id="authEmail" type="email" autocomplete="email" placeholder="Email address"><input class="field" id="authPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn small" id="signUpBtn" type="button">Create account</button><button class="btn secondary small" id="signInBtn" type="button">Sign in</button><button class="btn secondary small" id="signOutBtn" type="button" hidden>Sign out</button></div>
+<p class="status" id="authStatus" aria-live="polite">Connecting to secure account service…</p>
+<p class="status" id="authUser" aria-live="polite"></p>
+</div>
+</section>
+<section id="cloud">
+<div class="head"><div><div class="eyebrow">Cloud workspace</div><h2>Save listing drafts online</h2><p>Drafts are private to your account until you choose to publish them.</p></div></div>
+<div class="panel">
+<div class="formgrid"><input class="field" id="cloudTitle" maxlength="120" placeholder="Listing title"><input class="field" id="cloudCategory" maxlength="60" placeholder="Category"><input class="field" id="cloudCity" maxlength="120" placeholder="City"></div>
+<textarea class="field" id="cloudDescription" maxlength="5000" rows="3" placeholder="Description (optional)" style="resize:vertical"></textarea>
+<div style="margin-top:10px"><button class="btn small" id="saveCloudDraft" type="button">Save cloud draft</button></div>
+<p class="status" id="cloudStatus" aria-live="polite"></p>
+<div class="records" id="cloudRows"><div class="empty">Sign in to view your private cloud drafts.</div></div>
+</div>
+</section>
+<section id="publicListings">
+<div class="head"><div><div class="eyebrow">Community</div><h2>Published listings</h2><p>Public listings appear here when available.</p></div></div>
+<div class="grid" id="publicRows"><div class="empty">Loading public listings…</div></div>
+</section>
 <section id="explore">
 <div class="head"><div><div class="eyebrow">Discover</div><h2>Explore categories</h2><p>Search or choose a category to get started.</p></div></div>
 <div class="filters" id="filters" aria-label="Category filters"></div><div class="grid" id="cards" aria-live="polite"></div>
@@ -92,7 +115,21 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{doc
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addRecord(b.dataset.add)));
 document.querySelector("#workspace").addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;const kind=b.dataset.delete,index=Number(b.dataset.index);if(!Number.isInteger(index)||!db[kind])return;db[kind].splice(index,1);if(persist()){renderRecords();$("saveStatus").textContent="Local note deleted."}});
 $("year").textContent=String(new Date().getFullYear());loadData();renderCategories();renderRecords();
-if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+
+const SUPABASE_URL="https://fhwtjzvlnusexvuqbcek.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_L3vtaKwrkn3s2b-CVCc8dA_KsB8cTA_";
+let cloudClient=null,currentUser=null;
+function setAuthMessage(message){$("authStatus").textContent=message}
+function showCloudRows(rows){$("cloudRows").innerHTML=rows.length?rows.map(row=>'<div class="record"><span><strong>'+escapeHTML(row.title)+'</strong> · '+escapeHTML(row.category)+' · '+escapeHTML(row.city||'')+' <small>('+escapeHTML(row.status)+')</small></span></div>').join(""):'<div class="empty">No cloud drafts yet.</div>'}
+async function loadCloudDrafts(){if(!cloudClient||!currentUser){$("cloudRows").innerHTML='<div class="empty">Sign in to view your private cloud drafts.</div>';return}const {data,error}=await cloudClient.from("listings").select("id,title,category,city,status,created_at").eq("owner_id",currentUser.id).order("created_at",{ascending:false}).limit(50);if(error){$("cloudStatus").textContent="Could not load drafts: "+error.message;return}showCloudRows(data||[])}
+async function loadPublicListings(){if(!cloudClient)return;const {data,error}=await cloudClient.from("listings").select("title,category,description,city").eq("status","active").order("created_at",{ascending:false}).limit(12);if(error){$("publicRows").innerHTML='<div class="empty">Public listings are temporarily unavailable.</div>';return}const rows=data||[];$("publicRows").innerHTML=rows.length?rows.map(row=>'<article class="tile"><h3>'+escapeHTML(row.title)+'</h3><p>'+escapeHTML(row.category)+' · '+escapeHTML(row.city||'')+'</p><p>'+escapeHTML(row.description||'')+'</p></article>').join(""):'<div class="empty">No published listings yet.</div>'}
+async function refreshAuth(){if(!cloudClient)return;const {data:{session}}=await cloudClient.auth.getSession();currentUser=session?.user||null;$("signOutBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";await loadCloudDrafts()}
+async function startCloud(){try{if(!window.supabase?.createClient)throw new Error("The account library did not load. Refresh the page and try again.");cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);setAuthMessage("Account service connected.");cloudClient.auth.onAuthStateChange(()=>{refreshAuth().catch(e=>setAuthMessage(e.message))});await refreshAuth();await loadPublicListings()}catch(e){setAuthMessage("Account service unavailable: "+e.message)}}
+$("signUpBtn").addEventListener("click",async()=>{if(!cloudClient)return setAuthMessage("Account service is not ready.");const email=$("authEmail").value.trim(),password=$("authPassword").value,display_name=$("authName").value.trim();if(!email||password.length<8)return setAuthMessage("Enter a valid email and a password with at least 8 characters.");const {error}=await cloudClient.auth.signUp({email,password,options:{data:{display_name},emailRedirectTo:location.href.split("#")[0]}});setAuthMessage(error?"Sign-up failed: "+error.message:"Account request submitted. Check your email for a confirmation link if email confirmation is enabled.")});
+$("signInBtn").addEventListener("click",async()=>{if(!cloudClient)return setAuthMessage("Account service is not ready.");const {error}=await cloudClient.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});setAuthMessage(error?"Sign-in failed: "+error.message:"Signed in successfully.");if(!error)await refreshAuth()});
+$("signOutBtn").addEventListener("click",async()=>{const {error}=await cloudClient.auth.signOut();setAuthMessage(error?"Sign-out failed: "+error.message:"Signed out.");if(!error)await refreshAuth()});
+$("saveCloudDraft").addEventListener("click",async()=>{if(!currentUser)return $("cloudStatus").textContent="Please sign in before saving a cloud draft.";const title=$("cloudTitle").value.trim(),category=$("cloudCategory").value.trim(),city=$("cloudCity").value.trim(),description=$("cloudDescription").value.trim();if(title.length<3||category.length<2)return $("cloudStatus").textContent="Enter a title (at least 3 characters) and category (at least 2 characters).";const {error}=await cloudClient.from("listings").insert({owner_id:currentUser.id,title,category,city,description,status:"draft"});if(error){$("cloudStatus").textContent="Could not save draft: "+error.message;return}$("cloudStatus").textContent="Draft saved securely to your account.";["cloudTitle","cloudCategory","cloudCity","cloudDescription"].forEach(id=>$(id).value="");await loadCloudDrafts()});
+\nif("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installBtn").hidden=false});
 $("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installBtn").hidden=true});
 </script>
