@@ -14,18 +14,22 @@ WORLDHUB is a local-first web/PWA prototype for exploring business, learning, ca
 - Responsive dashboard and category search/filter.
 - Business notes and contact notes stored locally in the current browser.
 - Supabase email/password sign-up, sign-in and sign-out using the publishable key.
-- Private cloud listing drafts saved to the authenticated user's account; public active listings can be displayed.
+- Private cloud listing drafts saved to the authenticated user's account; listings now enter a moderation queue before public approval.
+- Admin-only listing approval/rejection and community report review, gated by trusted Supabase `app_metadata.role = admin`.
+- Private member messaging using optional public usernames; message rows are protected by row-level security.
+- Live NASA Astronomy Picture of the Day and Near-Earth Object summaries using NASA's public API.
+- Live World Bank GDP and population indicators for Pakistan and the world.
 - Local note deletion.
 - Basic offline shell caching and PWA installation prompt support.
 - GitHub Actions archive and app validation workflows.
 
 ## Important limitations
 
-This is an early-stage platform, not a complete production service. Supabase authentication and private listing drafts are now connected in the interface, but they still require end-to-end testing after HTTPS deployment. Business notes and contact notes remain local to the browser. There is no verified business directory, messaging, admin moderation backend, payment collection, subscriptions, payouts, or native Android APK. Configure the Supabase Auth Site URL and allowed redirect URLs for the final HTTPS domain before public sign-up. Keep email confirmation enabled and never expose service-role or secret keys in the browser. No income or earnings are promised. Do not enter passwords, identity numbers, bank details, or other sensitive information into the demo.
+This is an early-stage platform, not a complete production service. Supabase authentication and private listing drafts are now connected in the interface, but they still require end-to-end testing after HTTPS deployment. Business notes and contact notes remain local to the browser. There is no verified business directory, payment collection, subscriptions, payouts, or native Android APK. Messaging and moderation are early-stage and require user-acceptance testing. To enable moderation, assign the trusted `role: admin` claim through Supabase Auth user app metadata; never store an admin role in editable user metadata. For Android, the current site is a PWA that can be installed from a supported browser; it is not a signed APK. Configure the Supabase Auth Site URL and allowed redirect URLs for the final HTTPS domain before public sign-up. Keep email confirmation enabled and never expose service-role or secret keys in the browser. No income or earnings are promised. Do not enter passwords, identity numbers, bank details, or other sensitive information into the demo.
 
 ## Deploy with GitHub Pages
 
-The deployment workflow is in `.github/workflows/deploy-pages.yml`. The GitHub Pages site must first be enabled for this repository and set to use **GitHub Actions** under repository Settings → Pages → Build and deployment. The connected GitHub integration cannot grant itself the repository's Pages administration permission, so the workflow cannot create that Pages site automatically. Once Pages is enabled, rerun the workflow from the Actions tab.
+The deployment workflow is in `.github/workflows/deploy-pages.yml`. The GitHub Pages site must first be enabled for this repository and set to use **GitHub Actions** under repository Settings → Pages → Build and deployment. Older deployment runs may remain queued until cancelled or GitHub Actions capacity/permissions are restored. The connected GitHub integration cannot grant itself the repository's Pages administration permission, so the workflow cannot create that Pages site automatically. Once Pages is enabled, rerun the workflow from the Actions tab.
 
 ## Original uploaded archives
 
@@ -34,3 +38,8 @@ The ZIP archives were extracted and checked. They contain earlier starter/PWA pr
 ## Security
 
 Never commit passwords, API keys, service-role keys, payment secrets, bank-card details, PINs or OTPs. A real backend, authentication, database, moderation, privacy review and regulated payment setup require separate implementation and testing.
+
+
+## Current hosted build
+
+The active Supabase Edge Function is `worldhub-web` (Version 6): https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/ . NASA and World Bank feeds are fetched from their public APIs at page load and are not mirrored as a complete historical dataset. Supabase database security/performance/health checks currently report no warnings. Real payment processing and payouts are not configured; do not enter bank-card details or payment credentials into this prototype.
