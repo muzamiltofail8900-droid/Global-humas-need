@@ -1,0 +1,83 @@
+name: WORLDHUB quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worldhub-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-validation:
+    name: Validate website structure and JavaScript syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Validate HTML IDs and local script references
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re, sys
+
+          source = Path("index.html").read_text(encoding="utf-8")
+          class Audit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+                  self.inline_scripts = []
+                  self.in_script = False
+                  self.current_script = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if "id" in attrs:
+                      self.ids.append(attrs["id"])
+                  if tag == "script" and not attrs.get("src"):
+                      self.in_script = True
+                      self.current_script = []
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.in_script:
+                      self.inline_scripts.append("\\n".join(self.current_script))
+                      self.in_script = False
+              def handle_data(self, data):
+                  if self.in_script:
+                      self.current_script.append(data)
+
+          audit = Audit()
+          audit.feed(source)
+          duplicates = sorted({x for x in audit.ids if audit.ids.count(x) > 1})
+          if duplicates:
+              print("Duplicate HTML IDs:", ", ".join(duplicates))
+              sys.exit(1)
+          refs = set(re.findall(r'\\$\\(["\\']([^"\\']+)["\\']\\)', source))
+          missing = sorted(refs - set(audit.ids))
+          if missing:
+              print("Missing DOM IDs referenced by $():", ", ".join(missing))
+              sys.exit(1)
+          print(f"PASS: {len(audit.ids)} unique IDs; {len(refs)} DOM references resolved.")
+          Path("/tmp/worldhub-inline.js").write_text("\\n;\\n".join(audit.inline_scripts), encoding="utf-8")
+          PY
+      - name: Check inline JavaScript syntax
+        run: |
+          node --check /tmp/worldhub-inline.js
+      - name: Verify required web app files
+        run: |
+          test -s index.html
+          test -s manifest.webmanifest
+          test -s sw.js
+          test -s icon.svg
+          python -m json.tool manifest.webmanifest >/dev/null
+          echo "PASS: required PWA files exist and manifest JSON is valid."
