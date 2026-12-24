@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "index.html"
+      - "operations.html"
       - "manifest.webmanifest"
       - "sw.js"
       - "icon.svg"
@@ -54,13 +55,17 @@ jobs:
                   if tag == "script" and self.active:
                       self.scripts.append("".join(self.current))
                       self.active = False
-          parser = InlineScripts()
-          parser.feed(Path("index.html").read_text(encoding="utf-8"))
-          if not parser.scripts:
-              raise SystemExit("No inline JavaScript found")
-          Path("/tmp/worldhub-inline.js").write_text("\n".join(parser.scripts), encoding="utf-8")
+          for filename in ("index.html", "operations.html"):
+              parser = InlineScripts()
+              parser.feed(Path(filename).read_text(encoding="utf-8"))
+              if not parser.scripts:
+                  raise SystemExit(f"No inline JavaScript found in {filename}")
+              output = Path("/tmp") / (Path(filename).stem + ".js")
+              output.write_text("\n".join(parser.scripts), encoding="utf-8")
+              print(f"Checking {filename}")
           PY
-          node --check /tmp/worldhub-inline.js
+          node --check /tmp/index.js
+          node --check /tmp/operations.js
           node --check sw.js
 
       - name: Configure GitHub Pages
