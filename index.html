@@ -35,13 +35,55 @@ footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);fon
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:48px 0 30px}.hero:after{right:-5%;top:15%}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:13px}}
 @media(max-width:540px){.wrap{width:calc(100% - 26px)}header{padding:11px 0}.brand{font-size:12px}.mark{width:37px;height:37px}nav{gap:11px;font-size:11px}nav a:nth-child(2){display:none}.hero{padding-top:38px;gap:22px}h1{font-size:43px}.lead{font-size:14px}.grid,.formgrid{grid-template-columns:1fr}.search{flex-direction:column}.head{align-items:start;flex-direction:column}.hero-card,.panel{padding:18px}.tile{min-height:125px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* WORLDHUB Enterprise Suite visual system */
+:root{color-scheme:light;--bg:#f4f7fb;--panel:#ffffff;--panel2:#f8fafc;--line:#dce4ef;--ink:#142238;--muted:#62738b;--accent:#087e8b;--blue:#315bd6;--violet:#7256c9;--shadow:0 14px 40px #1b35520d}
+body{background:#f4f7fb;color:#142238;letter-spacing:0}
+body:before{opacity:.28;background-image:linear-gradient(#d7e1ed55 1px,transparent 1px),linear-gradient(90deg,#d7e1ed55 1px,transparent 1px)}
+.wrap{width:min(1320px,calc(100% - 44px))}
+header{margin:0 -22px;padding:12px 22px;background:#ffffffed;border-bottom:1px solid #dce4ef;box-shadow:0 4px 20px #20385808}
+.brand{color:#142238;letter-spacing:.08em}.mark{border-radius:12px;background:linear-gradient(135deg,#087e8b,#315bd6);color:white;box-shadow:none}
+nav{color:#53647c}nav a:hover{color:#087e8b}
+.hero{padding:58px 0 40px;gap:42px}.hero:after{border-color:#315bd612;box-shadow:0 0 0 45px #315bd608,0 0 0 90px #315bd605}
+.eyebrow{color:#087e8b}.eyebrow:before{background:#087e8b}
+h1 em{background:linear-gradient(90deg,#087e8b,#315bd6,#7256c9);background-clip:text}
+.lead{color:#62738b}
+.hero-card,.panel{background:#fff;border:1px solid #dce4ef;border-radius:18px;box-shadow:0 12px 34px #1935530b;color:#142238}
+.hero-card:before{display:none}.stat{background:#f6f9fc;border:1px solid #e5ebf3}.stat strong{color:#087e8b}.stat span{color:#62738b}
+.search input,.field{background:#fff;border:1px solid #d5deea;color:#142238;border-radius:10px}.search input:focus,.field:focus{border-color:#087e8b;box-shadow:0 0 0 3px #087e8b18}
+.btn{background:linear-gradient(110deg,#087e8b,#315bd6);color:#fff;box-shadow:0 5px 14px #315bd61c;border-radius:10px}.btn.secondary{background:#f2f6fb;color:#29415f;border:1px solid #d5deea;box-shadow:none}
+.tile{background:#fff;border:1px solid #e0e7f0;border-radius:16px;box-shadow:0 5px 18px #1b355208;color:#142238}.tile:hover{border-color:#8dbbc4;box-shadow:0 12px 28px #1b355210}.tile p,.head p{color:#62738b}
+.tile .emoji{background:#eaf5f5}.tab,.chip{background:#f4f7fb;color:#52647c;border:1px solid #dce4ef}.tab[aria-selected=true],.chip[aria-pressed=true]{background:#e5f4f3;color:#087e8b;border-color:#8dc9c4}
+.record{background:#f8fafc;border-color:#e0e7f0;color:#142238}.empty,.notice{background:#f8fafc;border-color:#d7e1ed;color:#62738b}.notice{background:#eef4fa}
+.status{color:#087e8b}.calcresult{background:#edf8f7;border-color:#b8ddda;color:#087e8b}
+footer{border-color:#dce4ef;color:#62738b}
+.suite-shell{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.suite-card{grid-column:span 4;background:#fff;border:1px solid #e0e7f0;border-radius:16px;padding:18px;min-width:0}
+.suite-card.wide{grid-column:span 12}.suite-card.half{grid-column:span 6}
+.suite-kpi{font-size:28px;font-weight:850;letter-spacing:-.04em;color:#087e8b}
+.suite-muted{font-size:12px;color:#62738b}
+.sheet-wrap{overflow:auto;border:1px solid #dce4ef;border-radius:12px;background:#fff}
+.sheet{border-collapse:collapse;min-width:680px;width:100%;font-size:13px}
+.sheet th,.sheet td{border:1px solid #e5ebf3;padding:0;text-align:center;min-width:88px;height:36px}
+.sheet th{background:#f1f5f9;color:#52647c;font-weight:750}
+.sheet td[contenteditable=true]{padding:7px 9px;text-align:left;outline:none}
+.sheet td[contenteditable=true]:focus{background:#eef8f7;box-shadow:inset 0 0 0 2px #087e8b}
+.sheet-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.sheet-toolbar input{max-width:260px}
+.suite-table{width:100%;border-collapse:collapse;font-size:13px}
+.suite-table th,.suite-table td{padding:10px 8px;border-bottom:1px solid #e5ebf3;text-align:left}
+.suite-table th{color:#62738b;background:#f8fafc}
+.connector{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #e0e7f0;border-radius:12px;margin-top:9px}
+.connector strong{display:block}.connector small{display:block;color:#62738b}
+@media(max-width:760px){.suite-card,.suite-card.half{grid-column:span 12}.wrap{width:calc(100% - 26px)}header{margin:0 -13px;padding:10px 13px}nav{gap:10px;flex-wrap:wrap}.hero{padding-top:36px}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <a class="brand" href="./" aria-label="WORLDHUB home"><span class="mark">W</span><span>WORLDHUB</span></a>
-<nav aria-label="Main navigation"><a href="#explore">Explore</a><a href="#globalData">Global Data</a><a href="#nasaData">NASA Data</a><a href="#quickTools">Tools</a><a href="#workspace">Workspace</a><a href="#about">About</a></nav>
+<nav aria-label="Main navigation"><a href="#businessSuite">Business Suite</a><a href="#explore">Explore</a><a href="#globalData">Global Data</a><a href="#nasaData">NASA Data</a><a href="#quickTools">Tools</a><a href="#workspace">Workspace</a><a href="#about">About</a></nav>
 </header>
 <main>
 <div class="hero">
@@ -100,6 +142,42 @@ footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);fon
 <div class="calcresult" id="calcResult" aria-live="polite">Your result will appear here.<small>Calculations happen in your browser; nothing is uploaded.</small></div>
 </div>
 </section>
+
+<section id="businessSuite">
+ <div class="head"><div><div class="eyebrow">WORLDHUB Enterprise</div><h2>Business Suite</h2><p>Practical spreadsheet and ERP starter tools. Records in this first release stay in this browser on this device.</p></div></div>
+ <div class="suite-shell">
+  <article class="suite-card"><div class="eyebrow">Workspace overview</div><h3>Local business workspace</h3><div class="suite-kpi" id="erpStockCount">0</div><div class="suite-muted">Inventory items recorded on this device</div><hr style="border:0;border-top:1px solid #e5ebf3;margin:14px 0"><div class="suite-kpi" id="erpStockValue">0</div><div class="suite-muted">Estimated inventory value (local demo)</div></article>
+  <article class="suite-card"><div class="eyebrow">Spreadsheet</div><h3>World Excel</h3><p class="suite-muted">Edit cells, calculate common formulas and export CSV.</p><a class="btn small" href="#worldExcel">Open spreadsheet</a></article>
+  <article class="suite-card"><div class="eyebrow">Enterprise resource planning</div><h3>ERP starter</h3><p class="suite-muted">Track sample inventory and purchase/sales records locally.</p><a class="btn small" href="#erpWorkspace">Open ERP workspace</a></article>
+  <article class="suite-card wide" id="worldExcel">
+   <div class="head"><div><div class="eyebrow">World Excel · Spreadsheet</div><h3 style="margin:6px 0">Editable worksheet</h3><p>Enter values directly into cells. Supported formulas: =SUM(A1:A5), =AVERAGE(B1:B5), =MIN(), =MAX(), =COUNT().</p></div><button class="btn secondary small" id="excelExport" type="button">Export CSV</button></div>
+   <div class="sheet-toolbar"><label class="suite-muted" for="excelCell">Selected cell</label><input class="field" id="excelCell" value="A1" readonly><label class="suite-muted" for="excelFormula">Value / formula</label><input class="field" id="excelFormula" placeholder="Type value or formula, e.g. =SUM(A1:A5)"><button class="btn small" id="excelApply" type="button">Apply</button><button class="btn secondary small" id="excelReset" type="button">Reset sheet</button></div>
+   <div class="sheet-wrap"><table class="sheet" id="worldSheet" aria-label="World Excel worksheet"></table></div><p class="status" id="excelStatus" aria-live="polite">Worksheet is stored locally in this browser.</p>
+  </article>
+  <article class="suite-card half" id="erpWorkspace">
+   <div class="eyebrow">ERP · Inventory</div><h3>Inventory management</h3>
+   <div class="formgrid" style="grid-template-columns:1fr 1fr"><input class="field" id="erpItem" maxlength="80" placeholder="Item / product"><input class="field" id="erpSku" maxlength="30" placeholder="SKU / code"><input class="field" id="erpQty" type="number" min="0" step="1" placeholder="Quantity"><input class="field" id="erpCost" type="number" min="0" step="0.01" placeholder="Unit cost"></div>
+   <button class="btn small" id="erpAddItem" type="button">Add inventory item</button><p class="status" id="erpStatus" aria-live="polite"></p>
+   <div style="overflow:auto;margin-top:12px"><table class="suite-table"><thead><tr><th>Item</th><th>SKU</th><th>Qty</th><th>Value</th><th></th></tr></thead><tbody id="erpInventoryRows"></tbody></table></div>
+  </article>
+  <article class="suite-card half">
+   <div class="eyebrow">ERP · Sales log</div><h3>Sales / order register</h3>
+   <div class="formgrid" style="grid-template-columns:1fr 1fr"><input class="field" id="erpOrderRef" maxlength="30" placeholder="Order reference"><input class="field" id="erpCustomer" maxlength="80" placeholder="Customer / client"><input class="field" id="erpOrderAmount" type="number" min="0" step="0.01" placeholder="Amount"><select class="field" id="erpOrderStatus"><option>Draft</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select></div>
+   <button class="btn small" id="erpAddOrder" type="button">Save order record</button><p class="suite-muted">Demo register only. Not connected to accounting, banking, tax filing or payment rails.</p>
+   <div style="overflow:auto;margin-top:12px"><table class="suite-table"><thead><tr><th>Reference</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead><tbody id="erpOrderRows"></tbody></table></div>
+  </article>
+  <article class="suite-card wide">
+   <div class="eyebrow">Cloud & AI integrations</div><h3>Connect business services</h3><p class="suite-muted">These are official product destinations, not active WORLDHUB connections. Real connections need provider-approved OAuth/API setup and server-side secret storage.</p>
+   <div class="connector"><div><strong>Microsoft Excel & Microsoft 365</strong><small>Spreadsheet and productivity platform</small></div><a class="btn secondary small" href="https://www.microsoft.com/microsoft-365/excel" target="_blank" rel="noopener noreferrer">Official site</a></div>
+   <div class="connector"><div><strong>SAP Business Technology / ERP</strong><small>Enterprise ERP product information and developer resources</small></div><a class="btn secondary small" href="https://www.sap.com/products/erp.html" target="_blank" rel="noopener noreferrer">Official site</a></div>
+   <div class="connector"><div><strong>Odoo ERP</strong><small>Open business apps and ERP platform</small></div><a class="btn secondary small" href="https://www.odoo.com/" target="_blank" rel="noopener noreferrer">Official site</a></div>
+   <div class="connector"><div><strong>ERPNext</strong><small>Open-source ERP and business management</small></div><a class="btn secondary small" href="https://erpnext.com/" target="_blank" rel="noopener noreferrer">Official site</a></div>
+   <div class="connector"><div><strong>Google Sheets & Drive</strong><small>Cloud spreadsheets and file storage</small></div><a class="btn secondary small" href="https://workspace.google.com/products/sheets/" target="_blank" rel="noopener noreferrer">Official site</a></div>
+   <div class="connector"><div><strong>AI provider connection</strong><small>Not connected yet. Add an approved provider through a secure backend; never place API keys in browser code.</small></div><span class="badge" style="color:#8a5a12">Not connected</span></div>
+  </article>
+ </div>
+</section>
+
 <section id="nasaData">
 <div class="head"><div><div class="eyebrow">NASA open science</div><h2>NASA Data & Research Hub</h2><p>Explore NASA's public dataset catalogue, science archives, Earth observations, mission research and developer APIs. NASA catalog entries often describe datasets and link to the archive hosting the actual files.</p></div></div>
 <div class="panel">
@@ -492,6 +570,59 @@ $("saveCloudDraft").addEventListener("click",async()=>{if(!currentUser)return $(
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installBtn").hidden=false});
 $("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installBtn").hidden=true});
+
+/* WORLDHUB local spreadsheet + ERP starter modules */
+(()=>{
+ const get=id=>document.getElementById(id);
+ const safeNum=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+ const store=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+ const load=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||"null");return Array.isArray(v)?v:fallback}catch{return fallback}};
+ let cells=load("worldhub_excel_v1",Array.from({length:8},()=>Array(6).fill("")));
+ let selected={r:0,c:0},inventory=load("worldhub_erp_inventory_v1",[]),orders=load("worldhub_erp_orders_v1",[]);
+ const colName=n=>String.fromCharCode(65+n);
+ const cellRef=(r,c)=>colName(c)+(r+1);
+ const parseRef=s=>{const m=/^([A-F])([1-8])$/i.exec(s);return m?{r:Number(m[2])-1,c:m[1].toUpperCase().charCodeAt(0)-65}:null};
+ function valueAt(r,c,stack=[]){
+  const raw=String(cells[r]?.[c]??"").trim();
+  if(!raw.startsWith("="))return raw===""?0:(Number.isFinite(Number(raw))?Number(raw):raw);
+  if(stack.includes(r+":"+c))return "#CYCLE";
+  const next=[...stack,r+":"+c],formula=raw.slice(1).toUpperCase();
+  const match=/^(SUM|AVERAGE|MIN|MAX|COUNT)\(([A-F][1-8]):([A-F][1-8])\)$/.exec(formula);
+  if(!match)return "#FORMULA";
+  const a=parseRef(match[2]),b=parseRef(match[3]);if(!a||!b)return "#REF";
+  const vals=[];for(let rr=Math.min(a.r,b.r);rr<=Math.max(a.r,b.r);rr++)for(let cc=Math.min(a.c,b.c);cc<=Math.max(a.c,b.c);cc++){const v=valueAt(rr,cc,next);if(typeof v==="number"&&Number.isFinite(v))vals.push(v)}
+  if(match[1]==="COUNT")return vals.length;
+  if(!vals.length)return 0;
+  if(match[1]==="SUM")return vals.reduce((x,y)=>x+y,0);
+  if(match[1]==="AVERAGE")return vals.reduce((x,y)=>x+y,0)/vals.length;
+  if(match[1]==="MIN")return Math.min(...vals);
+  return Math.max(...vals);
+ }
+ function renderSheet(){
+  const table=get("worldSheet");if(!table)return;
+  let out="<thead><tr><th></th>"+Array.from({length:6},(_,c)=>"<th>"+colName(c)+"</th>").join("")+"</tr></thead><tbody>";
+  for(let r=0;r<8;r++){out+="<tr><th>"+(r+1)+"</th>";for(let c=0;c<6;c++){const v=valueAt(r,c);out+='<td contenteditable="true" role="gridcell" data-r="'+r+'" data-c="'+c+'" aria-label="'+cellRef(r,c)+'">'+String(v).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]))+"</td>"}out+="</tr>"}
+  table.innerHTML=out+"</tbody>";
+  const td=table.querySelector('[data-r="'+selected.r+'"][data-c="'+selected.c+'"]');if(td)td.style.background="#eaf6f5";
+  get("excelCell").value=cellRef(selected.r,selected.c);get("excelFormula").value=String(cells[selected.r][selected.c]??"");
+ }
+ get("worldSheet")?.addEventListener("click",e=>{const td=e.target.closest("[data-r]");if(!td)return;selected={r:Number(td.dataset.r),c:Number(td.dataset.c)};get("excelCell").value=cellRef(selected.r,selected.c);get("excelFormula").value=String(cells[selected.r][selected.c]??"");renderSheet()});
+ get("worldSheet")?.addEventListener("input",e=>{const td=e.target.closest("[data-r]");if(!td)return;const r=Number(td.dataset.r),c=Number(td.dataset.c);cells[r][c]=td.textContent;selected={r,c};store("worldhub_excel_v1",cells);get("excelCell").value=cellRef(r,c);get("excelFormula").value=cells[r][c]});
+ get("excelApply")?.addEventListener("click",()=>{cells[selected.r][selected.c]=get("excelFormula").value;store("worldhub_excel_v1",cells);renderSheet();get("excelStatus").textContent="Cell "+cellRef(selected.r,selected.c)+" updated. Formula results recalculated."});
+ get("excelReset")?.addEventListener("click",()=>{if(!confirm("Clear this local worksheet?"))return;cells=Array.from({length:8},()=>Array(6).fill(""));store("worldhub_excel_v1",cells);renderSheet();get("excelStatus").textContent="Worksheet reset."});
+ get("excelExport")?.addEventListener("click",()=>{const csv=cells.map((row,r)=>row.map((_,c)=>{const v=valueAt(r,c);return '"'+String(v).replace(/"/g,'""')+'"'}).join(",")).join("\r\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="worldhub-sheet.csv";a.click();URL.revokeObjectURL(url);get("excelStatus").textContent="CSV export created."});
+ function renderERP(){
+  get("erpInventoryRows").innerHTML=inventory.length?inventory.map((x,i)=>"<tr><td>"+String(x.name).replace(/[&<>]/g,"")+"</td><td>"+String(x.sku).replace(/[&<>]/g,"")+"</td><td>"+x.qty+"</td><td>"+(x.qty*x.cost).toLocaleString(undefined,{maximumFractionDigits:2})+'</td><td><button class="btn secondary small" data-erp-remove="'+i+'" type="button">Remove</button></td></tr>').join(""):'<tr><td colspan="5" class="suite-muted">No inventory items yet.</td></tr>';
+  get("erpOrderRows").innerHTML=orders.length?orders.map(x=>"<tr><td>"+String(x.ref).replace(/[&<>]/g,"")+"</td><td>"+String(x.customer).replace(/[&<>]/g,"")+"</td><td>"+x.amount.toLocaleString(undefined,{maximumFractionDigits:2})+"</td><td>"+String(x.status).replace(/[&<>]/g,"")+"</td></tr>").join(""):'<tr><td colspan="4" class="suite-muted">No orders recorded yet.</td></tr>';
+  get("erpStockCount").textContent=inventory.length.toLocaleString();
+  get("erpStockValue").textContent=inventory.reduce((s,x)=>s+x.qty*x.cost,0).toLocaleString(undefined,{maximumFractionDigits:2});
+ }
+ get("erpAddItem")?.addEventListener("click",()=>{const name=get("erpItem").value.trim(),sku=get("erpSku").value.trim(),qty=Number(get("erpQty").value),cost=Number(get("erpCost").value);if(!name||!Number.isInteger(qty)||qty<0||!Number.isFinite(cost)||cost<0){get("erpStatus").textContent="Enter item name, whole-number quantity and valid non-negative cost.";return}inventory.push({name,sku,qty,cost});store("worldhub_erp_inventory_v1",inventory);["erpItem","erpSku","erpQty","erpCost"].forEach(id=>get(id).value="");get("erpStatus").textContent="Inventory item saved on this device.";renderERP()});
+ get("erpInventoryRows")?.addEventListener("click",e=>{const b=e.target.closest("[data-erp-remove]");if(!b)return;inventory.splice(Number(b.dataset.erpRemove),1);store("worldhub_erp_inventory_v1",inventory);renderERP()});
+ get("erpAddOrder")?.addEventListener("click",()=>{const ref=get("erpOrderRef").value.trim(),customer=get("erpCustomer").value.trim(),amount=Number(get("erpOrderAmount").value),status=get("erpOrderStatus").value;if(!ref||!customer||!Number.isFinite(amount)||amount<0){get("erpStatus").textContent="Enter order reference, customer and a valid non-negative amount.";return}orders.unshift({ref,customer,amount,status});store("worldhub_erp_orders_v1",orders);["erpOrderRef","erpCustomer","erpOrderAmount"].forEach(id=>get(id).value="");get("erpStatus").textContent="Order record saved locally. This is not an accounting posting.";renderERP()});
+ renderSheet();renderERP();
+})();
+
 </script>
 </body></html>
 <!-- WORLDHUB deployment refresh: 2026-12-24 -->
