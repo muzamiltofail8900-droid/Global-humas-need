@@ -1,94 +1,99 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101b35">
-  <meta name="description" content="WORLDHUB brings useful services, local discovery and practical information together.">
-  <title>WORLDHUB — One place for what matters</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <style>
-    :root{color-scheme:dark;--bg:#0b1224;--panel:#111d35;--panel2:#172744;--line:#263957;--ink:#f3f6ff;--muted:#a8b6cf;--accent:#73e0c1;--accent2:#9bb7ff}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3156 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-    a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
-    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #ffffff18}
-    .brand{display:flex;gap:11px;align-items:center;font-weight:800;letter-spacing:.08em}.mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#071426;font-weight:900}
-    nav{display:flex;gap:22px;color:var(--muted);font-size:14px}nav a:hover{color:var(--accent)}
-    .hero{padding:64px 0 40px;display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:center}
-    .eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-    h1{font-size:clamp(40px,6vw,68px);line-height:1.03;letter-spacing:-.045em;margin:14px 0 18px;max-width:720px}
-    .lead{color:var(--muted);max-width:650px;font-size:18px}
-    .search{display:flex;gap:10px;margin-top:28px;max-width:650px}.search input{min-width:0;flex:1;background:#0b162c;border:1px solid var(--line);border-radius:13px;padding:15px 16px;color:var(--ink);outline:none}.search input:focus{border-color:var(--accent)}
-    .btn{border:0;border-radius:13px;padding:14px 19px;background:var(--accent);color:#082033;font-weight:800}.btn.secondary{background:#203451;color:var(--ink);border:1px solid var(--line)}
-    .hero-card{background:linear-gradient(145deg,#1b3152,#111c33);border:1px solid var(--line);border-radius:24px;padding:25px;box-shadow:0 20px 70px #0005}
-    .hero-card h2{font-size:20px;margin:0 0 12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:#ffffff09;border:1px solid #ffffff12;border-radius:15px;padding:15px}.stat strong{display:block;font-size:24px;color:var(--accent)}.stat span{color:var(--muted);font-size:12px}
-    section{padding:28px 0 42px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.section-head h2{font-size:26px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted)}
-    .filters{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 22px}.chip{background:#152540;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--muted)}.chip[aria-pressed=true]{background:#244b52;color:var(--accent);border-color:#4b9d8b}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:19px;min-height:150px;transition:transform .18s,border-color .18s}.tile:hover{transform:translateY(-3px);border-color:#6c9eaa}.emoji{font-size:25px}.tile h3{margin:10px 0 5px;font-size:17px}.tile p{margin:0;color:var(--muted);font-size:14px}
-    .notice{border:1px solid #46617d;background:#14243b;border-radius:16px;padding:17px;color:var(--muted);font-size:14px}.notice strong{color:var(--ink)}
-    footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    .empty{grid-column:1/-1;padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
-    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:44px}.hero-card{max-width:500px}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:12px}}
-    @media(max-width:500px){.wrap{width:min(100% - 26px,1120px)}nav a:nth-child(2){display:none}.search{flex-direction:column}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<meta name="description" content="WORLDHUB brings useful business, learning, career and community discovery together.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>WORLDHUB — One world, one hub</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1224;--panel:#111d35;--panel2:#172744;--line:#263957;--ink:#f3f6ff;--muted:#a8b6cf;--accent:#73e0c1;--blue:#9bb7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3156 0,transparent 38%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:17px 0;border-bottom:1px solid #ffffff18;gap:12px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:.09em}.mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--blue));display:grid;place-items:center;color:#071426;font-weight:900;font-size:20px}
+nav{display:flex;gap:18px;color:var(--muted);font-size:14px}nav a:hover{color:var(--accent)}
+.hero{padding:48px 0 28px;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-.045em;margin:12px 0 15px}
+.lead{color:var(--muted);font-size:17px;max-width:640px}.hero-card,.panel{background:linear-gradient(145deg,#1b3152,#111c33);border:1px solid var(--line);border-radius:21px;padding:21px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ffffff09;border:1px solid #ffffff12;border-radius:14px;padding:13px}.stat strong{display:block;color:var(--accent);font-size:23px}.stat span{color:var(--muted);font-size:12px}
+.search{display:flex;gap:9px;margin-top:22px;max-width:640px}.search input,.field{min-width:0;width:100%;background:#0b162c;border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:var(--ink);outline:none}.search input:focus,.field:focus{border-color:var(--accent)}
+.btn{border:0;border-radius:11px;padding:12px 16px;background:var(--accent);color:#082033;font-weight:800}.btn.secondary{background:#203451;color:var(--ink);border:1px solid var(--line)}.btn.small{padding:8px 11px;font-size:13px}
+section{padding:24px 0 30px}.head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:15px}.head h2{font-size:24px;margin:0}.head p{margin:4px 0 0;color:var(--muted)}
+.navtabs,.filters{display:flex;gap:8px;overflow:auto;padding:10px 0 16px}.tab,.chip{white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:#152540;color:var(--muted);padding:8px 13px}.tab[aria-selected=true],.chip[aria-pressed=true]{background:#244b52;color:var(--accent);border-color:#4b9d8b}
+.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.tile{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:17px;min-height:135px}.tile .emoji{font-size:24px}.tile h3{font-size:16px;margin:8px 0 4px}.tile p{margin:0;color:var(--muted);font-size:13px}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.records{display:grid;gap:8px;margin-top:14px}.record{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0c172b;border:1px solid var(--line);border-radius:11px;padding:10px 12px}.record span{overflow-wrap:anywhere}.empty,.notice{border:1px dashed #405472;border-radius:13px;padding:16px;color:var(--muted)}.notice{border-style:solid;background:#14243b;font-size:13px}.status{min-height:20px;color:var(--accent);font-size:13px}
+footer{border-top:1px solid #ffffff18;padding:22px 0 34px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:10px}}
+@media(max-width:520px){.wrap{width:calc(100% - 24px)}.grid,.formgrid{grid-template-columns:1fr}.search{flex-direction:column}.head{align-items:start;flex-direction:column}nav a:nth-child(2){display:none}}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top">
-      <a class="brand" href="/" aria-label="WORLDHUB home"><span class="mark">W</span><span>WORLDHUB</span></a>
-      <nav aria-label="Main navigation"><a href="#explore">Explore</a><a href="#about">About</a><a href="#footer">Contact</a></nav>
-    </header>
-    <main>
-      <div class="hero">
-        <div>
-          <div class="eyebrow">A world of useful things</div>
-          <h1>One place for what matters.</h1>
-          <p class="lead">Discover useful services, explore practical information and find new ideas — all through one simple hub.</p>
-          <form class="search" id="searchForm" role="search">
-            <input id="searchInput" type="search" placeholder="Search services and topics…" aria-label="Search services and topics">
-            <button class="btn" type="submit">Search</button>
-          </form>
-        </div>
-        <aside class="hero-card" aria-label="Platform overview">
-          <h2>Explore your world</h2>
-          <p style="color:var(--muted);margin-top:0">A growing directory designed to make everyday discovery easier.</p>
-          <div class="stats"><div class="stat"><strong>6</strong><span>Explore categories</span></div><div class="stat"><strong>24/7</strong><span>Browse anytime</span></div></div>
-        </aside>
-      </div>
-      <section id="explore">
-        <div class="section-head"><div><div class="eyebrow">Discover</div><h2>Explore categories</h2><p>Choose a topic or search the directory.</p></div></div>
-        <div class="filters" id="filters" aria-label="Category filters"></div>
-        <div class="grid" id="cards" aria-live="polite"></div>
-      </section>
-      <section id="about">
-        <div class="notice"><strong>About this preview</strong><br>WORLDHUB is currently a front-end preview. Listings are sample content. User accounts, live business listings, messaging, database storage and transactions are not connected yet. Do not submit private or payment information.</div>
-      </section>
-    </main>
-    <footer id="footer"><span>© <span id="year"></span> WORLDHUB</span><span>Built for useful discovery. More features will be added after secure backend setup.</span></footer>
-  </div>
-  <script>
-    const items=[
-      {name:"Learning & Education",cat:"Learning",icon:"📚",desc:"Explore learning resources, skills and study ideas."},
-      {name:"Work & Careers",cat:"Work",icon:"💼",desc:"Discover career guidance and professional resources."},
-      {name:"Travel & Places",cat:"Travel",icon:"🌍",desc:"Find inspiration for places, culture and travel planning."},
-      {name:"Technology",cat:"Technology",icon:"💡",desc:"Explore digital tools, technology and useful guides."},
-      {name:"Community",cat:"Community",icon:"🤝",desc:"Discover community projects and ways to contribute."},
-      {name:"Everyday Services",cat:"Services",icon:"🧭",desc:"Browse practical services and everyday information."}
-    ];
-    const categories=["All",...items.map(x=>x.cat)];
-    let active="All",query="";
-    const filters=document.getElementById("filters"),cards=document.getElementById("cards");
-    function render(){
-      filters.innerHTML=categories.map(c=>'<button class="chip" type="button" data-cat="'+c+'" aria-pressed="'+(active===c)+'">'+c+'</button>').join("");
-      const found=items.filter(x=>(active==="All"||x.cat===active)&&(x.name+" "+x.desc+" "+x.cat).toLowerCase().includes(query));
-      cards.innerHTML=found.length?found.map(x=>'<article class="tile"><div class="emoji" aria-hidden="true">'+x.icon+'</div><h3>'+x.name+'</h3><p>'+x.desc+'</p></article>').join(""):'<div class="empty">No matching categories. Try another search.</div>';
-    }
-    filters.addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;active=b.dataset.cat;render()});
-    document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();query=document.getElementById("searchInput").value.trim().toLowerCase();active="All";render()});
-    document.getElementById("searchInput").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
-    document.getElementById("year").textContent=new Date().getFullYear();render();
-    if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-  </script>
-</body>
-</html>
+<div class="wrap">
+<header>
+<a class="brand" href="./" aria-label="WORLDHUB home"><span class="mark">W</span><span>WORLDHUB</span></a>
+<nav aria-label="Main navigation"><a href="#explore">Explore</a><a href="#workspace">Workspace</a><a href="#about">About</a></nav>
+</header>
+<main>
+<div class="hero">
+<div><div class="eyebrow">One world · one hub</div><h1>Everyday life. Business. Connected.</h1>
+<p class="lead">Explore useful categories, organise simple demo records and discover learning, career and community resources in one place.</p>
+<form class="search" id="searchForm" role="search"><input id="searchInput" type="search" placeholder="Search WORLDHUB categories…" aria-label="Search WORLDHUB categories"><button class="btn" type="submit">Search</button></form>
+</div>
+<aside class="hero-card"><h2 style="margin:0 0 8px">Your world, organised</h2><p style="color:var(--muted);margin-top:0">A simple starting point for useful discovery.</p><div class="stats"><div class="stat"><strong>6</strong><span>Discovery areas</span></div><div class="stat"><strong>Offline</strong><span>After first visit</span></div></div><p class="status" id="installStatus" aria-live="polite"></p><button class="btn small" id="installBtn" hidden>Install WORLDHUB</button></aside>
+</div>
+<section id="explore">
+<div class="head"><div><div class="eyebrow">Discover</div><h2>Explore categories</h2><p>Search or choose a category to get started.</p></div></div>
+<div class="filters" id="filters" aria-label="Category filters"></div><div class="grid" id="cards" aria-live="polite"></div>
+</section>
+<section id="workspace">
+<div class="head"><div><div class="eyebrow">Personal workspace</div><h2>Local demo tools</h2><p>Records stay in this browser on this device only.</p></div></div>
+<div class="navtabs" role="tablist" aria-label="Workspace sections">
+<button class="tab" role="tab" data-view="business" aria-selected="true">Business notes</button>
+<button class="tab" role="tab" data-view="market" aria-selected="false">Listing drafts</button>
+<button class="tab" role="tab" data-view="people" aria-selected="false">Contacts</button>
+</div>
+<div class="panel view active" id="business" role="tabpanel"><h3>Business notes</h3><div class="formgrid"><input class="field" id="bizName" placeholder="Business / customer"><input class="field" id="bizType" placeholder="Note type"><input class="field" id="bizAmount" type="number" min="0" step="0.01" placeholder="Amount (optional)"></div><button class="btn small" data-add="business">Save local note</button><div class="records" id="bizRows"></div></div>
+<div class="panel view" id="market" role="tabpanel"><h3>Listing drafts</h3><div class="formgrid"><input class="field" id="itemName" placeholder="Product or service"><input class="field" id="itemPrice" placeholder="Price (optional)"><input class="field" id="itemCategory" placeholder="Category"></div><button class="btn small" data-add="market">Save draft locally</button><div class="records" id="marketRows"></div></div>
+<div class="panel view" id="people" role="tabpanel"><h3>Contact notes</h3><div class="formgrid"><input class="field" id="personName" placeholder="Name or organisation"><input class="field" id="personService" placeholder="Public service / skill"></div><button class="btn small" data-add="people">Save note locally</button><div class="records" id="peopleRows"></div></div>
+<p class="status" id="saveStatus" aria-live="polite"></p>
+<div class="notice">Demo-only storage: do not enter passwords, bank details, identity numbers or other sensitive information. These notes are not uploaded or synced.</div>
+</section>
+<section id="about"><div class="notice"><strong>Current project status:</strong> WORLDHUB is a working static/PWA prototype. The local tools save data only in this browser. Real accounts, cloud database, public listings, messaging, admin permissions, payment collection and payouts are not connected. No earnings or payment service are promised.</div></section>
+</main>
+<footer><span>© <span id="year"></span> WORLDHUB</span><span>Prototype release · Privacy-first local demo</span></footer>
+</div>
+<script>
+"use strict";
+const categories=[
+{name:"Business & Services",cat:"Business",icon:"🏢",desc:"Explore business resources and everyday services."},
+{name:"Learning & Education",cat:"Learning",icon:"📚",desc:"Discover learning resources and skills."},
+{name:"Work & Careers",cat:"Careers",icon:"💼",desc:"Explore career guidance and professional resources."},
+{name:"Travel & Places",cat:"Travel",icon:"🌍",desc:"Find inspiration for places and trip planning."},
+{name:"Technology",cat:"Technology",icon:"💡",desc:"Explore digital tools and practical technology guides."},
+{name:"Community",cat:"Community",icon:"🤝",desc:"Discover community projects and public resources."}
+];
+let active="All",query="",db={business:[],market:[],people:[]};
+const $=id=>document.getElementById(id);
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function loadData(){try{const raw=localStorage.getItem("worldhub_demo_v2");if(!raw)return;const parsed=JSON.parse(raw);for(const key of Object.keys(db)){if(Array.isArray(parsed[key]))db[key]=parsed[key].filter(x=>x&&typeof x==="object").slice(0,200)}}catch{db={business:[],market:[],people:[]};$("saveStatus").textContent="Saved demo data could not be read; a fresh local workspace is ready."}}
+function renderCategories(){const names=["All",...categories.map(x=>x.cat)];$("filters").innerHTML=names.map(c=>'<button class="chip" type="button" data-cat="'+escapeHTML(c)+'" aria-pressed="'+(active===c)+'">'+escapeHTML(c)+'</button>').join("");const found=categories.filter(x=>(active==="All"||x.cat===active)&&(x.name+" "+x.cat+" "+x.desc).toLowerCase().includes(query));$("cards").innerHTML=found.length?found.map(x=>'<article class="tile"><div class="emoji" aria-hidden="true">'+x.icon+'</div><h3>'+escapeHTML(x.name)+'</h3><p>'+escapeHTML(x.desc)+'</p></article>').join(""):'<div class="empty">No matching categories. Try another search.</div>'}
+function persist(){try{localStorage.setItem("worldhub_demo_v2",JSON.stringify(db));return true}catch{$("saveStatus").textContent="This browser could not save the note. Check available device storage.";return false}}
+function renderRecords(){for(const kind of Object.keys(db)){const id=kind==="business"?"bizRows":kind==="market"?"marketRows":"peopleRows";$(id).innerHTML=db[kind].map((item,index)=>'<div class="record"><span>'+Object.values(item).map(escapeHTML).filter(Boolean).join(" · ")+'</span><button class="btn secondary small" type="button" data-delete="'+kind+'" data-index="'+index+'" aria-label="Delete note">Delete</button></div>').join("")||'<div class="empty">No local notes saved yet.</div>'}}
+function addRecord(kind){let item={};if(kind==="business")item={name:$("bizName").value.trim(),type:$("bizType").value.trim(),amount:$("bizAmount").value.trim()};if(kind==="market")item={name:$("itemName").value.trim(),price:$("itemPrice").value.trim(),category:$("itemCategory").value.trim()};if(kind==="people")item={name:$("personName").value.trim(),service:$("personService").value.trim()};if(!item.name){$("saveStatus").textContent="Please enter a name or title first.";return}if(db[kind].length>=200){$("saveStatus").textContent="This demo section has reached its 200-note limit.";return}db[kind].push(item);if(persist()){$("saveStatus").textContent="Saved on this device only.";renderRecords();document.querySelectorAll("#"+kind+" input").forEach(el=>el.value="")}}
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;active=b.dataset.cat;renderCategories()});
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();query=$("searchInput").value.trim().toLowerCase();active="All";renderCategories()});
+$("searchInput").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();active="All";renderCategories()});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===b.dataset.view))}));
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addRecord(b.dataset.add)));
+document.querySelector("#workspace").addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;const kind=b.dataset.delete,index=Number(b.dataset.index);if(!Number.isInteger(index)||!db[kind])return;db[kind].splice(index,1);if(persist()){renderRecords();$("saveStatus").textContent="Local note deleted."}});
+$("year").textContent=String(new Date().getFullYear());loadData();renderCategories();renderRecords();
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installBtn").hidden=true});
+</script>
+</body></html>
