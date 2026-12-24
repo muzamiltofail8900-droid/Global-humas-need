@@ -166,6 +166,24 @@ footer{border-color:#dce4ef;color:#62738b}
    <button class="btn small" id="erpAddOrder" type="button">Save order record</button><p class="suite-muted">Demo register only. Not connected to accounting, banking, tax filing or payment rails.</p>
    <div style="overflow:auto;margin-top:12px"><table class="suite-table"><thead><tr><th>Reference</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead><tbody id="erpOrderRows"></tbody></table></div>
   </article>
+  <article class="suite-card wide" id="erpAccounting">
+   <div class="eyebrow">ERP · Financial accounting</div><h3>General ledger & journal vouchers</h3>
+   <p class="suite-muted">Create balanced double-entry journal vouchers and review account balances. Records are stored in this browser only; this is not a statutory ledger or bank connection.</p>
+   <div class="formgrid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr))">
+    <input class="field" id="glDate" type="date" aria-label="Voucher date">
+    <input class="field" id="glRef" maxlength="30" placeholder="Voucher reference">
+    <input class="field" id="glDescription" maxlength="120" placeholder="Description / narration">
+    <select class="field" id="glDebitAccount"><option value="Cash">Cash</option><option value="Bank">Bank</option><option value="Accounts Receivable">Accounts Receivable</option><option value="Inventory">Inventory</option><option value="Accounts Payable">Accounts Payable</option><option value="Sales Revenue">Sales Revenue</option><option value="Service Revenue">Service Revenue</option><option value="Rent Expense">Rent Expense</option><option value="Salary Expense">Salary Expense</option><option value="Utilities Expense">Utilities Expense</option><option value="Other Expense">Other Expense</option><option value="Owner Capital">Owner Capital</option></select>
+    <input class="field" id="glDebit" type="number" min="0.01" step="0.01" placeholder="Debit amount">
+    <select class="field" id="glCreditAccount"><option value="Sales Revenue">Sales Revenue</option><option value="Bank">Bank</option><option value="Cash">Cash</option><option value="Accounts Payable">Accounts Payable</option><option value="Accounts Receivable">Accounts Receivable</option><option value="Inventory">Inventory</option><option value="Owner Capital">Owner Capital</option><option value="Rent Expense">Rent Expense</option><option value="Salary Expense">Salary Expense</option><option value="Utilities Expense">Utilities Expense</option><option value="Other Expense">Other Expense</option></select>
+    <input class="field" id="glCredit" type="number" min="0.01" step="0.01" placeholder="Credit amount">
+   </div>
+   <button class="btn small" id="glPost" type="button">Post balanced journal</button><p class="status" id="glStatus" aria-live="polite">Debit and credit must match before posting.</p>
+   <div class="suite-kpi" id="glEntryCount">0</div><div class="suite-muted">Journal vouchers recorded</div>
+   <div style="overflow:auto;margin-top:12px"><table class="suite-table"><thead><tr><th>Date</th><th>Reference</th><th>Narration</th><th>Debit account</th><th>Credit account</th><th>Amount</th></tr></thead><tbody id="glRows"></tbody></table></div>
+   <div class="head" style="margin-top:18px"><div><h3>Trial balance</h3><p class="suite-muted">Calculated from posted journal entries.</p></div><button class="btn secondary small" id="glExport" type="button">Export ledger CSV</button></div>
+   <div style="overflow:auto"><table class="suite-table"><thead><tr><th>Account</th><th>Debit</th><th>Credit</th></tr></thead><tbody id="glBalances"></tbody><tfoot id="glTotals"></tfoot></table></div>
+  </article>
   <article class="suite-card wide">
    <div class="eyebrow">Cloud & AI integrations</div><h3>Connect business services</h3><p class="suite-muted">These are official product destinations, not active WORLDHUB connections. Real connections need provider-approved OAuth/API setup and server-side secret storage.</p>
    <div class="connector"><div><strong>Microsoft Excel & Microsoft 365</strong><small>Spreadsheet and productivity platform</small></div><a class="btn secondary small" href="https://www.microsoft.com/microsoft-365/excel" target="_blank" rel="noopener noreferrer">Official site</a></div>
@@ -598,6 +616,34 @@ $("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;inst
   if(match[1]==="MIN")return Math.min(...vals);
   return Math.max(...vals);
  }
+ let journal=load("worldhub_erp_journal_v1",[]);
+ function renderLedger(){
+  const rows=get("glRows"),balances=get("glBalances");if(!rows||!balances)return;
+  rows.innerHTML=journal.length?journal.slice().reverse().map(x=>"<tr><td>"+escapeHTML(x.date)+"</td><td>"+escapeHTML(x.ref)+"</td><td>"+escapeHTML(x.description)+"</td><td>"+escapeHTML(x.debitAccount)+"</td><td>"+escapeHTML(x.creditAccount)+"</td><td>"+Number(x.amount).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+"</td></tr>").join(""):'<tr><td colspan="6" class="suite-muted">No journal vouchers posted.</td></tr>';
+  const totals={};journal.forEach(x=>{totals[x.debitAccount]??={debit:0,credit:0};totals[x.creditAccount]??={debit:0,credit:0};totals[x.debitAccount].debit+=x.amount;totals[x.creditAccount].credit+=x.amount});
+  const accounts=Object.keys(totals).sort();
+  balances.innerHTML=accounts.length?accounts.map(a=>"<tr><td>"+escapeHTML(a)+"</td><td>"+totals[a].debit.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+"</td><td>"+totals[a].credit.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+"</td></tr>").join(""):'<tr><td colspan="3" class="suite-muted">No balances yet.</td></tr>';
+  const debit=journal.reduce((n,x)=>n+x.amount,0),credit=debit;
+  get("glTotals").innerHTML='<tr><th>Total</th><th>'+debit.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+'</th><th>'+credit.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+'</th></tr>';
+  get("glEntryCount").textContent=journal.length.toLocaleString();
+ }
+ get("glDate").value=new Date().toISOString().slice(0,10);
+ get("glPost")?.addEventListener("click",()=>{
+  const date=get("glDate").value,ref=get("glRef").value.trim(),description=get("glDescription").value.trim(),debitAccount=get("glDebitAccount").value,creditAccount=get("glCreditAccount").value,debit=safeNum(get("glDebit").value),credit=safeNum(get("glCredit").value);
+  if(!date||!ref||!description||!get("glDebit").value||!get("glCredit").value||debit<=0||credit<=0){get("glStatus").textContent="Complete date, reference, narration and positive debit/credit amounts.";return}
+  if(debitAccount===creditAccount){get("glStatus").textContent="Choose two different accounts.";return}
+  if(Math.round(debit*100)!==Math.round(credit*100)){get("glStatus").textContent="Not posted: debit and credit must be exactly equal.";return}
+  if(journal.some(x=>x.ref.toLowerCase()===ref.toLowerCase())){get("glStatus").textContent="Reference already exists. Use a unique voucher reference.";return}
+  journal.push({date,ref,description,debitAccount,creditAccount,amount:Math.round(debit*100)/100,createdAt:new Date().toISOString()});
+  if(!store("worldhub_erp_journal_v1",journal)){journal.pop();get("glStatus").textContent="Storage is full or unavailable; voucher was not saved.";return}
+  ["glRef","glDescription","glDebit","glCredit"].forEach(id=>get(id).value="");
+  get("glStatus").textContent="Balanced journal voucher posted and saved on this device.";renderLedger();
+ });
+ get("glExport")?.addEventListener("click",()=>{
+  const lines=[["Date","Reference","Narration","Debit account","Credit account","Amount"],...journal.map(x=>[x.date,x.ref,x.description,x.debitAccount,x.creditAccount,x.amount])];
+  const csv=lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="worldhub-general-ledger.csv";a.click();URL.revokeObjectURL(url);
+ });
  function renderSheet(){
   const table=get("worldSheet");if(!table)return;
   let out="<thead><tr><th></th>"+Array.from({length:6},(_,c)=>"<th>"+colName(c)+"</th>").join("")+"</tr></thead><tbody>";
@@ -620,7 +666,7 @@ $("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;inst
  get("erpAddItem")?.addEventListener("click",()=>{const name=get("erpItem").value.trim(),sku=get("erpSku").value.trim(),qty=Number(get("erpQty").value),cost=Number(get("erpCost").value);if(!name||!Number.isInteger(qty)||qty<0||!Number.isFinite(cost)||cost<0){get("erpStatus").textContent="Enter item name, whole-number quantity and valid non-negative cost.";return}inventory.push({name,sku,qty,cost});store("worldhub_erp_inventory_v1",inventory);["erpItem","erpSku","erpQty","erpCost"].forEach(id=>get(id).value="");get("erpStatus").textContent="Inventory item saved on this device.";renderERP()});
  get("erpInventoryRows")?.addEventListener("click",e=>{const b=e.target.closest("[data-erp-remove]");if(!b)return;inventory.splice(Number(b.dataset.erpRemove),1);store("worldhub_erp_inventory_v1",inventory);renderERP()});
  get("erpAddOrder")?.addEventListener("click",()=>{const ref=get("erpOrderRef").value.trim(),customer=get("erpCustomer").value.trim(),amount=Number(get("erpOrderAmount").value),status=get("erpOrderStatus").value;if(!ref||!customer||!Number.isFinite(amount)||amount<0){get("erpStatus").textContent="Enter order reference, customer and a valid non-negative amount.";return}orders.unshift({ref,customer,amount,status});store("worldhub_erp_orders_v1",orders);["erpOrderRef","erpCustomer","erpOrderAmount"].forEach(id=>get(id).value="");get("erpStatus").textContent="Order record saved locally. This is not an accounting posting.";renderERP()});
- renderSheet();renderERP();
+ renderSheet();renderERP();renderLedger();
 })();
 
 </script>
