@@ -40,7 +40,14 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 ## Deployment
 
 The deployment workflow is `.github/workflows/deploy-pages.yml`. Its latest successful deployment run is available at:
-https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51511968784
+https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51528433016
+
+Latest automated validation on commit `14c745ebf5a3c6fff9243fb6361d55df94be01e2` passed:
+- [App validation](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51535496874)
+- [Website quality checks](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51535496890)
+- [Archive validation](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51535496914)
+
+See [Google Play release checklist](docs/PLAY-STORE-RELEASE-CHECKLIST.md) for the remaining production gates.
 
 ## Supabase
 
