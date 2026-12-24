@@ -9,6 +9,7 @@ on:
       - "sw.js"
       - "icon.svg"
       - "README.md"
+      - "supabase/migrations/**"
       - ".github/workflows/validate-app.yml"
   pull_request:
     branches: [main]
@@ -64,6 +65,21 @@ jobs:
           if "navigator.serviceWorker.register" not in html:
               raise SystemExit("Service worker registration missing")
           print("PASS: HTML structure, unique IDs, manifest, icons and PWA registration")
+          PY
+      - name: Verify marketplace moderation migration
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          migrations = list(Path("supabase/migrations").glob("*.sql"))
+          if not migrations:
+              raise SystemExit("No Supabase migrations found")
+          for path in migrations:
+              sql = path.read_text()
+              if re.search(r'create\\s+policy\\s+"Users can publish own draft listings"', sql, re.I):
+                  raise SystemExit(f"Unsafe direct-publish policy found in {path}")
+          print(f"PASS: checked {len(migrations)} migration file(s); no direct-publish bypass")
           PY
       - name: Check JavaScript syntax
         run: |
