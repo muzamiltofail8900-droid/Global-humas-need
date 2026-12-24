@@ -1,26 +1,34 @@
 # WORLDHUB
 
-A global hub project intended to bring useful services and information together in one platform.
+WORLDHUB is a local-first web/PWA prototype for exploring business, learning, careers, travel, technology and community categories.
 
-## Repository contents
+## Open and install
 
-- `WORLDHUB-starter.zip` — starter project archive.
-- `worldhub_installable_pwa.zip` — installable PWA package archive.
-- `Global-humas-need-main.zip` — uploaded project archive.
+- The website entry point is `index.html`.
+- The PWA manifest is `manifest.webmanifest`; the icon is `icon.svg`.
+- The offline service worker is `sw.js`.
+- Serve the repository over HTTPS to use PWA installation and offline caching. On Android Chrome, use the browser's Install app / Add to Home screen option when available.
 
-## Current status
+## Current working features
 
-This repository contains uploaded starter/PWA ZIP packages. A public GitHub repository does not by itself mean the application is deployed as a live website or Android app. Hosting, production configuration, authentication, database, admin tools, payment-provider integration, and Android packaging/release must be implemented and tested before those features can be considered live.
+- Responsive dashboard and category search/filter.
+- Business notes, listing drafts and contact notes stored locally in the current browser.
+- Local note deletion.
+- Basic offline shell caching and PWA installation prompt support.
+- GitHub Actions archive and app validation workflows.
 
-## Next steps
+## Important limitations
 
-1. Extract and inspect the project archives.
-2. Select and validate the main application source.
-3. Configure secure authentication and database services.
-4. Implement and test admin and payment workflows using a supported payment provider.
-5. Deploy the web application and verify its production URL.
-6. Build and test the Android package.
+This is a front-end prototype, not a complete production platform. Local notes do not sync to a server. There is no live user registration/login, cloud database, verified business directory, messaging, admin backend, payment collection, subscriptions, payouts, or native Android APK. No income or earnings are promised. Do not enter passwords, identity numbers, bank details, or other sensitive information into the demo.
+
+## Deploy with GitHub Pages
+
+The deployment workflow is in `.github/workflows/deploy-pages.yml`. The GitHub Pages site must first be enabled for this repository and set to use **GitHub Actions** under repository Settings → Pages → Build and deployment. The connected GitHub integration cannot grant itself the repository's Pages administration permission, so the workflow cannot create that Pages site automatically. Once Pages is enabled, rerun the workflow from the Actions tab.
+
+## Original uploaded archives
+
+The ZIP archives were extracted and checked. They contain earlier starter/PWA prototypes, including a localStorage demo and a basic Supabase profile SQL schema. The archive report is generated in the source-inspection workflow artifact. The earlier ZIP versions are retained as originals; the active root app is the updated `index.html`.
 
 ## Security
 
-Do not commit passwords, API keys, payment secrets, or bank-card details. Use deployment-platform environment variables and verified bank-account details through a regulated payment provider.
+Never commit passwords, API keys, service-role keys, payment secrets, bank-card details, PINs or OTPs. A real backend, authentication, database, moderation, privacy review and regulated payment setup require separate implementation and testing.
