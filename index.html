@@ -90,8 +90,11 @@ body.dashboard-mode main>section:not(#homeDashboard){display:none!important}
 body.dashboard-mode .hero{display:none!important}
 body.dashboard-mode #homeDashboard{display:block!important}
 body.tool-mode #homeDashboard{display:none!important}
+/* Keep the shared WORLDHUB header, but show only the selected tool workspace. */
+body.tool-mode .hero,body.tool-mode footer{display:none!important}
 body.tool-mode main>section{display:none!important}
 body.tool-mode main>section.tool-active{display:block!important}
+body.tool-mode main>section.tool-active~section{display:none!important}
 body.tool-mode #businessSuite .suite-card{display:none!important}
 body.tool-mode #businessSuite .suite-card.tool-subactive{display:block!important}
 body.tool-mode #businessSuite .head{display:none!important}
