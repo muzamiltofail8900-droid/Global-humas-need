@@ -40,7 +40,7 @@ footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);fon
 <div class="wrap">
 <header>
 <a class="brand" href="./" aria-label="WORLDHUB home"><span class="mark">W</span><span>WORLDHUB</span></a>
-<nav aria-label="Main navigation"><a href="#explore">Explore</a><a href="#workspace">Workspace</a><a href="#about">About</a></nav>
+<nav aria-label="Main navigation"><a href="#explore">Explore</a><a href="#globalData">Global Data</a><a href="#workspace">Workspace</a><a href="#about">About</a></nav>
 </header>
 <main>
 <div class="hero">
@@ -72,6 +72,17 @@ footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);fon
 <section id="publicListings">
 <div class="head"><div><div class="eyebrow">Community</div><h2>Published listings</h2><p>Public listings appear here when available.</p></div></div>
 <div class="grid" id="publicRows"><div class="empty">Loading public listings…</div></div>
+</section>
+
+<section id="globalData">
+<div class="head"><div><div class="eyebrow">Connected knowledge</div><h2>Global Data Directory</h2><p>Find trusted public information from international organisations. WORLDHUB links to these sources; it does not copy private databases.</p></div></div>
+<div class="panel">
+<div class="search" style="margin:0;max-width:none"><input id="dataSearch" type="search" placeholder="Search health, education, food, economy…" aria-label="Search global data sources"><button class="btn" id="clearDataSearch" type="button">Clear</button></div>
+<div class="filters" id="dataFilters" aria-label="Filter data sources"></div>
+<p class="status" id="dataCount" aria-live="polite"></p>
+<div class="grid" id="dataSources"></div>
+<p class="notice" style="margin-top:14px">Source terms and update schedules vary. Always check each provider's licence, privacy rules and API conditions before reusing data.</p>
+</div>
 </section>
 <section id="explore">
 <div class="head"><div><div class="eyebrow">Discover</div><h2>Explore categories</h2><p>Search or choose a category to get started.</p></div></div>
@@ -106,6 +117,26 @@ const categories=[
 {name:"Community",cat:"Community",icon:"🤝",desc:"Discover community projects and public resources."}
 ];
 let active="All",query="",db={business:[],market:[],people:[]};
+const globalSources=[
+{name:"World Bank Open Data",area:"Economy",icon:"🌐",desc:"Development indicators, country profiles and economic statistics.",url:"https://data.worldbank.org/",tags:"economy development poverty population country indicators"},
+{name:"UN System Data Commons",area:"People",icon:"🌍",desc:"Public UN system statistics across people, society and development.",url:"https://data.un.org/",tags:"people society population migration labour development"},
+{name:"FAOSTAT",area:"Food",icon:"🌾",desc:"Food, agriculture, crops, livestock and forestry statistics.",url:"https://www.fao.org/faostat/en/",tags:"food agriculture crops farming livestock forestry"},
+{name:"WHO Global Health Observatory",area:"Health",icon:"🩺",desc:"Global health statistics and indicators from WHO.",url:"https://www.who.int/data/gho",tags:"health disease public health indicators"},
+{name:"UNESCO Institute for Statistics",area:"Education",icon:"🎓",desc:"International statistics on education, science and culture.",url:"https://uis.unesco.org/",tags:"education science culture literacy learning"},
+{name:"UNICEF Data",area:"Children & Families",icon:"🧩",desc:"Statistics and research about children and families worldwide.",url:"https://data.unicef.org/",tags:"children families education health water protection"}
+];
+let dataArea="All",dataQuery="";
+function renderGlobalSources(){
+ const areas=["All",...new Set(globalSources.map(x=>x.area))];
+ $("dataFilters").innerHTML=areas.map(a=>'<button class="chip" type="button" data-data-area="'+escapeHTML(a)+'" aria-pressed="'+(dataArea===a)+'">'+escapeHTML(a)+'</button>').join("");
+ const rows=globalSources.filter(x=>(dataArea==="All"||x.area===dataArea)&&(x.name+" "+x.area+" "+x.desc+" "+x.tags).toLowerCase().includes(dataQuery));
+ $("dataSources").innerHTML=rows.length?rows.map(x=>'<article class="tile"><div class="emoji" aria-hidden="true">'+x.icon+'</div><h3>'+escapeHTML(x.name)+'</h3><p>'+escapeHTML(x.desc)+'</p><p style="margin-top:12px"><a class="btn secondary small" href="'+x.url+'" target="_blank" rel="noopener noreferrer">Open official source ↗</a></p></article>').join(""):'<div class="empty">No sources match. Try another keyword or category.</div>';
+ $("dataCount").textContent=rows.length+" trusted public source"+(rows.length===1?"":"s")+" shown · Directory links only";
+}
+$("dataFilters").addEventListener("click",e=>{const b=e.target.closest("[data-data-area]");if(!b)return;dataArea=b.dataset.dataArea;renderGlobalSources()});
+$("dataSearch").addEventListener("input",e=>{dataQuery=e.target.value.trim().toLowerCase();renderGlobalSources()});
+$("clearDataSearch").addEventListener("click",()=>{$("dataSearch").value="";dataQuery="";dataArea="All";renderGlobalSources()});
+
 const $=id=>document.getElementById(id);
 const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function loadData(){try{const raw=localStorage.getItem("worldhub_demo_v2");if(!raw)return;const parsed=JSON.parse(raw);for(const key of Object.keys(db)){if(Array.isArray(parsed[key]))db[key]=parsed[key].filter(x=>x&&typeof x==="object").slice(0,200)}}catch{db={business:[],market:[],people:[]};$("saveStatus").textContent="Saved demo data could not be read; a fresh local workspace is ready."}}
@@ -119,7 +150,7 @@ $("searchInput").addEventListener("input",e=>{query=e.target.value.trim().toLowe
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===b.dataset.view))}));
 document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addRecord(b.dataset.add)));
 document.querySelector("#workspace").addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;const kind=b.dataset.delete,index=Number(b.dataset.index);if(!Number.isInteger(index)||!db[kind])return;db[kind].splice(index,1);if(persist()){renderRecords();$("saveStatus").textContent="Local note deleted."}});
-$("year").textContent=String(new Date().getFullYear());loadData();renderCategories();renderRecords();
+$("year").textContent=String(new Date().getFullYear());loadData();renderCategories();renderRecords();renderGlobalSources();
 
 const SUPABASE_URL="https://fhwtjzvlnusexvuqbcek.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_L3vtaKwrkn3s2b-CVCc8dA_KsB8cTA_";
