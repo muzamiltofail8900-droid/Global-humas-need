@@ -4,10 +4,10 @@
 
 ## Verified in CI
 
-- Android debug APK and release AAB build completed in [Android build run 51533706277](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51533706277).
-- Latest app validation passed: [run 51535496874](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51535496874).
-- Latest website quality checks passed: [run 51535496890](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51535496890).
-- Latest archive validation passed: [run 51535496914](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51535496914).
+- Android debug APK and release AAB build completed in [Android build run 51533706277](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51533706277); this package build still requires a fresh run after the latest app changes.
+- Latest app validation passed: [run 51537154526](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51537154526).
+- Latest website quality checks passed: [run 51537202205](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51537202205).
+- Latest archive validation passed: [run 51537202209](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51537202209).
 - GitHub Pages deployment workflow passed: [run 51528433016](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51528433016).
 
 ## Required before production upload
@@ -18,7 +18,7 @@
 - [ ] Publish a real, accessible privacy policy that identifies the operator, collected data, purposes, retention/deletion practices, third-party processors, and contact route. The policy must match the shipped app and backend configuration.
 - [ ] Provide working support/contact details and complete store listing assets, app description, screenshots, and content rating.
 - [ ] Complete Play Console app-access instructions for any gated features and provide reviewer-safe test credentials through Play Console's secure mechanism only, if required.
-- [x] Implement self-service account deletion with fresh password re-authentication and server-side cleanup of user-owned profiles, listings, saved items, reports and messages. The endpoint is deployed as `worldhub-delete-account` v1. End-to-end deletion testing remains required before release.
+- [x] Implement self-service account deletion with fresh password re-authentication and server-side cleanup of user-owned profiles, listings, saved items, reports and messages. The endpoint is deployed as `worldhub-delete-account` v2. End-to-end deletion testing remains required before release.
 - [ ] Confirm target audience, age suitability, ads declaration, permissions, account deletion requirements, and all other Play Console declarations against actual product behavior and current Google policies.
 - [ ] Configure a production upload key using a secure, adult-managed process. Never commit the keystore or passwords. The current CI artifact is not confirmed to be signed with a production upload key.
 - [ ] Build and verify the production-signed AAB, record its SHA-256 digest, and retain a protected backup of the signing material.
