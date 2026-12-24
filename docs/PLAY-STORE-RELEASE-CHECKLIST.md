@@ -5,8 +5,11 @@
 ## Verified in CI and backend
 
 - Android debug APK and release AAB compiled and package checks passed: [build run 51539080549](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51539080549). Artifact: `WORLDHUB-Android-Packages` (available until 23 January 2027).
-- Website deployment passed: [run 51539145255](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51539145255).
-- ZIP archive validation passed: [run 51539145324](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51539145324).
+- Website deployment passed, including the new inline JavaScript syntax-check step: [run 51542401901](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51542401901).
+- Website structure and JavaScript quality checks passed: [run 51542451227](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51542451227).
+- App validation passed, including JavaScript syntax, manifest/PWA checks and pinned-action checks: [run 51542451221](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51542451221).
+- ZIP archive validation passed: [run 51542451295](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51542451295).
+- Community listing reports now use a mobile-safe in-page form instead of a browser prompt. Automated syntax/structure checks passed; actual report submission still requires end-to-end testing with a dedicated test account.
 - Supabase Security Advisor: no findings at last check (24 December 2026).
 - Supabase Health Advisor: no findings at last check (24 December 2026).
 - Supabase Performance Advisor: 8 informational unused-index notices. These indexes have not been removed because usage should be reviewed over a representative workload before changing production schema.
