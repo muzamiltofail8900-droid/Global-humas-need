@@ -1,7 +1,7 @@
 "use strict";
 
-const CACHE = "worldhub-shell-v10";
-const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "worldhub-shell-v11";
+const APP_FILES = ["./", "./index.html", "./operations.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_FILES)));
@@ -28,13 +28,13 @@ self.addEventListener("fetch", event => {
     event.respondWith(
       fetch(request)
         .then(response => {
-          if (response.ok) {
+          if (response.ok && response.type === "basic") {
             const copy = response.clone();
-            caches.open(CACHE).then(cache => cache.put("./index.html", copy));
+            caches.open(CACHE).then(cache => cache.put(request, copy));
           }
           return response;
         })
-        .catch(async () => (await caches.match("./index.html")) || Response.error())
+        .catch(async () => (await caches.match(request)) || (await caches.match("./index.html")) || Response.error())
     );
     return;
   }
