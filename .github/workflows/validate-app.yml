@@ -34,7 +34,7 @@ jobs:
           failures = []
           for path in files:
               for number, line in enumerate(path.read_text().splitlines(), 1):
-                  match = re.match(r"^\\s*uses:\\s*([^\\s#]+)", line)
+                  match = re.match(r"^\s*uses:\s*([^\s#]+)", line)
                   if not match:
                       continue
                   ref = match.group(1)
@@ -43,7 +43,7 @@ jobs:
                   if not re.search(r"@[0-9a-f]{40}$", ref, re.I):
                       failures.append(f"{path}:{number}: {ref}")
           if failures:
-              raise SystemExit("Unpinned external actions found:\\n" + "\\n".join(failures))
+              raise SystemExit("Unpinned external actions found:\n" + "\n".join(failures))
           print(f"PASS: all external actions in {len(files)} workflow/action files use immutable 40-character SHAs")
           PY
       - name: Validate manifest and required PWA files
