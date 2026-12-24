@@ -2,10 +2,23 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f7fb"><title>WORLDHUB Operations Center</title>
 <style>
 :root{font-family:Inter,system-ui,Arial,sans-serif;color:#142238;background:#f4f7fb}*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #dce4ef;padding:16px max(20px,calc((100% - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;position:sticky;top:0}a{color:#087e8b;text-decoration:none;font-weight:700}.wrap{max-width:1200px;margin:auto;padding:24px 18px}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;margin:8px 0}h2{font-size:21px;margin:0 0 14px}.muted{color:#62738b;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid #dce4ef;border-radius:16px;padding:18px;min-width:0;box-shadow:0 8px 24px #19355308}.wide{grid-column:1/-1}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}input,select{width:100%;min-width:0;padding:11px;border:1px solid #d5deea;border-radius:9px;background:#fff;color:#142238;font:inherit}button,.button{border:0;border-radius:9px;background:linear-gradient(110deg,#087e8b,#315bd6);color:#fff;padding:10px 14px;font-weight:750;cursor:pointer;display:inline-block}button.secondary{background:#eef3f8;color:#29415f;border:1px solid #d5deea}.status{min-height:20px;color:#087e8b;font-size:12px}.tablewrap{overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #e5ebf3;white-space:nowrap}th{color:#62738b;background:#f8fafc}.kpi{font-size:26px;font-weight:850;color:#087e8b;margin-top:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tasks{display:grid;gap:8px}.task{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid #e1e8f0;border-radius:10px}.task small{display:block;color:#62738b}@media(max-width:720px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.fields{grid-template-columns:1fr}header{padding:12px 16px}}
+
+/* WORLDHUB professional module workspace */
+.workspace-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:20px 0}
+.workspace-nav button{background:#fff;color:#21324b;border:1px solid #dce4ef;text-align:left;min-height:48px;box-shadow:0 3px 12px #19355308}
+.workspace-nav button.active{background:#102a43;color:#fff;border-color:#102a43}
+.dashboard-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.dashboard-stat{background:linear-gradient(145deg,#fff,#f7fbff);border:1px solid #dce4ef;border-radius:14px;padding:16px}
+.dashboard-stat strong{display:block;font-size:25px;color:#087e8b;margin-top:5px}
+.module-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.module-card{display:none}
+.module-card.module-visible{display:block}
+.workspace-label{font-size:11px;letter-spacing:.12em;font-weight:800;color:#6b7d93;margin:22px 0 8px}
+@media(min-width:900px){.workspace-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style></head><body>
 <header><strong>WORLDHUB · Operations</strong><a href="./">← Main WORLDHUB</a></header>
 <main class="wrap"><p class="muted">BUSINESS OPERATIONS WORKSPACE</p><h1>Run your business from one place.</h1><p class="muted">CRM, sales, expenses, HR, projects, inventory, procurement, leave, budgets and fixed assets. Records are stored in this browser only—not cloud-synchronised or shared with other users.</p>
-<div class="grid">
+<p class="workspace-label">DASHBOARD OVERVIEW · SELECT A TOOL TO OPEN ITS WORKSPACE</p><div class="dashboard-overview" id="dashboardOverview"><div class="dashboard-stat">Business contacts<strong id="dashContacts">0</strong></div><div class="dashboard-stat">Sales invoices<strong id="dashInvoices">0</strong></div><div class="dashboard-stat">Recorded expenses<strong id="dashExpenses">0</strong></div><div class="dashboard-stat">Stock items<strong id="dashStock">0</strong></div><div class="dashboard-stat">Open tasks<strong id="dashTasks">0</strong></div><div class="dashboard-stat">Journal vouchers<strong id="dashJournals">0</strong></div></div><p class="workspace-label">TOOL MODULES · CLICK A MODULE TO OPEN ITS DATA</p><nav class="workspace-nav" id="workspaceNav" aria-label="Business tool modules"></nav><div class="grid" id="moduleGrid">
 <section class="card"><h2>CRM · Customers & suppliers</h2><div class="fields"><input id="cName" placeholder="Person / business name" maxlength="100"><select id="cType"><option>Customer</option><option>Supplier</option><option>Partner</option><option>Lead</option></select><input id="cEmail" type="email" placeholder="Email (optional)"><input id="cPhone" placeholder="Phone (optional)" maxlength="40"></div><button id="addC">Save contact</button><p class="status" id="cMsg"></p><div class="tablewrap"><table><thead><tr><th>Name</th><th>Type</th><th>Contact</th><th></th></tr></thead><tbody id="cRows"></tbody></table></div></section>
 <section class="card"><h2>Sales · Invoice register</h2><div class="fields"><input id="iNo" placeholder="Invoice number"><input id="iCustomer" placeholder="Customer"><input id="iDate" type="date"><input id="iDue" type="date"><input id="iAmount" type="number" min=".01" step=".01" placeholder="Invoice total"><select id="iStatus"><option>Unpaid</option><option>Part-paid</option><option>Paid</option></select></div><div class="actions"><button id="addI">Save invoice</button><button class="secondary" id="exportI">Export CSV</button></div><p class="status" id="iMsg"></p><div class="tablewrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Amount</th><th>Status</th></tr></thead><tbody id="iRows"></tbody></table></div></section>
 <section class="card"><h2>Finance · Expense register</h2><div class="fields"><input id="eDate" type="date"><input id="eCategory" placeholder="Category"><input id="eDesc" placeholder="Description"><input id="eAmount" type="number" min=".01" step=".01" placeholder="Amount"></div><div class="actions"><button id="addE">Record expense</button><button class="secondary" id="exportE">Export CSV</button></div><div class="kpi" id="eTotal">0.00</div><p class="muted">Total expenses recorded</p><p class="status" id="eMsg"></p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th></tr></thead><tbody id="eRows"></tbody></table></div></section>
@@ -69,4 +82,36 @@ $("addFA").onclick=()=>{let name=v("faName"),tag=v("faTag"),date=v("faDate"),cos
 $("exportFA").onclick=()=>csv("worldhub-assets.csv",["Asset","Tag","Purchase date","Cost","Useful life years","Residual value","Annual straight-line depreciation"],d.assets.map(x=>[x.name,x.tag,x.date,x.cost,x.life,x.residual,(x.cost-x.residual)/x.life]));
 
 render();
+
+/* Module-first navigation: dashboard overview stays visible; one tool opens at a time. */
+(()=>{
+ const grid=document.getElementById("moduleGrid"),nav=document.getElementById("workspaceNav");
+ if(!grid||!nav)return;
+ const cards=[...grid.querySelectorAll(":scope > section.card")];
+ const names=cards.map((card,i)=>{
+  card.classList.add("module-card");
+  const h=card.querySelector("h2");
+  const name=h?.textContent.trim()||"Business tool "+(i+1);
+  const id="wh-module-"+i;card.id=id;
+  return {card,name,id};
+ });
+ const dashboard=document.getElementById("dashboardOverview");
+ function setModule(id){
+  names.forEach(x=>x.card.classList.toggle("module-visible",x.id===id));
+  nav.querySelectorAll("button").forEach(b=>{const active=b.dataset.module===id;b.classList.toggle("active",active);b.setAttribute("aria-current",active?"page":"false")});
+  if(id==="dashboard"){names.forEach(x=>x.card.classList.remove("module-visible"));dashboard.hidden=false}
+  else dashboard.hidden=false;
+  document.getElementById("moduleGrid").scrollIntoView({behavior:"smooth",block:"start"});
+ }
+ const home=document.createElement("button");home.type="button";home.textContent="⌂  Dashboard";home.dataset.module="dashboard";home.onclick=()=>{setModule("dashboard");window.scrollTo({top:0,behavior:"smooth"})};nav.append(home);
+ names.forEach(x=>{const b=document.createElement("button");b.type="button";b.textContent=x.name;b.dataset.module=x.id;b.onclick=()=>setModule(x.id);nav.append(b)});
+ const count=(key)=>{try{const a=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(a)?a.length:0}catch{return 0}};
+ const refresh=()=>{
+  const map={dashContacts:"wh_ops_contacts",dashInvoices:"wh_ops_invoices",dashExpenses:"wh_ops_expenses",dashStock:"wh_ops_stock",dashTasks:"wh_ops_tasks",dashJournals:"worldhub_erp_journal_v1"};
+  Object.entries(map).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=count(key).toLocaleString()});
+ };
+ refresh();
+ window.addEventListener("storage",refresh);
+ setModule("dashboard");
+})();
 </script></body></html>
