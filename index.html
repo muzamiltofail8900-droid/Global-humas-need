@@ -77,6 +77,25 @@ footer{border-color:#dce4ef;color:#62738b}
 .connector strong{display:block}.connector small{display:block;color:#62738b}
 @media(max-width:760px){.suite-card,.suite-card.half{grid-column:span 12}.wrap{width:calc(100% - 26px)}header{margin:0 -13px;padding:10px 13px}nav{gap:10px;flex-wrap:wrap}.hero{padding-top:36px}}
 
+
+#homeDashboard{padding-top:12px}
+.dashboard-tool{width:100%;text-align:left;font:inherit;cursor:pointer;min-height:174px}
+.dashboard-tool:focus-visible{outline:3px solid #087e8b;outline-offset:3px}
+.dashboard-tool:after{content:"Open workspace →";display:block;margin-top:12px;color:#087e8b;font-size:11px;font-weight:800}
+.dashboard-tool h3{color:#142238}
+.workspace-back{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:12px 14px;background:#fff;border:1px solid #dce4ef;border-radius:12px}
+.workspace-back button{border:1px solid #d5deea;background:#f2f6fb;color:#29415f;border-radius:9px;padding:8px 12px;font-weight:800}
+.workspace-back strong{font-size:13px}
+body.dashboard-mode main>section:not(#homeDashboard){display:none!important}
+body.dashboard-mode #homeDashboard{display:block!important}
+body.tool-mode #homeDashboard{display:none!important}
+body.tool-mode main>section{display:none!important}
+body.tool-mode main>section.tool-active{display:block!important}
+body.tool-mode #businessSuite .suite-card{display:none!important}
+body.tool-mode #businessSuite .suite-card.tool-subactive{display:block!important}
+body.tool-mode #businessSuite .head{display:none!important}
+@media(max-width:760px){.dashboard-tool{min-height:145px}}
+
 </style>
 </head>
 <body>
@@ -93,6 +112,27 @@ footer{border-color:#dce4ef;color:#62738b}
 </div>
 <aside class="hero-card"><div class="eyebrow">Welcome to WORLDHUB</div><h2 style="margin:10px 0 8px;font-size:25px;letter-spacing:-.04em">One place.<br>More possibilities.</h2><p style="color:var(--muted);margin-top:0">Explore the tools and topics that help you move forward.</p><div class="stats"><div class="stat"><strong>06</strong><span>Discovery areas</span></div><div class="stat"><strong>24/7</strong><span>Explore anytime</span></div></div><p class="status" id="installStatus" aria-live="polite"></p><button class="btn small" id="installBtn" hidden>Install WORLDHUB</button></aside>
 </div>
+
+<section id="homeDashboard" aria-label="Main tools dashboard">
+ <div class="head"><div><div class="eyebrow">WORLDHUB · Main dashboard</div><h2>Choose your workspace</h2><p>Open any tool in its own focused workspace. Use Back to dashboard to return here.</p></div></div>
+ <div class="grid" id="homeToolGrid">
+  <button class="tile dashboard-tool" type="button" data-open-tool="quickTools"><span class="emoji">🧮</span><h3>Quick Calculator</h3><p>Percentage and everyday calculations.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="operations"><span class="emoji">🏢</span><h3>Business Operations</h3><p>CRM, sales, expenses, HR, projects and assets.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="worldExcel"><span class="emoji">📊</span><h3>World Excel</h3><p>Spreadsheet, formulas and CSV export.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="erpWorkspace"><span class="emoji">📦</span><h3>ERP Inventory & Sales</h3><p>Inventory items, stock values and order register.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="erpAccounting"><span class="emoji">📒</span><h3>General Ledger</h3><p>Journal vouchers and trial balance.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="nasaData"><span class="emoji">🚀</span><h3>NASA Data Hub</h3><p>Space science and public research data.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="globalData"><span class="emoji">🌍</span><h3>Global Data Directory</h3><p>International public information sources.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="historicalData"><span class="emoji">📈</span><h3>Historical Data Explorer</h3><p>Country indicators and historical series.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="explore"><span class="emoji">🧭</span><h3>Explore Categories</h3><p>Browse services, learning and opportunities.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="account"><span class="emoji">👤</span><h3>Account & Security</h3><p>Sign in, account settings and privacy.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="cloud"><span class="emoji">☁️</span><h3>Cloud Workspace</h3><p>Save and manage private listing drafts.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="publicListings"><span class="emoji">🛍️</span><h3>Community Listings</h3><p>Browse published community listings.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="messaging"><span class="emoji">💬</span><h3>Messages</h3><p>Private member conversations.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="workspace"><span class="emoji">🗂️</span><h3>Personal Workspace</h3><p>Local business notes, drafts and contacts.</p></button>
+ </div>
+</section>
+
 <section id="account">
 <div class="head"><div><div class="eyebrow">Secure account</div><h2>WORLDHUB account</h2><p>Create an account or sign in to save listing drafts to your cloud database.</p></div></div>
 <div class="panel">
@@ -264,7 +304,51 @@ footer{border-color:#dce4ef;color:#62738b}
 </main>
 <footer><span>© <span id="year"></span> WORLDHUB</span><span><a href="./privacy.html">Privacy notice</a> · Prototype release</span></footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1">
+/* WORLDHUB module-first dashboard navigation */
+(()=> {
+ const body=document.body, dashboard=document.getElementById("homeDashboard");
+ if(!dashboard)return;
+ const routes={
+  quickTools:{section:"quickTools",title:"Quick Calculator"},
+  operations:{url:"./operations.html",title:"Business Operations"},
+  worldExcel:{section:"businessSuite",child:"worldExcel",title:"World Excel"},
+  erpWorkspace:{section:"businessSuite",child:"erpWorkspace",title:"ERP Inventory & Sales"},
+  erpAccounting:{section:"businessSuite",child:"erpAccounting",title:"General Ledger"},
+  nasaData:{section:"nasaData",title:"NASA Data Hub"},
+  globalData:{section:"globalData",title:"Global Data Directory"},
+  historicalData:{section:"historicalData",title:"Historical Data Explorer"},
+  explore:{section:"explore",title:"Explore Categories"},
+  account:{section:"account",title:"Account & Security"},
+  cloud:{section:"cloud",title:"Cloud Workspace"},
+  publicListings:{section:"publicListings",title:"Community Listings"},
+  messaging:{section:"messaging",title:"Messages"},
+  workspace:{section:"workspace",title:"Personal Workspace"}
+ };
+ function showHome(){
+  body.classList.remove("tool-mode");body.classList.add("dashboard-mode");
+  document.querySelectorAll(".tool-active,.tool-subactive").forEach(x=>x.classList.remove("tool-active","tool-subactive"));
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+ function openTool(key){
+  const route=routes[key];if(!route)return;
+  if(route.url){location.href=route.url;return}
+  const section=document.getElementById(route.section);if(!section)return;
+  body.classList.remove("dashboard-mode");body.classList.add("tool-mode");
+  section.classList.add("tool-active");
+  if(route.child){const child=document.getElementById(route.child);if(child)child.classList.add("tool-subactive")}
+  let bar=section.querySelector(":scope > .workspace-back");
+  if(!bar){bar=document.createElement("div");bar.className="workspace-back";bar.innerHTML='<button type="button" data-dashboard-back>← Dashboard</button><strong></strong>';section.insertBefore(bar,section.firstChild)}
+  bar.querySelector("strong").textContent=route.title;
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+ dashboard.addEventListener("click",e=>{const b=e.target.closest("[data-open-tool]");if(b)openTool(b.dataset.openTool)});
+ document.addEventListener("click",e=>{if(e.target.closest("[data-dashboard-back]"))showHome()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&body.classList.contains("tool-mode"))showHome()});
+ showHome();
+})();
+
+</script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
