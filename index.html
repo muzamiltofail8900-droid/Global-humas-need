@@ -55,7 +55,7 @@ footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);fon
 <div class="head"><div><div class="eyebrow">Secure account</div><h2>WORLDHUB account</h2><p>Create an account or sign in to save listing drafts to your cloud database.</p></div></div>
 <div class="panel">
 <div class="formgrid"><input class="field" id="authName" autocomplete="name" placeholder="Display name (for sign up)"><input class="field" id="authEmail" type="email" autocomplete="email" placeholder="Email address"><input class="field" id="authPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
-<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn small" id="signUpBtn" type="button">Create account</button><button class="btn secondary small" id="signInBtn" type="button">Sign in</button><button class="btn secondary small" id="signOutBtn" type="button" hidden>Sign out</button></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn small" id="signUpBtn" type="button">Create account</button><button class="btn secondary small" id="signInBtn" type="button">Sign in</button><button class="btn secondary small" id="signOutBtn" type="button" hidden>Sign out</button><button class="btn secondary small" id="deleteAccountBtn" type="button" hidden>Delete account</button></div><p class="status" id="deleteAccountNote">Account deletion permanently removes your cloud profile, listings, saved items, reports and messages. Device-only notes are not included.</p>
 <p class="status" id="authStatus" aria-live="polite">Connecting to secure account service…</p>
 <p class="status" id="authUser" aria-live="polite"></p>
 </div>
@@ -413,7 +413,7 @@ async function moderateListing(id,status){if(!isWorldhubAdmin())return;const {er
 async function moderateReport(id,status){if(!isWorldhubAdmin())return;const {error}=await cloudClient.from("reports").update({status}).eq("id",id).eq("status","pending");$("adminStatus").textContent=error?"Update failed: "+error.message:"Report updated: "+status;await loadAdminQueue()}
 $("adminPanel").addEventListener("click",e=>{const b=e.target.closest("[data-approve],[data-reject],[data-report-review],[data-report-dismiss]");if(!b)return;if(b.dataset.approve)moderateListing(b.dataset.approve,"active");if(b.dataset.reject)moderateListing(b.dataset.reject,"rejected");if(b.dataset.reportReview)moderateReport(b.dataset.reportReview,"reviewed");if(b.dataset.reportDismiss)moderateReport(b.dataset.reportDismiss,"dismissed")});
 
-async function refreshAuth(){if(!cloudClient)return;const {data:{session}}=await cloudClient.auth.getSession();currentUser=session?.user||null;updateAdminVisibility();$("signOutBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";await loadCloudDrafts();await loadSavedListings();await loadMyProfile()}
+async function refreshAuth(){if(!cloudClient)return;const {data:{session}}=await cloudClient.auth.getSession();currentUser=session?.user||null;updateAdminVisibility();$("signOutBtn").hidden=!currentUser;$("deleteAccountBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";await loadCloudDrafts();await loadSavedListings();await loadMyProfile()}
 async function startCloud(){
  try{
   if(!window.supabase?.createClient)throw new Error("The account library did not load. Refresh the page and try again.");
@@ -422,7 +422,7 @@ async function startCloud(){
   await loadDatabaseCatalog();
   cloudClient.auth.onAuthStateChange((_event,session)=>{
    currentUser=session?.user||null;
-   $("signOutBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;
+   $("signOutBtn").hidden=!currentUser;$("deleteAccountBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;
    $("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;
    $("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";
    Promise.resolve().then(async()=>{
@@ -446,6 +446,31 @@ loadWorldBankLiveData();
 $("signUpBtn").addEventListener("click",async()=>{if(!cloudClient)return setAuthMessage("Account service is not ready.");const email=$("authEmail").value.trim(),password=$("authPassword").value,display_name=$("authName").value.trim();if(!email||password.length<8)return setAuthMessage("Enter a valid email and a password with at least 8 characters.");const {error}=await cloudClient.auth.signUp({email,password,options:{data:{display_name},emailRedirectTo:location.href.split("#")[0]}});setAuthMessage(error?"Sign-up failed: "+error.message:"Account request submitted. Check your email for a confirmation link if email confirmation is enabled.")});
 $("signInBtn").addEventListener("click",async()=>{if(!cloudClient)return setAuthMessage("Account service is not ready.");const {error}=await cloudClient.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});setAuthMessage(error?"Sign-in failed: "+error.message:"Signed in successfully.");if(!error)await refreshAuth()});
 $("signOutBtn").addEventListener("click",async()=>{const {error}=await cloudClient.auth.signOut();setAuthMessage(error?"Sign-out failed: "+error.message:"Signed out.");if(!error)await refreshAuth()});
+$("deleteAccountBtn").addEventListener("click",async()=>{
+ if(!cloudClient||!currentUser)return setAuthMessage("Sign in before requesting account deletion.");
+ const email=currentUser.email||"";
+ if(prompt("This permanently deletes your WORLDHUB cloud account and associated app data. Type DELETE to continue:")!=="DELETE")return setAuthMessage("Account deletion cancelled.");
+ const password=prompt("Re-enter your account password to verify your identity. This is sent only to Supabase Auth.");
+ if(!password)return setAuthMessage("Account deletion cancelled.");
+ const {data,error}=await cloudClient.auth.signInWithPassword({email,password});
+ if(error||!data?.session?.access_token)return setAuthMessage("Identity verification failed. Your account was not deleted.");
+ setAuthMessage("Identity verified. Processing account deletion…");
+ try{
+  const response=await fetch(SUPABASE_URL+"/functions/v1/worldhub-delete-account",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+data.session.access_token},
+   body:"{}"
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.success)return setAuthMessage(result.error||"Account deletion could not be completed. Contact support.");
+  await cloudClient.auth.signOut({scope:"local"});
+  currentUser=null;
+  await refreshAuth();
+  setAuthMessage("Your WORLDHUB account and associated cloud data were deleted. Device-only notes remain on this browser.");
+ }catch(error){
+  setAuthMessage("Account deletion request failed. Your account may still be active; contact support before retrying.");
+ }
+});
 $("cloudRows").addEventListener("click",e=>{const b=e.target.closest("[data-publish]");if(b)publishListing(b.dataset.publish)});
 $("publicRows").addEventListener("click",e=>{const b=e.target.closest("[data-save-listing]");if(b)saveListing(b.dataset.saveListing)});
 $("publicRows").addEventListener("click",async e=>{const b=e.target.closest("[data-report-listing]");if(!b)return;if(!currentUser){$("authStatus").textContent="Sign in to report a listing.";return}const reason=prompt("Briefly explain why this listing should be reviewed (at least 5 characters):");if(!reason||reason.trim().length<5)return;const {error}=await cloudClient.from("reports").insert({listing_id:b.dataset.reportListing,reporter_id:currentUser.id,reason:reason.trim()});$("cloudStatus").textContent=error?"Report could not be submitted: "+error.message:"Your report was submitted for review."});
