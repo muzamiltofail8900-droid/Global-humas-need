@@ -106,7 +106,7 @@ footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);fon
 <div class="filters" id="nasaFilters" aria-label="Filter NASA data areas"></div>
 <p class="status" id="nasaCount" aria-live="polite"></p>
 <div class="grid" id="nasaSources"></div>
-<div class="panel" style="margin-top:16px"><div class="head"><div><div class="eyebrow">Live NASA feed</div><h3 style="margin:6px 0">Today's space & asteroid updates</h3><p>Live public NASA API results. Data availability and update times depend on NASA.</p></div></div><p class="status" id="nasaLiveStatus" aria-live="polite">Loading NASA live data…</p><div class="grid" id="nasaLiveCards"></div></div>
+<div class="panel" style="margin-top:16px"><div class="head"><div><div class="eyebrow">Live NASA feed</div><h3 style="margin:6px 0">Today's space & asteroid updates</h3><p>Live public NASA API results. Data availability and update times depend on NASA.</p></div></div><p class="status" id="nasaLiveStatus" aria-live="polite">Loading NASA live data…</p><button class="btn secondary small" id="retryNasa" type="button">Retry NASA feed</button><div class="grid" id="nasaLiveCards"></div></div>
 <p class="notice" style="margin-top:14px">Coverage note: this hub connects to NASA's public catalogues and archives; it does not download or mirror every NASA dataset into WORLDHUB. Some archives require separate accounts, specialist software, or access conditions. NASA's API catalogue is not exhaustive.</p>
 </div>
 </section><section id="globalData">
@@ -116,7 +116,7 @@ footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);fon
 <div class="filters" id="dataFilters" aria-label="Filter data sources"></div>
 <p class="status" id="dataCount" aria-live="polite"></p>
 <div class="grid" id="dataSources"></div>
-<div class="panel" style="margin-top:16px"><div class="head"><div><div class="eyebrow">Live World Bank indicators</div><h3 style="margin:6px 0">Global development snapshot</h3><p>Latest published values for Pakistan and the world; publication years may differ by indicator.</p></div></div><p class="status" id="globalLiveStatus" aria-live="polite">Loading World Bank indicators…</p><div class="grid" id="globalLiveCards"></div></div>
+<div class="panel" style="margin-top:16px"><div class="head"><div><div class="eyebrow">Live World Bank indicators</div><h3 style="margin:6px 0">Global development snapshot</h3><p>Latest published values for Pakistan and the world; publication years may differ by indicator.</p></div></div><p class="status" id="globalLiveStatus" aria-live="polite">Loading World Bank indicators…</p><button class="btn secondary small" id="retryGlobal" type="button">Retry World Bank data</button><div class="grid" id="globalLiveCards"></div></div>
 <p class="notice" style="margin-top:14px">Source terms and update schedules vary. Always check each provider's licence, privacy rules and API conditions before reusing data.</p>
 </div>
 </section>
@@ -227,49 +227,74 @@ $("nasaSearch").addEventListener("input",e=>{nasaQuery=e.target.value.trim().toL
 $("clearNasaSearch").addEventListener("click",()=>{$("nasaSearch").value="";nasaQuery="";nasaArea="All";renderNasaSources()});
 async function loadDatabaseCatalog(){
  if(!cloudClient)return;
- const {data,error}=await cloudClient.from("data_sources").select("name,area,icon,description,source_url,api_url,tags").order("area").order("name");
- if(error){$("dataCount").textContent="Showing built-in source list; database catalogue could not be loaded.";return}
- const rows=(data||[]).map(x=>({...x,desc:x.description,url:x.source_url}));
- globalSources=rows.filter(x=>!x.name.startsWith("NASA "));
- nasaSources=rows.filter(x=>x.name.startsWith("NASA "));
- renderGlobalSources();renderNasaSources();
- $("dataCount").textContent=globalSources.length+" global sources loaded from WORLDHUB database.";
- $("nasaCount").textContent=nasaSources.length+" NASA sources loaded from WORLDHUB database.";
+ try{
+  const {data,error}=await cloudClient.from("data_sources").select("name,area,icon,description,source_url,api_url,tags").eq("is_active",true).order("area").order("name");
+  if(error)throw error;
+  const rows=(data||[]).filter(x=>x&&x.name).map(x=>({...x,desc:x.description,url:x.source_url}));
+  if(rows.length){
+   const globalRows=rows.filter(x=>!x.name.startsWith("NASA "));
+   const nasaRows=rows.filter(x=>x.name.startsWith("NASA "));
+   if(globalRows.length)globalSources=globalRows;
+   if(nasaRows.length)nasaSources=nasaRows;
+  }
+  renderGlobalSources();renderNasaSources();
+  $("dataCount").textContent=rows.length?globalSources.length+" global sources loaded from WORLDHUB database.":"Using built-in global source directory.";
+  $("nasaCount").textContent=rows.length?nasaSources.length+" NASA sources loaded from WORLDHUB database.":"Using built-in NASA source directory.";
+ }catch(error){
+  renderGlobalSources();renderNasaSources();
+  $("dataCount").textContent="Built-in directory is active; online catalogue is temporarily unavailable.";
+  $("nasaCount").textContent="Built-in NASA directory is active.";
+ }
 }
+
 
 
 // Live public-data integrations (NASA Open APIs + World Bank Indicators).
 async function loadNasaLiveData(){
  const status=$("nasaLiveStatus"),host=$("nasaLiveCards");
- try{
-  const today=new Date(),end=today.toISOString().slice(0,10),start=new Date(today.getTime()-6*86400000).toISOString().slice(0,10);
-  const [apodRes,neoRes]=await Promise.all([
-   fetch("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY"),
-   fetch("https://api.nasa.gov/neo/rest/v1/feed?start_date="+start+"&end_date="+end+"&api_key=DEMO_KEY")
-  ]);
-  if(!apodRes.ok||!neoRes.ok)throw new Error("NASA API is temporarily rate-limited or unavailable.");
-  const [apod,neo]=await Promise.all([apodRes.json(),neoRes.json()]);
+ status.textContent="Loading NASA live data…";
+ const today=new Date(),end=today.toISOString().slice(0,10),start=new Date(today.getTime()-6*86400000).toISOString().slice(0,10);
+ const requests=[
+  fetch("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY").then(r=>{if(!r.ok)throw new Error("APOD HTTP "+r.status);return r.json()}),
+  fetch("https://api.nasa.gov/neo/rest/v1/feed?start_date="+start+"&end_date="+end+"&api_key=DEMO_KEY").then(r=>{if(!r.ok)throw new Error("NEO HTTP "+r.status);return r.json()})
+ ];
+ const results=await Promise.allSettled(requests);
+ const apod=results[0].status==="fulfilled"?results[0].value:null;
+ const neo=results[1].status==="fulfilled"?results[1].value:null;
+ const cards=[];
+ if(apod){
+  const media=apod.media_type==="image"&&apod.url?'<img src="'+safeExternalURL(apod.url)+'" alt="NASA astronomy picture of the day" loading="lazy" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin-bottom:10px">':"";
+  const apodUrl=safeExternalURL(apod.url||"https://apod.nasa.gov/");
+  cards.push('<article class="tile">'+media+'<div class="eyebrow">Astronomy picture · '+escapeHTML(apod.date||end)+'</div><h3>'+escapeHTML(apod.title||"NASA Astronomy Picture")+'</h3><p>'+escapeHTML((apod.explanation||"NASA astronomy picture details are available at the official source.").slice(0,380))+'…</p><p style="margin-top:12px"><a class="btn secondary small" href="'+apodUrl+'" target="_blank" rel="noopener noreferrer">Open NASA image ↗</a></p></article>');
+ }else{
+  cards.push('<article class="tile"><div class="emoji" aria-hidden="true">🌌</div><h3>NASA picture feed temporarily unavailable</h3><p>The live API did not respond. The official NASA picture archive is still available.</p><p style="margin-top:12px"><a class="btn secondary small" href="https://apod.nasa.gov/" target="_blank" rel="noopener noreferrer">Open NASA APOD ↗</a></p></article>');
+ }
+ if(neo){
   const objects=Object.values(neo.near_earth_objects||{}).flat();
   const closest=objects.slice().sort((a,b)=>Number(a.close_approach_data?.[0]?.miss_distance?.kilometers||Infinity)-Number(b.close_approach_data?.[0]?.miss_distance?.kilometers||Infinity))[0];
-  const media=apod.media_type==="image"&&apod.url?'<img src="'+escapeHTML(apod.url)+'" alt="NASA astronomy picture of the day" loading="lazy" style="width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin-bottom:10px">':'';
-  const apodUrl=apod.url||"https://apod.nasa.gov/";
   const closestText=closest?escapeHTML(closest.name)+" · "+Number(closest.close_approach_data?.[0]?.miss_distance?.kilometers||0).toLocaleString(undefined,{maximumFractionDigits:0})+" km":"No close-approach records returned.";
-  host.innerHTML='<article class="tile">'+media+'<div class="eyebrow">Astronomy picture · '+escapeHTML(apod.date||end)+'</div><h3>'+escapeHTML(apod.title||"NASA Astronomy Picture")+'</h3><p>'+escapeHTML((apod.explanation||"").slice(0,380))+'…</p><p style="margin-top:12px"><a class="btn secondary small" href="'+escapeHTML(apodUrl)+'" target="_blank" rel="noopener noreferrer">Open NASA image ↗</a></p></article><article class="tile"><div class="emoji" aria-hidden="true">☄️</div><div class="eyebrow">Near-Earth objects · 7 days</div><h3>'+objects.length.toLocaleString()+' objects tracked</h3><p>Closest listed approach: '+closestText+'. These are monitoring records, not a prediction of impact.</p><p style="margin-top:12px"><a class="btn secondary small" href="https://cneos.jpl.nasa.gov/" target="_blank" rel="noopener noreferrer">Open NASA CNEOS ↗</a></p></article>';
-  status.textContent="NASA live data loaded · APOD "+(apod.date||end)+" · NEO records "+objects.length+".";
- }catch(e){status.textContent=e.message+" · Open NASA sources above for direct access.";host.innerHTML='<div class="empty">Live NASA feed could not load right now. The official catalogue links remain available above.</div>'}
+  cards.push('<article class="tile"><div class="emoji" aria-hidden="true">☄️</div><div class="eyebrow">Near-Earth objects · 7 days</div><h3>'+objects.length.toLocaleString()+' objects tracked</h3><p>Closest listed approach: '+closestText+'. These are monitoring records, not a prediction of impact.</p><p style="margin-top:12px"><a class="btn secondary small" href="https://cneos.jpl.nasa.gov/" target="_blank" rel="noopener noreferrer">Open NASA CNEOS ↗</a></p></article>');
+ }else{
+  cards.push('<article class="tile"><div class="emoji" aria-hidden="true">☄️</div><h3>NASA asteroid feed temporarily unavailable</h3><p>NASA catalogue links remain available above. Try the live feed again later.</p><p style="margin-top:12px"><a class="btn secondary small" href="https://cneos.jpl.nasa.gov/" target="_blank" rel="noopener noreferrer">Open NASA CNEOS ↗</a></p></article>');
+ }
+ host.innerHTML=cards.join("");
+ const successes=results.filter(x=>x.status==="fulfilled").length;
+ status.textContent=successes===2?"NASA live data loaded · APOD "+(apod.date||end)+" · NEO records available.":successes===1?"NASA live data partially loaded. One feed is temporarily unavailable.":"NASA live APIs are temporarily unavailable. Official resource links are ready below.";
 }
+
 async function loadWorldBankLiveData(){
  const status=$("globalLiveStatus"),host=$("globalLiveCards");
  const indicators=[{id:"NY.GDP.MKTP.CD",label:"GDP (current US$)",format:v=>"$"+(v/1e12).toFixed(2)+"T"},{id:"SP.POP.TOTL",label:"Population",format:v=>Number(v).toLocaleString()}];
- try{
-  const countries=[{code:"PAK",name:"Pakistan"},{code:"WLD",name:"World"}];
-  const jobs=[];
-  for(const c of countries)for(const ind of indicators)jobs.push(fetch("https://api.worldbank.org/v2/country/"+c.code+"/indicator/"+ind.id+"?format=json&per_page=10").then(r=>{if(!r.ok)throw new Error("World Bank API unavailable");return r.json()}).then(data=>({country:c,indicator:ind,row:(data[1]||[]).find(x=>x.value!==null)})));
-  const rows=await Promise.all(jobs);
-  host.innerHTML=rows.map(x=>'<article class="tile"><div class="eyebrow">'+escapeHTML(x.country.name)+'</div><h3>'+escapeHTML(x.indicator.label)+'</h3><p style="font-size:23px;color:var(--accent);font-weight:850;margin:9px 0">'+(x.row?escapeHTML(x.indicator.format(Number(x.row.value))):"Not available")+'</p><p>Latest available year: '+escapeHTML(x.row?.date||"N/A")+'</p><p style="margin-top:12px"><a class="btn secondary small" href="https://data.worldbank.org/indicator/'+encodeURIComponent(x.indicator.id)+'?locations='+encodeURIComponent(x.country.code)+'" target="_blank" rel="noopener noreferrer">Open World Bank data ↗</a></p></article>').join("");
-  status.textContent="World Bank indicators loaded · values use each indicator's latest available published year.";
- }catch(e){status.textContent="World Bank live data could not load: "+e.message;host.innerHTML='<div class="empty">Live indicators are temporarily unavailable. Browse the official source directory above.</div>'}
+ const countries=[{code:"PAK",name:"Pakistan"},{code:"WLD",name:"World"}];
+ const jobs=[];
+ for(const country of countries)for(const indicator of indicators)jobs.push({country,indicator,promise:fetch("https://api.worldbank.org/v2/country/"+country.code+"/indicator/"+indicator.id+"?format=json&per_page=10").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(data=>{if(!Array.isArray(data)||!Array.isArray(data[1]))throw new Error("No observation list returned");return {country,indicator,row:data[1].find(x=>x.value!==null)}})});
+ const results=await Promise.allSettled(jobs.map(x=>x.promise));
+ const rows=results.map((result,index)=>result.status==="fulfilled"?result.value:{country:jobs[index].country,indicator:jobs[index].indicator,error:true});
+ host.innerHTML=rows.map(x=>x.error?'<article class="tile"><div class="eyebrow">'+escapeHTML(x.country.name)+'</div><h3>'+escapeHTML(x.indicator.label)+'</h3><p>Live value temporarily unavailable.</p><p style="margin-top:12px"><a class="btn secondary small" href="https://data.worldbank.org/indicator/'+encodeURIComponent(x.indicator.id)+'?locations='+encodeURIComponent(x.country.code)+'" target="_blank" rel="noopener noreferrer">Open World Bank data ↗</a></p></article>':'<article class="tile"><div class="eyebrow">'+escapeHTML(x.country.name)+'</div><h3>'+escapeHTML(x.indicator.label)+'</h3><p style="font-size:23px;color:var(--accent);font-weight:850;margin:9px 0">'+(x.row?escapeHTML(x.indicator.format(Number(x.row.value))):"Not available")+'</p><p>Latest available year: '+escapeHTML(x.row?.date||"N/A")+'</p><p style="margin-top:12px"><a class="btn secondary small" href="https://data.worldbank.org/indicator/'+encodeURIComponent(x.indicator.id)+'?locations='+encodeURIComponent(x.country.code)+'" target="_blank" rel="noopener noreferrer">Open World Bank data ↗</a></p></article>').join("");
+ const successes=results.filter(x=>x.status==="fulfilled").length;
+ status.textContent=successes===jobs.length?"World Bank indicators loaded · values use each indicator's latest available published year.":successes?"World Bank data partially loaded · "+successes+" of "+jobs.length+" indicators available.":"World Bank API is temporarily unavailable. Direct source links remain available.";
 }
+
 
 async function loadHistoricalData(){
  const status=$("historyStatus"),host=$("historyResults"),indicator=$("historyIndicator").value;
@@ -388,8 +413,33 @@ async function moderateReport(id,status){if(!isWorldhubAdmin())return;const {err
 $("adminPanel").addEventListener("click",e=>{const b=e.target.closest("[data-approve],[data-reject],[data-report-review],[data-report-dismiss]");if(!b)return;if(b.dataset.approve)moderateListing(b.dataset.approve,"active");if(b.dataset.reject)moderateListing(b.dataset.reject,"rejected");if(b.dataset.reportReview)moderateReport(b.dataset.reportReview,"reviewed");if(b.dataset.reportDismiss)moderateReport(b.dataset.reportDismiss,"dismissed")});
 
 async function refreshAuth(){if(!cloudClient)return;const {data:{session}}=await cloudClient.auth.getSession();currentUser=session?.user||null;updateAdminVisibility();$("signOutBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";await loadCloudDrafts();await loadSavedListings();await loadMyProfile()}
-async function startCloud(){try{if(!window.supabase?.createClient)throw new Error("The account library did not load. Refresh the page and try again.");cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);setAuthMessage("Account service connected.");await loadDatabaseCatalog();cloudClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;$("signOutBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";Promise.resolve().then(()=>{updateAdminVisibility();loadCloudDrafts();loadSavedListings();loadMyProfile()})});await refreshAuth();await loadPublicListings()}catch(e){setAuthMessage("Account service unavailable: "+e.message)}}
+async function startCloud(){
+ try{
+  if(!window.supabase?.createClient)throw new Error("The account library did not load. Refresh the page and try again.");
+  cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  setAuthMessage("Account service connected.");
+  await loadDatabaseCatalog();
+  cloudClient.auth.onAuthStateChange((_event,session)=>{
+   currentUser=session?.user||null;
+   $("signOutBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;
+   $("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;
+   $("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";
+   Promise.resolve().then(async()=>{
+    try{await updateAdminVisibility();await loadCloudDrafts();await loadSavedListings();await loadMyProfile()}
+    catch(error){setAuthMessage("Account data is temporarily unavailable: "+error.message)}
+   });
+  });
+  try{await refreshAuth()}catch(error){setAuthMessage("Account session is temporarily unavailable: "+error.message)}
+  try{await loadPublicListings()}catch(error){$("publicRows").innerHTML='<div class="empty">Public listings are temporarily unavailable. Try again later.</div>'}
+ }catch(error){
+  setAuthMessage("Account service unavailable: "+error.message);
+  renderGlobalSources();renderNasaSources();
+ }
+}
+
 startCloud();
+$("retryNasa").addEventListener("click",loadNasaLiveData);
+$("retryGlobal").addEventListener("click",loadWorldBankLiveData);
 loadNasaLiveData();
 loadWorldBankLiveData();
 $("signUpBtn").addEventListener("click",async()=>{if(!cloudClient)return setAuthMessage("Account service is not ready.");const email=$("authEmail").value.trim(),password=$("authPassword").value,display_name=$("authName").value.trim();if(!email||password.length<8)return setAuthMessage("Enter a valid email and a password with at least 8 characters.");const {error}=await cloudClient.auth.signUp({email,password,options:{data:{display_name},emailRedirectTo:location.href.split("#")[0]}});setAuthMessage(error?"Sign-up failed: "+error.message:"Account request submitted. Check your email for a confirmation link if email confirmation is enabled.")});
