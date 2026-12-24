@@ -18,7 +18,7 @@
 - [ ] Publish a real, accessible privacy policy that identifies the operator, collected data, purposes, retention/deletion practices, third-party processors, and contact route. The policy must match the shipped app and backend configuration.
 - [ ] Provide working support/contact details and complete store listing assets, app description, screenshots, and content rating.
 - [ ] Complete Play Console app-access instructions for any gated features and provide reviewer-safe test credentials through Play Console's secure mechanism only, if required.
-- [x] Implement self-service account deletion with fresh password re-authentication and server-side cleanup of user-owned profiles, listings, saved items, reports and messages. The endpoint is deployed as `worldhub-delete-account` v2. End-to-end deletion testing remains required before release.
+- [x] Implement self-service account deletion with fresh password re-authentication, Android-WebView-compatible in-page confirmation and server-side cleanup of user-owned profiles, listings, saved items, reports and messages. The endpoint is deployed as `worldhub-delete-account` v2. End-to-end deletion testing remains required before release.
 - [ ] Confirm target audience, age suitability, ads declaration, permissions, account deletion requirements, and all other Play Console declarations against actual product behavior and current Google policies.
 - [ ] Configure a production upload key using a secure, adult-managed process. Never commit the keystore or passwords. The current CI artifact is not confirmed to be signed with a production upload key.
 - [ ] Build and verify the production-signed AAB, record its SHA-256 digest, and retain a protected backup of the signing material.
@@ -28,7 +28,7 @@
 ## Important technical facts
 
 - Application ID: `com.worldhub.app`.
-- Version currently configured: `1.0.2` (versionCode `3`).
+- Version currently configured: `1.0.3` (versionCode `4`).
 - Minimum Android SDK: `23`; target SDK: `35`.
 - The debug APK uses the separate `com.worldhub.app.fresh` application ID for clean test installation.
 - The current workflow compiles `assembleDebug` and `bundleRelease`. A successful build alone does not prove production signing, device compatibility, policy compliance, or store acceptance.
