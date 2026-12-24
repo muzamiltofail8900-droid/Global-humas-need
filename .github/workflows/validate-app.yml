@@ -1,0 +1,81 @@
+name: WORLDHUB app validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "icon.svg"
+      - ".github/workflows/validate-app.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifest and required PWA files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from html.parser import HTMLParser
+
+          for name in ["index.html", "manifest.webmanifest", "sw.js", "icon.svg"]:
+              if not Path(name).is_file():
+                  raise SystemExit(f"Missing required file: {name}")
+
+          manifest = json.loads(Path("manifest.webmanifest").read_text())
+          for key in ["name", "short_name", "start_url", "scope", "display", "icons"]:
+              if key not in manifest:
+                  raise SystemExit(f"Manifest missing: {key}")
+          for icon in manifest["icons"]:
+              if not Path(icon["src"]).is_file():
+                  raise SystemExit(f"Missing manifest icon: {icon['src']}")
+
+          class Checker(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.title = False
+                  self.manifest = False
+                  self.scripts = 0
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if "id" in a:
+                      if a["id"] in self.ids:
+                          raise ValueError("Duplicate HTML id: " + a["id"])
+                      self.ids.add(a["id"])
+                  if tag == "title": self.title = True
+                  if tag == "link" and a.get("rel") == "manifest": self.manifest = True
+                  if tag == "script": self.scripts += 1
+
+          html = Path("index.html").read_text()
+          parser = Checker()
+          parser.feed(html)
+          if not parser.title or not parser.manifest:
+              raise SystemExit("HTML title or manifest link missing")
+          if "navigator.serviceWorker.register" not in html:
+              raise SystemExit("Service worker registration missing")
+          print("PASS: HTML structure, unique IDs, manifest, icons and PWA registration")
+          PY
+      - name: Check JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text()
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          if not scripts:
+              raise SystemExit("No inline app script found")
+          Path("/tmp/worldhub-inline.js").write_text("\n".join(scripts))
+          PY
+          node --check /tmp/worldhub-inline.js
+          node --check sw.js
