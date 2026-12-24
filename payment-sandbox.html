@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<title>WORLDHUB · Payment Sandbox</title>
+<style>
+:root{color-scheme:dark;--bg:#091326;--panel:#14243d;--line:#304565;--ink:#f4f7ff;--muted:#aab8d0;--mint:#79e6c5;--blue:#a6c2ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#24436c 0,transparent 40%),var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}header,.panel{background:#14243deF;border:1px solid #ffffff20;border-radius:20px;padding:22px;margin:14px 0}header{display:flex;justify-content:space-between;gap:16px;align-items:center}h1{margin:0;font-size:clamp(25px,5vw,38px)}h2{margin:0 0 12px;font-size:20px}.muted{color:var(--muted)}.tag{display:inline-block;border:1px solid #d9b76a;color:#ffe1a0;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.08em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px;margin:10px 0}.field input,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#091629;color:var(--ink)}button{padding:11px 15px;border:0;border-radius:10px;background:linear-gradient(110deg,var(--mint),var(--blue));color:#081629;font-weight:800;cursor:pointer}button.secondary{background:#253a59;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.status{padding:12px;border:1px solid #47766d;background:#102b30;border-radius:12px;margin-top:12px}.list{display:grid;gap:8px}.item{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#091629;border:1px solid var(--line);padding:12px;border-radius:11px}.item small{display:block;color:var(--muted)}.amount{font-weight:850;color:var(--mint)}footer{font-size:12px;color:var(--muted);padding:12px}@media(max-width:680px){.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body><main class="wrap">
+<header><div><div class="tag">TEST MODE · NO REAL MONEY</div><h1>WORLDHUB Payment Sandbox</h1><div class="muted">A local demo to test order states and payout records.</div></div><a href="./" class="muted">← WORLDHUB</a></header>
+<section class="panel"><h2>Create a demo order</h2><p class="muted">This creates a simulated order only. Do not enter card, bank, identity, PIN, CVV or OTP details.</p>
+<div class="grid"><label class="field">Order description<input id="desc" maxlength="100" value="WORLDHUB sample order"></label><label class="field">Amount (PKR)<input id="amount" type="number" min="1" max="1000000" step="1" value="1500"></label></div>
+<div class="row"><button id="create">Create test order</button></div><div id="orderStatus" class="status" role="status">No order created yet.</div></section>
+<section class="panel"><h2>Test order actions</h2><p class="muted">Choose a simulated result. These buttons never contact a bank or payment provider.</p><div class="row"><button id="paid" disabled>Simulate payment success</button><button id="failed" class="secondary" disabled>Simulate payment failure</button><button id="refund" class="secondary" disabled>Simulate refund</button></div></section>
+<section class="grid"><div class="panel"><h2>Order history</h2><div id="orders" class="list muted">No test orders.</div></div><div class="panel"><h2>Simulated payout ledger</h2><p class="muted">Successful demo orders appear here as pending mock payouts. No payout is sent.</p><div id="payouts" class="list muted">No simulated payouts.</div></div></section>
+<footer>WORLDHUB sandbox prototype. Test data stays in this browser only (local storage). Live payments, card processing, merchant onboarding and real payouts are not enabled.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let orders=[];let current=null;
+try{orders=JSON.parse(localStorage.getItem("worldhub_payment_sandbox")||"[]")}catch{orders=[]}
+function save(){try{localStorage.setItem("worldhub_payment_sandbox",JSON.stringify(orders))}catch{}}
+function money(n){return new Intl.NumberFormat("en-PK",{style:"currency",currency:"PKR",maximumFractionDigits:0}).format(n)}
+function render(){ $("orders").innerHTML=orders.length?orders.map(o=>'<div class="item"><span><strong>'+o.id+'</strong><small>'+o.description+' · '+o.status+'</small></span><b class="amount">'+money(o.amount)+'</b></div>').join(""):'No test orders.';const p=orders.filter(o=>o.status==="paid").map(o=>'<div class="item"><span><strong>'+o.id+'</strong><small>Mock payout · pending (simulation only)</small></span><b class="amount">'+money(o.amount)+'</b></div>');$("payouts").innerHTML=p.length?p.join(""):"No simulated payouts."}
+function selectOrder(o){current=o;$("paid").disabled=$("failed").disabled=$("refund").disabled=!o||!["created","failed","paid"].includes(o.status);$("refund").disabled=!o||o.status!=="paid";$("orderStatus").textContent=o?"Selected "+o.id+" · "+o.status:"No order selected."}
+$("create").addEventListener("click",()=>{const amount=Number($("amount").value),description=$("desc").value.trim();if(!Number.isSafeInteger(amount)||amount<1||amount>1000000||!description){$("orderStatus").textContent="Enter a description and a whole-number amount from PKR 1 to 1,000,000.";return}const o={id:"WH-TEST-"+Date.now().toString(36).toUpperCase(),description,amount,status:"created",createdAt:new Date().toISOString()};orders.unshift(o);save();render();selectOrder(o)});
+$("paid").addEventListener("click",()=>{if(!current||!["created","failed"].includes(current.status))return;current.status="paid";current.updatedAt=new Date().toISOString();save();render();selectOrder(current);$("orderStatus").textContent=current.id+" marked PAID — simulated only; no money moved."});
+$("failed").addEventListener("click",()=>{if(!current||!["created","failed"].includes(current.status))return;current.status="failed";current.updatedAt=new Date().toISOString();save();render();selectOrder(current);$("orderStatus").textContent=current.id+" marked FAILED — simulated only."});
+$("refund").addEventListener("click",()=>{if(!current||current.status!=="paid")return;current.status="refunded";current.updatedAt=new Date().toISOString();save();render();selectOrder(current);$("orderStatus").textContent=current.id+" marked REFUNDED — simulated only; no refund sent."});
+render();if(orders.length)selectOrder(orders[0]);
+</script></body></html>
