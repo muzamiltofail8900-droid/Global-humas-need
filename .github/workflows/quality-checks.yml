@@ -73,6 +73,49 @@ jobs:
       - name: Check inline JavaScript syntax
         run: |
           node --check /tmp/worldhub-inline.js
+
+      - name: Validate Operations Center HTML and JavaScript
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re, sys
+
+          source = Path("operations.html").read_text(encoding="utf-8")
+          class Audit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+                  self.scripts = []
+                  self.active = False
+                  self.current = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if "id" in attrs:
+                      self.ids.append(attrs["id"])
+                  if tag == "script" and not attrs.get("src"):
+                      self.active = True
+                      self.current = []
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.active:
+                      self.scripts.append("\\n".join(self.current))
+                      self.active = False
+              def handle_data(self, data):
+                  if self.active:
+                      self.current.append(data)
+
+          audit = Audit()
+          audit.feed(source)
+          duplicates = sorted({item for item in audit.ids if audit.ids.count(item) > 1})
+          refs = set(re.findall(r'\\$\\(["\\']([^"\\']+)["\\']\\)', source))
+          missing = sorted(refs - set(audit.ids))
+          if duplicates or missing:
+              print("Duplicate IDs:", duplicates, "Missing IDs:", missing)
+              sys.exit(1)
+          Path("/tmp/worldhub-operations.js").write_text("\\n;\\n".join(audit.scripts), encoding="utf-8")
+          print(f"PASS: Operations Center has {len(audit.ids)} unique IDs and {len(refs)} resolved DOM references.")
+          PY
+          node --check /tmp/worldhub-operations.js
       - name: Verify required web app files
         run: |
           test -s index.html
