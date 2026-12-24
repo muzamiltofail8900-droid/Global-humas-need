@@ -12,14 +12,16 @@ WORLDHUB is a local-first web/PWA prototype for exploring business, learning, ca
 ## Current working features
 
 - Responsive dashboard and category search/filter.
-- Business notes, listing drafts and contact notes stored locally in the current browser.
+- Business notes and contact notes stored locally in the current browser.
+- Supabase email/password sign-up, sign-in and sign-out using the publishable key.
+- Private cloud listing drafts saved to the authenticated user's account; public active listings can be displayed.
 - Local note deletion.
 - Basic offline shell caching and PWA installation prompt support.
 - GitHub Actions archive and app validation workflows.
 
 ## Important limitations
 
-This is a front-end prototype, not a complete production platform. Local notes do not sync to a server. There is no live user registration/login, cloud database, verified business directory, messaging, admin backend, payment collection, subscriptions, payouts, or native Android APK. No income or earnings are promised. Do not enter passwords, identity numbers, bank details, or other sensitive information into the demo.
+This is an early-stage platform, not a complete production service. Supabase authentication and private listing drafts are now connected in the interface, but they still require end-to-end testing after HTTPS deployment. Business notes and contact notes remain local to the browser. There is no verified business directory, messaging, admin moderation backend, payment collection, subscriptions, payouts, or native Android APK. Configure the Supabase Auth Site URL and allowed redirect URLs for the final HTTPS domain before public sign-up. Keep email confirmation enabled and never expose service-role or secret keys in the browser. No income or earnings are promised. Do not enter passwords, identity numbers, bank details, or other sensitive information into the demo.
 
 ## Deploy with GitHub Pages
 
