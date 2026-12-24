@@ -78,6 +78,18 @@ footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);fon
 <div class="head"><div><div class="eyebrow">Restricted administration</div><h2>Moderation dashboard</h2><p>Only trusted admin accounts can access this panel.</p></div></div>
 <div class="panel"><h3>Listings awaiting review</h3><div class="records" id="adminListings"></div><h3 style="margin-top:22px">Community reports</h3><div class="records" id="adminReports"></div><p class="status" id="adminStatus" aria-live="polite"></p></div>
 </section>
+<section id="messaging">
+<div class="head"><div><div class="eyebrow">Community inbox</div><h2>Private messages</h2><p>Chat with people who have chosen a public WORLDHUB username. Keep personal and financial details private.</p></div></div>
+<div class="panel">
+<div class="formgrid"><input class="field" id="myUsername" maxlength="24" placeholder="Choose username (a-z, 0-9, _)"><button class="btn small" id="saveUsername" type="button">Save username</button><input class="field" id="userSearch" placeholder="Find username…" maxlength="24"></div>
+<p class="status" id="messageStatus" aria-live="polite">Sign in to use private messages.</p>
+<div class="records" id="userResults"></div>
+<h3 id="chatHeading">Select a person to start a chat</h3>
+<div class="records" id="messageRows" style="max-height:320px;overflow:auto"></div>
+<textarea class="field" id="messageBody" maxlength="2000" rows="3" placeholder="Write a message…" style="resize:vertical;margin-top:12px"></textarea>
+<button class="btn small" id="sendMessage" type="button" style="margin-top:10px">Send message</button>
+</div>
+</section>
 <section id="quickTools">
 <div class="head"><div><div class="eyebrow">Everyday utilities</div><h2>Quick Percentage Calculator</h2><p>Calculate a percentage, add it to a value, or subtract it.</p></div></div>
 <div class="panel">
@@ -249,7 +261,7 @@ $("year").textContent=String(new Date().getFullYear());loadData();renderCategori
 
 const SUPABASE_URL="https://fhwtjzvlnusexvuqbcek.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_L3vtaKwrkn3s2b-CVCc8dA_KsB8cTA_";
-let cloudClient=null,currentUser=null;
+let cloudClient=null,currentUser=null,currentChatUser=null;
 function setAuthMessage(message){$("authStatus").textContent=message}
 function showCloudRows(rows){$("cloudRows").innerHTML=rows.length?rows.map(row=>'<div class="record"><span><strong>'+escapeHTML(row.title)+'</strong> · '+escapeHTML(row.category)+' · '+escapeHTML(row.city||'')+' <small>('+escapeHTML(row.status)+')</small></span>'+(row.status==="draft"?'<button class="btn small" type="button" data-publish="'+escapeHTML(row.id)+'">Submit for review</button>':'')+'</div>').join(""):'<div class="empty">No cloud listings yet.</div>'}
 async function loadCloudDrafts(){if(!cloudClient||!currentUser){$("cloudRows").innerHTML='<div class="empty">Sign in to view your private cloud drafts.</div>';return}const {data,error}=await cloudClient.from("listings").select("id,title,category,city,status,created_at").eq("owner_id",currentUser.id).order("created_at",{ascending:false}).limit(50);if(error){$("cloudStatus").textContent="Could not load drafts: "+error.message;return}showCloudRows(data||[])}
@@ -258,6 +270,56 @@ async function loadSavedListings(){if(!cloudClient||!currentUser){$("savedRows")
 async function saveListing(id){if(!currentUser)return $("authStatus").textContent="Sign in to save listings.";const {error}=await cloudClient.from("saved_items").insert({user_id:currentUser.id,listing_id:id});$("cloudStatus").textContent=error?(error.code==="23505"?"This listing is already saved.":"Could not save listing: "+error.message):"Listing saved to your account.";await loadSavedListings()}
 async function unsaveListing(id){if(!currentUser)return;const {error}=await cloudClient.from("saved_items").delete().eq("user_id",currentUser.id).eq("listing_id",id);$("cloudStatus").textContent=error?"Could not remove saved listing: "+error.message:"Saved listing removed.";await loadSavedListings()}
 async function publishListing(id){if(!currentUser)return;const {error}=await cloudClient.from("listings").update({status:"pending_review",updated_at:new Date().toISOString()}).eq("id",id).eq("owner_id",currentUser.id).eq("status","draft");$("cloudStatus").textContent=error?"Could not submit listing: "+error.message:"Your listing was submitted for moderation.";await loadCloudDrafts();await loadPublicListings()}
+
+
+async function loadMyProfile(){
+ if(!currentUser)return;
+ const {data,error}=await cloudClient.from("profiles").select("username,display_name").eq("id",currentUser.id).maybeSingle();
+ if(error){$("messageStatus").textContent="Profile could not load: "+error.message;return}
+ $("myUsername").value=data?.username||"";
+}
+async function saveMyUsername(){
+ if(!currentUser){$("messageStatus").textContent="Sign in first.";return}
+ const username=$("myUsername").value.trim().toLowerCase();
+ if(!/^[a-z0-9_]{3,24}$/.test(username)){ $("messageStatus").textContent="Username must be 3–24 characters: lowercase letters, numbers or underscore.";return}
+ const {error}=await cloudClient.from("profiles").update({username,updated_at:new Date().toISOString()}).eq("id",currentUser.id);
+ $("messageStatus").textContent=error?(error.code==="23505"?"That username is already taken.":"Could not save username: "+error.message):"Username saved. Other signed-in users can now find you.";
+}
+async function searchMessageUsers(){
+ if(!currentUser){$("messageStatus").textContent="Sign in to find users.";return}
+ const q=$("userSearch").value.trim().toLowerCase();
+ if(q.length<2){$("userResults").innerHTML='<div class="empty">Enter at least 2 characters to search usernames.</div>';return}
+ const {data,error}=await cloudClient.from("profiles").select("id,username,display_name").ilike("username","%"+q+"%").neq("id",currentUser.id).not("username","is",null).limit(12);
+ if(error){$("userResults").innerHTML='<div class="empty">User search unavailable: '+escapeHTML(error.message)+'</div>';return}
+ $("userResults").innerHTML=(data||[]).map(x=>'<button class="btn secondary small" type="button" data-chat-id="'+escapeHTML(x.id)+'" data-chat-name="'+escapeHTML(x.username)+'">@'+escapeHTML(x.username)+(x.display_name?" · "+escapeHTML(x.display_name):"")+'</button>').join("")||'<div class="empty">No public usernames found.</div>';
+}
+async function openPrivateChat(id,username){
+ if(!currentUser)return;
+ currentChatUser={id,username};
+ $("chatHeading").textContent="Chat with @"+username;
+ await loadPrivateMessages();
+}
+async function loadPrivateMessages(){
+ if(!currentUser||!currentChatUser)return;
+ const other=currentChatUser.id,me=currentUser.id;
+ const {data,error}=await cloudClient.from("messages").select("id,sender_id,recipient_id,body,created_at,read_at").or("and(sender_id.eq."+me+",recipient_id.eq."+other+"),and(sender_id.eq."+other+",recipient_id.eq."+me+")").order("created_at",{ascending:true}).limit(100);
+ if(error){$("messageRows").innerHTML='<div class="empty">Messages could not load: '+escapeHTML(error.message)+'</div>';return}
+ const rows=data||[];
+ $("messageRows").innerHTML=rows.map(m=>'<div class="record"><span><strong>'+ (m.sender_id===me?"You":"@"+escapeHTML(currentChatUser.username)) +'</strong><br>'+escapeHTML(m.body)+'</span><small>'+escapeHTML(new Date(m.created_at).toLocaleString())+'</small></div>').join("")||'<div class="empty">No messages yet. Start the conversation.</div>';
+ await cloudClient.from("messages").update({read_at:new Date().toISOString()}).eq("recipient_id",me).eq("sender_id",other).is("read_at",null);
+}
+async function sendPrivateMessage(){
+ if(!currentUser||!currentChatUser){$("messageStatus").textContent="Choose a user first.";return}
+ const body=$("messageBody").value.trim();
+ if(!body||body.length>2000){$("messageStatus").textContent="Enter a message of 1–2000 characters.";return}
+ const {error}=await cloudClient.from("messages").insert({sender_id:currentUser.id,recipient_id:currentChatUser.id,body});
+ if(error){$("messageStatus").textContent="Message could not send: "+error.message;return}
+ $("messageBody").value="";$("messageStatus").textContent="Message sent.";await loadPrivateMessages();
+}
+$("saveUsername").addEventListener("click",saveMyUsername);
+$("userSearch").addEventListener("input",searchMessageUsers);
+$("userResults").addEventListener("click",e=>{const b=e.target.closest("[data-chat-id]");if(b)openPrivateChat(b.dataset.chatId,b.dataset.chatName)});
+$("sendMessage").addEventListener("click",sendPrivateMessage);
 
 function isWorldhubAdmin(){return currentUser?.app_metadata?.role==="admin"}
 async function updateAdminVisibility(){const panel=$("adminPanel");if(!panel)return;panel.hidden=!isWorldhubAdmin();if(isWorldhubAdmin())await loadAdminQueue()}
@@ -276,8 +338,8 @@ async function moderateListing(id,status){if(!isWorldhubAdmin())return;const {er
 async function moderateReport(id,status){if(!isWorldhubAdmin())return;const {error}=await cloudClient.from("reports").update({status}).eq("id",id).eq("status","pending");$("adminStatus").textContent=error?"Update failed: "+error.message:"Report updated: "+status;await loadAdminQueue()}
 $("adminPanel").addEventListener("click",e=>{const b=e.target.closest("[data-approve],[data-reject],[data-report-review],[data-report-dismiss]");if(!b)return;if(b.dataset.approve)moderateListing(b.dataset.approve,"active");if(b.dataset.reject)moderateListing(b.dataset.reject,"rejected");if(b.dataset.reportReview)moderateReport(b.dataset.reportReview,"reviewed");if(b.dataset.reportDismiss)moderateReport(b.dataset.reportDismiss,"dismissed")});
 
-async function refreshAuth(){if(!cloudClient)return;const {data:{session}}=await cloudClient.auth.getSession();currentUser=session?.user||null;updateAdminVisibility();$("signOutBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";await loadCloudDrafts();await loadSavedListings()}
-async function startCloud(){try{if(!window.supabase?.createClient)throw new Error("The account library did not load. Refresh the page and try again.");cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);setAuthMessage("Account service connected.");await loadDatabaseCatalog();cloudClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;$("signOutBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";Promise.resolve().then(()=>{loadCloudDrafts();loadSavedListings()})});await refreshAuth();await loadPublicListings()}catch(e){setAuthMessage("Account service unavailable: "+e.message)}}
+async function refreshAuth(){if(!cloudClient)return;const {data:{session}}=await cloudClient.auth.getSession();currentUser=session?.user||null;updateAdminVisibility();$("signOutBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";await loadCloudDrafts();await loadSavedListings();await loadMyProfile()}
+async function startCloud(){try{if(!window.supabase?.createClient)throw new Error("The account library did not load. Refresh the page and try again.");cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);setAuthMessage("Account service connected.");await loadDatabaseCatalog();cloudClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;$("signOutBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";Promise.resolve().then(()=>{loadCloudDrafts();loadSavedListings();loadMyProfile()})});await refreshAuth();await loadPublicListings()}catch(e){setAuthMessage("Account service unavailable: "+e.message)}}
 startCloud();
 loadNasaLiveData();
 loadWorldBankLiveData();
