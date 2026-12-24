@@ -135,7 +135,7 @@ const categories=[
 {name:"Community",cat:"Community",icon:"🤝",desc:"Discover community projects and public resources."}
 ];
 let active="All",query="",db={business:[],market:[],people:[]};
-const globalSources=[
+let globalSources=[
 {name:"World Bank Open Data",area:"Economy",icon:"🌐",desc:"Development indicators, country profiles and economic statistics.",url:"https://data.worldbank.org/",tags:"economy development poverty population country indicators"},
 {name:"UN System Data Commons",area:"People",icon:"🌍",desc:"Public UN system statistics across people, society and development.",url:"https://data.un.org/",tags:"people society population migration labour development"},
 {name:"FAOSTAT",area:"Food",icon:"🌾",desc:"Food, agriculture, crops, livestock and forestry statistics.",url:"https://www.fao.org/faostat/en/",tags:"food agriculture crops farming livestock forestry"},
@@ -157,7 +157,7 @@ $("clearDataSearch").addEventListener("click",()=>{$("dataSearch").value="";data
 
 const $=id=>document.getElementById(id);
 const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const nasaSources=[
+let nasaSources=[
 {name:"NASA Open Data Catalogue",area:"Master Catalogue",icon:"🛰️",desc:"NASA's public dataset metadata catalogue spanning science, space, aeronautics and agency data.",url:"https://data.nasa.gov/",tags:"all datasets metadata catalogue open data"},
 {name:"Complete NASA Catalogue Metadata (JSON)",area:"Master Catalogue",icon:"🗂️",desc:"NASA's published machine-readable catalogue metadata file. It describes datasets; it is not a download of every underlying data file.",url:"https://data.nasa.gov/data.json",tags:"json metadata full catalogue download"},
 {name:"NASA Open APIs",area:"Developer APIs",icon:"🔌",desc:"Browse NASA's public APIs, documentation and developer key information.",url:"https://api.nasa.gov/",tags:"api developer imagery astronomy earth"},
@@ -181,6 +181,18 @@ function renderNasaSources(){
 $("nasaFilters").addEventListener("click",e=>{const b=e.target.closest("[data-nasa-area]");if(!b)return;nasaArea=b.dataset.nasaArea;renderNasaSources()});
 $("nasaSearch").addEventListener("input",e=>{nasaQuery=e.target.value.trim().toLowerCase();renderNasaSources()});
 $("clearNasaSearch").addEventListener("click",()=>{$("nasaSearch").value="";nasaQuery="";nasaArea="All";renderNasaSources()});
+async function loadDatabaseCatalog(){
+ if(!cloudClient)return;
+ const {data,error}=await cloudClient.from("data_sources").select("name,area,icon,description,source_url,api_url,tags").order("area").order("name");
+ if(error){$("dataCount").textContent="Showing built-in source list; database catalogue could not be loaded.";return}
+ const rows=(data||[]).map(x=>({...x,desc:x.description,url:x.source_url}));
+ globalSources=rows.filter(x=>!x.name.startsWith("NASA "));
+ nasaSources=rows.filter(x=>x.name.startsWith("NASA "));
+ renderGlobalSources();renderNasaSources();
+ $("dataCount").textContent=globalSources.length+" global sources loaded from WORLDHUB database.";
+ $("nasaCount").textContent=nasaSources.length+" NASA sources loaded from WORLDHUB database.";
+}
+
 function calculatePercentage(){const amount=Number($("calcAmount").value),percent=Number($("calcPercent").value),mode=$("calcMode").value;if($("calcAmount").value.trim()===""||$("calcPercent").value.trim()===""||!Number.isFinite(amount)||!Number.isFinite(percent)||amount<0||percent<0){$("calcResult").textContent="Please enter valid non-negative numbers.";return}const part=amount*percent/100;const result=mode==="add"?amount+part:mode==="subtract"?amount-part:part;$("calcResult").innerHTML=escapeHTML(result.toLocaleString(undefined,{maximumFractionDigits:6}))+'<small>'+(mode==="of"?"Percentage amount":mode==="add"?"Amount including percentage":"Amount after percentage deduction")+'</small>'}
 $("calculatePercent").addEventListener("click",calculatePercentage);
 function loadData(){try{const raw=localStorage.getItem("worldhub_demo_v2");if(!raw)return;const parsed=JSON.parse(raw);for(const key of Object.keys(db)){if(Array.isArray(parsed[key]))db[key]=parsed[key].filter(x=>x&&typeof x==="object").slice(0,200)}}catch{db={business:[],market:[],people:[]};$("saveStatus").textContent="Saved demo data could not be read; a fresh local workspace is ready."}}
@@ -208,7 +220,7 @@ async function saveListing(id){if(!currentUser)return $("authStatus").textConten
 async function unsaveListing(id){if(!currentUser)return;const {error}=await cloudClient.from("saved_items").delete().eq("user_id",currentUser.id).eq("listing_id",id);$("cloudStatus").textContent=error?"Could not remove saved listing: "+error.message:"Saved listing removed.";await loadSavedListings()}
 async function publishListing(id){if(!currentUser)return;const {error}=await cloudClient.from("listings").update({status:"active",updated_at:new Date().toISOString()}).eq("id",id).eq("owner_id",currentUser.id).eq("status","draft");$("cloudStatus").textContent=error?"Could not publish listing: "+error.message:"Your listing is now published.";await loadCloudDrafts();await loadPublicListings()}
 async function refreshAuth(){if(!cloudClient)return;const {data:{session}}=await cloudClient.auth.getSession();currentUser=session?.user||null;$("signOutBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";await loadCloudDrafts();await loadSavedListings()}
-async function startCloud(){try{if(!window.supabase?.createClient)throw new Error("The account library did not load. Refresh the page and try again.");cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);setAuthMessage("Account service connected.");cloudClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;$("signOutBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";Promise.resolve().then(()=>{loadCloudDrafts();loadSavedListings()})});await refreshAuth();await loadPublicListings()}catch(e){setAuthMessage("Account service unavailable: "+e.message)}}
+async function startCloud(){try{if(!window.supabase?.createClient)throw new Error("The account library did not load. Refresh the page and try again.");cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);setAuthMessage("Account service connected.");await loadDatabaseCatalog();cloudClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;$("signOutBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";Promise.resolve().then(()=>{loadCloudDrafts();loadSavedListings()})});await refreshAuth();await loadPublicListings()}catch(e){setAuthMessage("Account service unavailable: "+e.message)}}
 startCloud();
 $("signUpBtn").addEventListener("click",async()=>{if(!cloudClient)return setAuthMessage("Account service is not ready.");const email=$("authEmail").value.trim(),password=$("authPassword").value,display_name=$("authName").value.trim();if(!email||password.length<8)return setAuthMessage("Enter a valid email and a password with at least 8 characters.");const {error}=await cloudClient.auth.signUp({email,password,options:{data:{display_name},emailRedirectTo:location.href.split("#")[0]}});setAuthMessage(error?"Sign-up failed: "+error.message:"Account request submitted. Check your email for a confirmation link if email confirmation is enabled.")});
 $("signInBtn").addEventListener("click",async()=>{if(!cloudClient)return setAuthMessage("Account service is not ready.");const {error}=await cloudClient.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});setAuthMessage(error?"Sign-in failed: "+error.message:"Signed in successfully.");if(!error)await refreshAuth()});
