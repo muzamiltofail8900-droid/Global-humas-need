@@ -6,7 +6,7 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 
 - GitHub Pages: https://muzamiltofail8900-droid.github.io/Global-humas-need/
 - Supabase-hosted fallback: https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/
-- Latest recorded GitHub Pages deployment completed successfully on 2026-12-24 (run 51542401901).
+- Latest GitHub Pages deployment completed successfully on 2026-12-24 (run 51548882211).
 
 ## Open and install
 
@@ -39,10 +39,12 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 
 ## Deployment
 
-The deployment workflow is `.github/workflows/deploy-pages.yml`. It now checks inline JavaScript syntax before publishing the site. Latest recorded successful deployment:
-- [Website deployment run 51542401901](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51542401901)
+The deployment workflow is `.github/workflows/deploy-pages.yml`. It now checks both inline app JavaScript and the service worker JavaScript before publishing. The service worker only removes older WORLDHUB caches, preserving unrelated caches on the same origin. Latest successful checks:
+- [Website deployment run 51548882211](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882211)
+- [Website quality checks run 51548882182](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882182)
+- [App validation run 51548882105](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882105)
+- [ZIP archive validation run 51548882120](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882120)
 - [Android APK/AAB build run 51539080549](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51539080549)
-- [ZIP archive validation run 51542451295](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51542451295)
 
 These successful CI runs verify the recorded build/deployment tasks only. They do not replace physical-device testing, dedicated test-account testing, production signing, privacy-policy approval or Google Play review.
 
