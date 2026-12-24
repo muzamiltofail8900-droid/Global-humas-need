@@ -1,0 +1,62 @@
+name: WORLDHUB archive validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate ZIP archives
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          archives = [
+              "WORLDHUB-starter.zip",
+              "WORLDHUB-starter (1).zip",
+              "worldhub_installable_pwa.zip",
+              "Global-humas-need-main.zip",
+          ]
+
+          for name in archives:
+              path = Path(name)
+              if not path.is_file():
+                  if name == "WORLDHUB-starter (1).zip":
+                      print(f"Optional duplicate not present: {name}")
+                      continue
+                  raise SystemExit(f"Missing required archive: {name}")
+              with ZipFile(path) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt member in {name}: {bad}")
+              print(f"PASS: {name}")
+
+          pwa = Path("worldhub_installable_pwa.zip")
+          with ZipFile(pwa) as archive:
+              names = set(archive.namelist())
+              root = "worldhub_installable_app/"
+              required = {
+                  root + "index.html",
+                  root + "manifest.webmanifest",
+                  root + "sw.js",
+                  root + "icon.svg",
+              }
+              missing = required - names
+              if missing:
+                  raise SystemExit("PWA archive missing: " + ", ".join(sorted(missing)))
+              import json
+              json.loads(archive.read(root + "manifest.webmanifest"))
+              print("PASS: PWA entry files and manifest JSON")
+          PY
