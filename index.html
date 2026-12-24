@@ -119,6 +119,31 @@ footer{border-top:1px solid #ffffff18;padding:25px 0 38px;color:var(--muted);fon
 <p class="notice" style="margin-top:14px">Source terms and update schedules vary. Always check each provider's licence, privacy rules and API conditions before reusing data.</p>
 </div>
 </section>
+<section id="historicalData">
+<div class="head"><div><div class="eyebrow">Historical records · Global coverage</div><h2>World Bank Historical Data Explorer</h2><p>Query published country-by-country time series from the World Bank API.</p></div></div>
+<div class="panel">
+<div class="formgrid">
+<select class="field" id="historyIndicator" aria-label="Historical indicator">
+<option value="SP.POP.TOTL">Population, total</option>
+<option value="NY.GDP.MKTP.CD">GDP (current US$)</option>
+<option value="NY.GDP.PCAP.CD">GDP per capita (current US$)</option>
+<option value="SP.DYN.LE00.IN">Life expectancy at birth</option>
+<option value="SE.ADT.LITR.ZS">Adult literacy rate (%)</option>
+<option value="SH.DYN.MORT">Under-five mortality rate</option>
+<option value="EN.ATM.CO2E.PC">CO₂ emissions per capita</option>
+<option value="AG.LND.ARBL.ZS">Arable land (% of land area)</option>
+<option value="SL.UEM.TOTL.ZS">Unemployment (% of labor force)</option>
+<option value="IT.NET.USER.ZS">Individuals using the Internet (%)</option>
+</select>
+<input class="field" id="historyCountry" maxlength="3" value="PAK" placeholder="Country code or ALL">
+<input class="field" id="historyYears" value="2000:2024" placeholder="Year range e.g. 2000:2024">
+</div>
+<button class="btn small" id="historySearch" type="button">Load historical records</button>
+<p class="status" id="historyStatus" aria-live="polite">Choose a country code (e.g. PAK, USA, IND) or ALL for worldwide records.</p>
+<div class="records" id="historyResults"></div>
+<p class="notice" style="margin-top:12px">This explorer retrieves historical observations live from the World Bank API; it does not mirror or permanently store the entire world's historical data in the WORLDHUB database. Availability and earliest years vary by indicator and country.</p>
+</div>
+</section>
 <section id="explore">
 <div class="head"><div><div class="eyebrow">Discover</div><h2>Explore categories</h2><p>Search or choose a category to get started.</p></div></div>
 <div class="filters" id="filters" aria-label="Category filters"></div><div class="grid" id="cards" aria-live="polite"></div>
@@ -243,6 +268,28 @@ async function loadWorldBankLiveData(){
   status.textContent="World Bank indicators loaded · values use each indicator's latest available published year.";
  }catch(e){status.textContent="World Bank live data could not load: "+e.message;host.innerHTML='<div class="empty">Live indicators are temporarily unavailable. Browse the official source directory above.</div>'}
 }
+
+async function loadHistoricalData(){
+ const status=$("historyStatus"),host=$("historyResults"),indicator=$("historyIndicator").value;
+ const country=$("historyCountry").value.trim().toUpperCase()||"ALL",years=$("historyYears").value.trim();
+ if(!/^(ALL|[A-Z]{3})$/.test(country)){status.textContent="Enter ALL or a three-letter country code.";return}
+ if(!/^\\d{4}:\\d{4}$/.test(years)){status.textContent="Enter a year range like 2000:2024.";return}
+ const [from,to]=years.split(":").map(Number);
+ if(from<1960||to>new Date().getFullYear()||from>to||to-from>100){status.textContent="Use years from 1960 to the current year, with a maximum 100-year range.";return}
+ status.textContent="Loading World Bank historical observations…";host.innerHTML="";
+ try{
+  const url="https://api.worldbank.org/v2/country/"+country+"/indicator/"+encodeURIComponent(indicator)+"?format=json&date="+from+":"+to+"&per_page=20000";
+  const response=await fetch(url);if(!response.ok)throw new Error("World Bank API request failed ("+response.status+").");
+  const payload=await response.json();if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error("The provider returned no observation list.");
+  const rows=payload[1].filter(x=>x.value!==null).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(a.country?.value).localeCompare(String(b.country?.value)));
+  if(!rows.length){status.textContent="No published observations found for this selection.";return}
+  const shown=rows.slice(0,100);
+  host.innerHTML='<div class="notice">Showing '+shown.length.toLocaleString()+' of '+rows.length.toLocaleString()+' available observations · '+escapeHTML(indicator)+' · '+escapeHTML(country)+' · '+escapeHTML(years)+'</div><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:12px"><thead><tr><th style="text-align:left;padding:9px;border-bottom:1px solid var(--line)">Country</th><th style="text-align:left;padding:9px;border-bottom:1px solid var(--line)">Year</th><th style="text-align:right;padding:9px;border-bottom:1px solid var(--line)">Value</th></tr></thead><tbody>'+shown.map(x=>'<tr><td style="padding:8px;border-bottom:1px solid var(--line)">'+escapeHTML(x.country?.value||x.countryiso3code||"")+' ('+escapeHTML(x.countryiso3code||"") +')</td><td style="padding:8px;border-bottom:1px solid var(--line)">'+escapeHTML(x.date)+'</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+Number(x.value).toLocaleString(undefined,{maximumFractionDigits:4})+'</td></tr>').join("")+'</tbody></table></div><p style="margin-top:10px"><a class="btn secondary small" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">Open raw World Bank API response ↗</a></p>';
+  status.textContent="Historical data loaded successfully from the World Bank public API.";
+ }catch(e){status.textContent="Historical data unavailable: "+e.message;host.innerHTML='<div class="empty">Try another indicator, country code or year range.</div>'}
+}
+$("historySearch").addEventListener("click",loadHistoricalData);
+$("historyCountry").addEventListener("keydown",e=>{if(e.key==="Enter")loadHistoricalData()});
 
 function calculatePercentage(){const amount=Number($("calcAmount").value),percent=Number($("calcPercent").value),mode=$("calcMode").value;if($("calcAmount").value.trim()===""||$("calcPercent").value.trim()===""||!Number.isFinite(amount)||!Number.isFinite(percent)||amount<0||percent<0){$("calcResult").textContent="Please enter valid non-negative numbers.";return}const part=amount*percent/100;const result=mode==="add"?amount+part:mode==="subtract"?amount-part:part;$("calcResult").innerHTML=escapeHTML(result.toLocaleString(undefined,{maximumFractionDigits:6}))+'<small>'+(mode==="of"?"Percentage amount":mode==="add"?"Amount including percentage":"Amount after percentage deduction")+'</small>'}
 $("calculatePercent").addEventListener("click",calculatePercentage);
