@@ -86,7 +86,7 @@ footer{border-top:1px solid #ffffff18;padding:22px 0 34px;color:var(--muted);fon
 <p class="status" id="saveStatus" aria-live="polite"></p>
 <div class="notice">Demo-only storage: do not enter passwords, bank details, identity numbers or other sensitive information. These notes are not uploaded or synced.</div>
 </section>
-<section id="about"><div class="notice"><strong>Current project status:</strong> WORLDHUB is a working static/PWA prototype. The local tools save data only in this browser. Real accounts, cloud database, public listings, messaging, admin permissions, payment collection and payouts are not connected. No earnings or payment service are promised.</div></section>
+<section id="about"><div class="notice"><strong>Current project status:</strong> WORLDHUB includes a static/PWA interface, Supabase email/password account code, private cloud listing drafts and a read-only display for active listings. The account and cloud features still require live HTTPS end-to-end testing. Business notes and contact notes remain on this device. Messaging, admin moderation, payment collection, subscriptions and payouts are not connected.</div></section>
 </main>
 <footer><span>© <span id="year"></span> WORLDHUB</span><span>Prototype release · Privacy-first local demo</span></footer>
 </div>
@@ -131,7 +131,8 @@ $("signUpBtn").addEventListener("click",async()=>{if(!cloudClient)return setAuth
 $("signInBtn").addEventListener("click",async()=>{if(!cloudClient)return setAuthMessage("Account service is not ready.");const {error}=await cloudClient.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});setAuthMessage(error?"Sign-in failed: "+error.message:"Signed in successfully.");if(!error)await refreshAuth()});
 $("signOutBtn").addEventListener("click",async()=>{const {error}=await cloudClient.auth.signOut();setAuthMessage(error?"Sign-out failed: "+error.message:"Signed out.");if(!error)await refreshAuth()});
 $("saveCloudDraft").addEventListener("click",async()=>{if(!currentUser)return $("cloudStatus").textContent="Please sign in before saving a cloud draft.";const title=$("cloudTitle").value.trim(),category=$("cloudCategory").value.trim(),city=$("cloudCity").value.trim(),description=$("cloudDescription").value.trim();if(title.length<3||category.length<2)return $("cloudStatus").textContent="Enter a title (at least 3 characters) and category (at least 2 characters).";const {error}=await cloudClient.from("listings").insert({owner_id:currentUser.id,title,category,city,description,status:"draft"});if(error){$("cloudStatus").textContent="Could not save draft: "+error.message;return}$("cloudStatus").textContent="Draft saved securely to your account.";["cloudTitle","cloudCategory","cloudCity","cloudDescription"].forEach(id=>$(id).value="");await loadCloudDrafts()});
-\nif("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installBtn").hidden=false});
 $("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installBtn").hidden=true});
 </script>
