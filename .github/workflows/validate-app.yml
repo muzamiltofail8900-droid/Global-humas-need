@@ -8,6 +8,7 @@ on:
       - "manifest.webmanifest"
       - "sw.js"
       - "icon.svg"
+      - "README.md"
       - ".github/workflows/validate-app.yml"
   pull_request:
     branches: [main]
