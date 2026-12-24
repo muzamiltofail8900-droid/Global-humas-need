@@ -10,7 +10,8 @@ on:
       - "icon.svg"
       - "README.md"
       - "supabase/migrations/**"
-      - ".github/workflows/validate-app.yml"
+      - ".github/workflows/**"
+      - ".github/actions/**"
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -23,6 +24,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify all external GitHub Actions are SHA-pinned
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          files = list(Path(".github/workflows").rglob("*.yml")) + list(Path(".github/actions").rglob("action.yml"))
+          failures = []
+          for path in files:
+              for number, line in enumerate(path.read_text().splitlines(), 1):
+                  match = re.match(r"^\\s*uses:\\s*([^\\s#]+)", line)
+                  if not match:
+                      continue
+                  ref = match.group(1)
+                  if ref.startswith("./"):
+                      continue
+                  if not re.search(r"@[0-9a-f]{40}$", ref, re.I):
+                      failures.append(f"{path}:{number}: {ref}")
+          if failures:
+              raise SystemExit("Unpinned external actions found:\\n" + "\\n".join(failures))
+          print(f"PASS: all external actions in {len(files)} workflow/action files use immutable 40-character SHAs")
+          PY
       - name: Validate manifest and required PWA files
         run: |
           python - <<'PY'
