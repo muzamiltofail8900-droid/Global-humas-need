@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#101b35">
   <meta name="description" content="WORLDHUB brings useful services, local discovery and practical information together.">
   <title>WORLDHUB — One place for what matters</title>
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <style>
     :root{color-scheme:dark;--bg:#0b1224;--panel:#111d35;--panel2:#172744;--line:#263957;--ink:#f3f6ff;--muted:#a8b6cf;--accent:#73e0c1;--accent2:#9bb7ff}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3156 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -88,7 +88,7 @@
     document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();query=document.getElementById("searchInput").value.trim().toLowerCase();active="All";render()});
     document.getElementById("searchInput").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
     document.getElementById("year").textContent=new Date().getFullYear();render();
-    if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+    if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
   </script>
 </body>
 </html>
