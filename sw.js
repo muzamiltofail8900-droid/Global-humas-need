@@ -1,4 +1,4 @@
-const CACHE = "worldhub-shell-v3";
+const CACHE = "worldhub-shell-v4";
 const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_FILES)));
