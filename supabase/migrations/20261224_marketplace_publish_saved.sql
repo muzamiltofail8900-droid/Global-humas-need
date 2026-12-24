@@ -14,3 +14,24 @@ create index if not exists listings_owner_created_idx
   on public.listings(owner_id, created_at desc);
 
 -- Prevent duplicate saves while preserving per-user row-level security.
+
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname='listings_owner_id_fkey' and conrelid='public.listings'::regclass) then
+    alter table public.listings add constraint listings_owner_id_fkey foreign key (owner_id) references auth.users(id) on delete cascade;
+  end if;
+  if not exists (select 1 from pg_constraint where conname='saved_items_user_id_fkey' and conrelid='public.saved_items'::regclass) then
+    alter table public.saved_items add constraint saved_items_user_id_fkey foreign key (user_id) references auth.users(id) on delete cascade;
+  end if;
+  if not exists (select 1 from pg_constraint where conname='saved_items_listing_id_fkey' and conrelid='public.saved_items'::regclass) then
+    alter table public.saved_items add constraint saved_items_listing_id_fkey foreign key (listing_id) references public.listings(id) on delete cascade;
+  end if;
+  if not exists (select 1 from pg_constraint where conname='reports_reporter_id_fkey' and conrelid='public.reports'::regclass) then
+    alter table public.reports add constraint reports_reporter_id_fkey foreign key (reporter_id) references auth.users(id) on delete cascade;
+  end if;
+  if not exists (select 1 from pg_constraint where conname='reports_listing_id_fkey' and conrelid='public.reports'::regclass) then
+    alter table public.reports add constraint reports_listing_id_fkey foreign key (listing_id) references public.listings(id) on delete cascade;
+  end if;
+  if not exists (select 1 from pg_constraint where conname='profiles_id_fkey' and conrelid='public.profiles'::regclass) then
+    alter table public.profiles add constraint profiles_id_fkey foreign key (id) references auth.users(id) on delete cascade;
+  end if;
+end $$;
