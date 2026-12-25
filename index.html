@@ -148,7 +148,7 @@ header{min-height:76px;gap:24px}
 <details class="menu-group"><summary>Business</summary><div class="menu-panel"><a href="#" data-open-tool="operations">Business Operations</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="erpWorkspace">ERP Inventory &amp; Sales</a><a href="#" data-open-tool="erpAccounting">General Ledger</a></div></details>
 <details class="menu-group"><summary>Research &amp; Data</summary><div class="menu-panel"><a href="#" data-open-tool="globalData">Global Data Directory</a><a href="#" data-open-tool="worldWebExplorer">WorldWeb Explorer</a><a href="#" data-open-tool="nasaData">NASA Data Hub</a><a href="#" data-open-tool="historicalData">Historical Data Explorer</a></div></details>
 <details class="menu-group"><summary>Tools</summary><div class="menu-panel"><a href="#" data-open-tool="quickTools">Quick Calculator</a><a href="#" data-open-tool="currency">Live Currency Converter</a><a href="#" data-open-tool="weather">Live Weather</a><a href="#" data-open-tool="countryExplorer">World Countries</a><a href="#" data-open-tool="crypto">Digital Asset Tracker</a><a href="#" data-open-tool="worldClock">World Clock</a><a href="#" data-open-tool="unitConverter">Unit Converter</a><a href="#" data-open-tool="explore">Explore Categories</a></div></details>
-<details class="menu-group"><summary>My Workspace</summary><div class="menu-panel"><a href="#" data-open-tool="workspace">Personal Workspace</a><a href="#" data-open-tool="cloud">Cloud Workspace</a><a href="#" data-open-tool="messaging">Messages</a><a href="#" data-open-tool="account">Account &amp; Security</a></div></details>
+<details class="menu-group"><summary>My Workspace</summary><div class="menu-panel"><a href="#" data-open-tool="workspace">Personal Workspace</a><a href="#" data-open-tool="cloud">Cloud Workspace</a><a href="#" data-open-tool="messaging">Messages</a><a href="#" data-open-tool="account">Account &amp; Security</a><a id="adminMenuLink" href="#" data-open-tool="adminPanel" hidden>Admin Moderation</a></div></details>
 </nav>
 </header>
 <main>
@@ -425,7 +425,8 @@ header{min-height:76px;gap:24px}
   cloud:{section:"cloud",title:"Cloud Workspace"},
   publicListings:{section:"publicListings",title:"Community Listings"},
   messaging:{section:"messaging",title:"Messages"},
-  workspace:{section:"workspace",title:"Personal Workspace"}
+  workspace:{section:"workspace",title:"Personal Workspace"},
+  adminPanel:{section:"adminPanel",title:"Admin Moderation"}
  };
  function showHome(){
   body.classList.remove("tool-mode");body.classList.add("dashboard-mode");
@@ -712,7 +713,7 @@ $("userResults").addEventListener("click",e=>{const b=e.target.closest("[data-ch
 $("sendMessage").addEventListener("click",sendPrivateMessage);
 
 function isWorldhubAdmin(){return currentUser?.app_metadata?.role==="admin"}
-async function updateAdminVisibility(){const panel=$("adminPanel");if(!panel)return;panel.hidden=!isWorldhubAdmin();if(isWorldhubAdmin())await loadAdminQueue()}
+async function updateAdminVisibility(){const panel=$("adminPanel"),link=$("adminMenuLink"),allowed=isWorldhubAdmin();if(panel)panel.hidden=!allowed;if(link)link.hidden=!allowed;if(allowed)await loadAdminQueue()}
 async function loadAdminQueue(){
  if(!isWorldhubAdmin())return;
  const [lr,rr]=await Promise.all([
