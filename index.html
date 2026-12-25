@@ -652,7 +652,7 @@ $("year").textContent=String(new Date().getFullYear());loadData();renderCategori
 
 const SUPABASE_URL="https://fhwtjzvlnusexvuqbcek.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_L3vtaKwrkn3s2b-CVCc8dA_KsB8cTA_";
-let cloudClient=null,currentUser=null,currentChatUser=null;
+let cloudClient=null,currentUser=null,currentChatUser=null,privateMessagePollTimer=null;
 function setAuthMessage(message){$("authStatus").textContent=message}
 function showCloudRows(rows){$("cloudRows").innerHTML=rows.length?rows.map(row=>'<div class="record"><span><strong>'+escapeHTML(row.title)+'</strong> · '+escapeHTML(row.category)+' · '+escapeHTML(row.city||'')+' <small>('+escapeHTML(row.status)+')</small></span>'+(row.status==="draft"?'<button class="btn small" type="button" data-publish="'+escapeHTML(row.id)+'">Submit for review</button>':'')+'</div>').join(""):'<div class="empty">No cloud listings yet.</div>'}
 async function loadCloudDrafts(){if(!cloudClient||!currentUser){$("cloudRows").innerHTML='<div class="empty">Sign in to view your private cloud drafts.</div>';return}const {data,error}=await cloudClient.from("listings").select("id,title,category,city,status,created_at").eq("owner_id",currentUser.id).order("created_at",{ascending:false}).limit(50);if(error){$("cloudStatus").textContent="Could not load drafts: "+error.message;return}showCloudRows(data||[])}
@@ -673,8 +673,8 @@ async function saveMyUsername(){
  if(!currentUser){$("messageStatus").textContent="Sign in first.";return}
  const username=$("myUsername").value.trim().toLowerCase();
  if(!/^[a-z0-9_]{3,24}$/.test(username)){ $("messageStatus").textContent="Username must be 3–24 characters: lowercase letters, numbers or underscore.";return}
- const {error}=await cloudClient.from("profiles").update({username,updated_at:new Date().toISOString()}).eq("id",currentUser.id);
- $("messageStatus").textContent=error?(error.code==="23505"?"That username is already taken.":"Could not save username: "+error.message):"Username saved. Other signed-in users can now find you.";
+ const {data,error}=await cloudClient.from("profiles").upsert({id:currentUser.id,username,updated_at:new Date().toISOString()},{onConflict:"id"}).select("id").single();
+ $("messageStatus").textContent=error?(error.code==="23505"?"That username is already taken.":"Could not save username: "+error.message):data?"Username saved. Other signed-in users can now find you.":"Username could not be verified. Please try again.";
 }
 async function searchMessageUsers(){
  if(!currentUser){$("messageStatus").textContent="Sign in to find users.";return}
@@ -688,7 +688,9 @@ async function openPrivateChat(id,username){
  if(!currentUser)return;
  currentChatUser={id,username};
  $("chatHeading").textContent="Chat with @"+username;
+ if(privateMessagePollTimer)clearInterval(privateMessagePollTimer);
  await loadPrivateMessages();
+ privateMessagePollTimer=setInterval(()=>{if(!document.hidden&&currentUser&&currentChatUser)loadPrivateMessages()},8000);
 }
 async function loadPrivateMessages(){
  if(!currentUser||!currentChatUser)return;
@@ -729,7 +731,7 @@ async function moderateListing(id,status){if(!isWorldhubAdmin())return;const {er
 async function moderateReport(id,status){if(!isWorldhubAdmin())return;const {error}=await cloudClient.from("reports").update({status}).eq("id",id).eq("status","pending");$("adminStatus").textContent=error?"Update failed: "+error.message:"Report updated: "+status;await loadAdminQueue()}
 $("adminPanel").addEventListener("click",e=>{const b=e.target.closest("[data-approve],[data-reject],[data-report-review],[data-report-dismiss]");if(!b)return;if(b.dataset.approve)moderateListing(b.dataset.approve,"active");if(b.dataset.reject)moderateListing(b.dataset.reject,"rejected");if(b.dataset.reportReview)moderateReport(b.dataset.reportReview,"reviewed");if(b.dataset.reportDismiss)moderateReport(b.dataset.reportDismiss,"dismissed")});
 
-async function refreshAuth(){if(!cloudClient)return;const {data:{session}}=await cloudClient.auth.getSession();currentUser=session?.user||null;updateAdminVisibility();$("signOutBtn").hidden=!currentUser;$("deleteAccountBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";await loadCloudDrafts();await loadSavedListings();await loadMyProfile()}
+async function refreshAuth(){if(!cloudClient)return;const {data:{session}}=await cloudClient.auth.getSession();currentUser=session?.user||null;if(!currentUser){currentChatUser=null;if(privateMessagePollTimer){clearInterval(privateMessagePollTimer);privateMessagePollTimer=null;}$("messageRows").innerHTML='<div class="empty">Sign in to view private messages.</div>';$("userResults").innerHTML="";$("chatHeading").textContent="Select a person to start a chat";}updateAdminVisibility();$("signOutBtn").hidden=!currentUser;$("deleteAccountBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";await loadCloudDrafts();await loadSavedListings();await loadMyProfile()}
 async function startCloud(){
  try{
   if(!window.supabase?.createClient)throw new Error("The account library did not load. Refresh the page and try again.");
