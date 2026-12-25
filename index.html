@@ -135,6 +135,8 @@ header{min-height:76px;gap:24px}
 .live-workspace .suite-muted{line-height:1.7}
 .category-card{text-align:left;cursor:pointer;color:inherit;font:inherit;width:100%}.category-card:hover{border-color:var(--accent);transform:translateY(-2px)}.category-card .btn{display:inline-flex;margin-top:12px}.category-detail{margin-top:24px;scroll-margin-top:20px}.category-detail[hidden]{display:none}.category-detail .panel{margin:16px 0}.category-detail .suite-kpi{font-size:clamp(25px,5vw,42px);font-weight:750;margin:10px 0}
 #worldWebExplorer .worldweb-card{display:flex;flex-direction:column;gap:7px;min-height:156px}#worldWebExplorer .worldweb-card .worldweb-kind{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#087e8b;font-weight:850}#worldWebExplorer .worldweb-card h3{margin:0;font-size:15px}#worldWebExplorer .worldweb-card p{margin:0 0 5px}#worldWebExplorer .worldweb-card a{margin-top:auto;align-self:flex-start;color:#315bd6;font-size:12px;font-weight:850}#worldWebExplorer .worldweb-card a:hover{text-decoration:underline}
+
+.worldweb-feature{display:flex;align-items:center;gap:16px;margin:18px 0 22px;padding:18px 20px;border:1px solid #b9d9df;border-radius:16px;background:linear-gradient(110deg,#edf9fa,#f6f8ff);box-shadow:0 8px 24px rgba(25,55,80,.07)}.worldweb-feature-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border-radius:14px;background:#d9f0f2;font-size:27px}.worldweb-feature-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}.worldweb-feature-copy strong{font-size:17px;color:#142238}.worldweb-feature-copy span{font-size:13px;color:#52647b;line-height:1.5}.worldweb-feature .btn{white-space:nowrap}@media(max-width:620px){.worldweb-feature{align-items:flex-start;flex-wrap:wrap}.worldweb-feature-copy{flex-basis:calc(100% - 72px)}.worldweb-feature .btn{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -160,6 +162,7 @@ header{min-height:76px;gap:24px}
 
 <section id="homeDashboard" aria-label="Main tools dashboard">
  <div class="portal-welcome"><div><div class="eyebrow">WORLDHUB · Knowledge &amp; services portal</div><h1>Explore your <em>workspace.</em></h1><p>Business tools, research resources and everyday services — organised in one place.</p></div><form class="portal-search" id="dashboardToolSearch" role="search"><input id="dashboardToolQuery" type="search" placeholder="Search tools, services and workspaces…" aria-label="Search dashboard tools"><button class="btn" type="submit">Search</button></form></div>
+ <div class="worldweb-feature"><div class="worldweb-feature-icon">🌐</div><div class="worldweb-feature-copy"><strong>WorldWeb Explorer</strong><span>Find useful websites, online tools, learning resources and global services.</span></div><button class="btn" type="button" data-open-tool="worldWebExplorer">Open websites directory →</button></div>
  <div class="portal-shortcuts"><span>Quick access</span><a href="#" data-open-tool="operations">Operations</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="globalData">Global Data</a><a href="#" data-open-tool="quickTools">Calculator</a></div>
  <div class="head"><div><div class="eyebrow">WORLDHUB · Main dashboard</div><h2>Browse all services</h2><p>Select a module to open its dedicated workspace.</p></div></div>
  <div class="grid" id="homeToolGrid">
