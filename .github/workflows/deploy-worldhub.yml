@@ -11,6 +11,7 @@ on:
       - "sw.js"
       - "icon.svg"
       - "privacy.html"
+      - "support.html"
       - "supabase/**"
       - "scripts/**"
       - ".github/workflows/deploy-worldhub.yml"
