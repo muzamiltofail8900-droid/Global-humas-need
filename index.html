@@ -825,7 +825,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  function sync(){let good=0,waiting=0;for(const [target,source] of sources){const node=$(target),status=$(source);if(!node||!status)continue;const value=status.textContent.trim()||"Waiting for first response…";node.textContent=value;const low=value.toLowerCase();if(/unavailable|failed|error|temporarily/.test(low)){node.style.color="#b45309"}else if(/loaded|refreshed|updated|records|rate|weather|fetching|loading|finding/.test(low)){node.style.color="#087e8b";if(/loaded|refreshed|updated/.test(low))good++;else waiting++}else waiting++;}
  const clock=$("liveClockState");if(clock)clock.textContent="Running · local device time zones · refreshed every second";
  const total=sources.length,center=$("liveCenterStatus");if(center)center.textContent=good+" feeds reporting recent data · "+waiting+" loading or awaiting a refresh · "+(total-good-waiting)+" unavailable or not yet checked. Last monitor check: "+new Date().toLocaleTimeString();}
- $("liveRefreshAll")?.addEventListener("click",async()=>{const b=$("liveRefreshAll"),status=$("liveCenterStatus");b.disabled=true;b.textContent="Refreshing…";if(status)status.textContent="Requesting updates from connected public providers…";try{await window.WH_LIVE_REFRESH?.refreshAll?.();if(typeof window.loadNasaLiveData==="function")await window.loadNasaLiveData();if(typeof window.loadWorldBankLiveData==="function")await window.loadWorldBankLiveData();}finally{b.disabled=false;b.textContent="Refresh all feeds";sync();}});
+ $("liveRefreshAll")?.addEventListener("click",async()=>{const b=$("liveRefreshAll"),status=$("liveCenterStatus");b.disabled=true;b.textContent="Refreshing…";if(status)status.textContent="Requesting updates from connected public providers…";try{await window.WH_LIVE_REFRESH?.refreshAll?.();if(typeof window.WH_LIVE_REFRESH_NASA?.nasa==="function")await window.WH_LIVE_REFRESH_NASA.nasa();if(typeof window.WH_LIVE_REFRESH_NASA?.worldBank==="function")await window.WH_LIVE_REFRESH_NASA.worldBank();}finally{b.disabled=false;b.textContent="Refresh all feeds";sync();}});
  setInterval(sync,2000);setTimeout(sync,1200);
 })();
 </script>
@@ -1218,11 +1218,14 @@ async function startCloud(){
  }
 }
 
+window.WH_LIVE_REFRESH_NASA={nasa:loadNasaLiveData,worldBank:loadWorldBankLiveData};
 startCloud();
 $("retryNasa").addEventListener("click",loadNasaLiveData);
 $("retryGlobal").addEventListener("click",loadWorldBankLiveData);
 loadNasaLiveData();
 loadWorldBankLiveData();
+setInterval(()=>{if(!document.hidden)loadNasaLiveData()},1800000);
+setInterval(()=>{if(!document.hidden)loadWorldBankLiveData()},3600000);
 $("signUpBtn").addEventListener("click",async()=>{if(!cloudClient)return setAuthMessage("Account service is not ready.");const email=$("authEmail").value.trim(),password=$("authPassword").value,display_name=$("authName").value.trim();if(!email||password.length<8)return setAuthMessage("Enter a valid email and a password with at least 8 characters.");const {error}=await cloudClient.auth.signUp({email,password,options:{data:{display_name},emailRedirectTo:location.href.split("#")[0]}});setAuthMessage(error?"Sign-up failed: "+error.message:"Account request submitted. Check your email for a confirmation link if email confirmation is enabled.")});
 $("signInBtn").addEventListener("click",async()=>{if(!cloudClient)return setAuthMessage("Account service is not ready.");const {error}=await cloudClient.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});setAuthMessage(error?"Sign-in failed: "+error.message:"Signed in successfully.");if(!error)await refreshAuth()});
 $("signOutBtn").addEventListener("click",async()=>{const {error}=await cloudClient.auth.signOut();setAuthMessage(error?"Sign-out failed: "+error.message:"Signed out.");if(!error)await refreshAuth()});
