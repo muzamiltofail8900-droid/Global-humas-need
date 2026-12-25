@@ -251,6 +251,27 @@ body.tool-mode main>section.tool-active{display:block!important}
 @media(max-width:820px){.worldhub-launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.worldhub-launcher{padding:15px}.worldhub-launcher-grid{gap:9px}.worldhub-launcher-grid button{min-height:130px;padding:13px}.worldhub-launcher-grid strong{font-size:12px}}
 </style>
+
+<style id="worldhub-dashboard-first-screen">
+/* Put the launchpad in the first mobile viewport and keep tool screens explicit. */
+#homeDashboard>.worldhub-launcher{margin:14px 0 22px}
+#homeDashboard>.worldhub-launcher .worldhub-launcher-heading{margin-bottom:14px}
+#homeDashboard>.worldhub-launcher .worldhub-launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#homeDashboard>.worldhub-launcher .worldhub-launcher-grid button{min-height:126px}
+body.tool-mode main>section.tool-active{display:block!important;visibility:visible!important;opacity:1!important}
+body.tool-mode main>section#homeDashboard{display:none!important}
+body.tool-mode main>section:not(.tool-active){display:none!important}
+body.dashboard-mode main>section#homeDashboard{display:block!important}
+body.dashboard-mode main>section:not(#homeDashboard){display:none!important}
+@media(max-width:820px){
+ #homeDashboard>.worldhub-launcher .worldhub-launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #homeDashboard>.worldhub-launcher{margin-top:12px;padding:17px}
+}
+@media(max-width:440px){
+ #homeDashboard>.worldhub-launcher .worldhub-launcher-grid button{min-height:116px;padding:13px}
+ #homeDashboard>.worldhub-launcher .worldhub-launcher-heading h2{font-size:21px}
+}
+</style>
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
@@ -279,11 +300,6 @@ body.tool-mode main>section.tool-active{display:block!important}
  <div style="min-width:0;flex:1"><div style="font-size:10px;font-weight:900;letter-spacing:.12em;color:#087e89">LATEST WEBSITE UPDATES · 26 DEC 2026</div><strong style="display:block;font-size:16px;margin:4px 0">New tools are now visible on your dashboard</strong><span style="font-size:12px;line-height:1.5">Open the Software Center to browse the global software directory and WORLDHUB workspaces. World Excel and Operations tools are also available.</span></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" type="button" data-open-tool="globalSoftwareCenter">Open Software Center</button><a class="btn small" href="./enterprise.html">Open Enterprise OS ↗</a><button class="btn secondary small" type="button" data-open-tool="worldExcel">Open World Excel</button><button class="btn secondary small" type="button" data-open-tool="suiteHub">Explore suites</button></div>
 </section>
-
- <div class="portal-welcome"><div><div class="eyebrow">WORLDHUB · Knowledge &amp; services portal</div><h1>Explore your <em>workspace.</em></h1><p>Business tools, research resources and everyday services — organised in one place.</p></div><form class="portal-search" id="dashboardToolSearch" role="search"><input id="dashboardToolQuery" type="search" placeholder="Search tools, services and workspaces…" aria-label="Search dashboard tools"><button class="btn" type="submit">Search</button></form></div>
- <div class="worldweb-feature"><div class="worldweb-feature-icon">🌐</div><div class="worldweb-feature-copy"><strong>WorldWeb Explorer</strong><span>Find useful websites, online tools, learning resources and global services.</span></div><button class="btn" type="button" data-open-tool="worldWebExplorer">Open websites directory →</button></div>
- <div class="worldweb-feature" style="border-color:#c9dfe4;background:linear-gradient(110deg,#eff9f7,#f1f4ff)"><div class="worldweb-feature-icon">✳</div><div class="worldweb-feature-copy"><strong>ChatGPT AI Assistant</strong><span>Open your AI workspace directly from the main dashboard for research, writing and analysis.</span></div><button class="btn" type="button" data-open-tool="aiAssistant">Open ChatGPT workspace →</button></div>
- <div class="portal-shortcuts"><span>Quick access</span><a href="#" data-open-tool="operations">Operations</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="globalData">Global Data</a><a href="#" data-open-tool="quickTools">Calculator</a><a href="#" data-open-tool="suiteHub">Unified Suites</a></div>
  <section class="worldhub-launcher" aria-label="Featured WORLDHUB tools">
   <div class="worldhub-launcher-heading"><div><span>WORKSPACE LAUNCHER</span><h2>All your tools, one click away</h2><p>Choose a workspace to open its dedicated screen.</p></div><span class="worldhub-live-label">READY TO EXPLORE</span></div>
   <div class="worldhub-launcher-grid">
@@ -297,6 +313,12 @@ body.tool-mode main>section.tool-active{display:block!important}
    <button type="button" data-open-tool="suiteHub"><span>🧩</span><strong>Unified Work Suites</strong><small>Explore connected suites</small></button>
   </div>
  </section>
+
+ <div class="portal-welcome"><div><div class="eyebrow">WORLDHUB · Knowledge &amp; services portal</div><h1>Explore your <em>workspace.</em></h1><p>Business tools, research resources and everyday services — organised in one place.</p></div><form class="portal-search" id="dashboardToolSearch" role="search"><input id="dashboardToolQuery" type="search" placeholder="Search tools, services and workspaces…" aria-label="Search dashboard tools"><button class="btn" type="submit">Search</button></form></div>
+ <div class="worldweb-feature"><div class="worldweb-feature-icon">🌐</div><div class="worldweb-feature-copy"><strong>WorldWeb Explorer</strong><span>Find useful websites, online tools, learning resources and global services.</span></div><button class="btn" type="button" data-open-tool="worldWebExplorer">Open websites directory →</button></div>
+ <div class="worldweb-feature" style="border-color:#c9dfe4;background:linear-gradient(110deg,#eff9f7,#f1f4ff)"><div class="worldweb-feature-icon">✳</div><div class="worldweb-feature-copy"><strong>ChatGPT AI Assistant</strong><span>Open your AI workspace directly from the main dashboard for research, writing and analysis.</span></div><button class="btn" type="button" data-open-tool="aiAssistant">Open ChatGPT workspace →</button></div>
+ <div class="portal-shortcuts"><span>Quick access</span><a href="#" data-open-tool="operations">Operations</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="globalData">Global Data</a><a href="#" data-open-tool="quickTools">Calculator</a><a href="#" data-open-tool="suiteHub">Unified Suites</a></div>
+
 
  <section class="release-panel" aria-labelledby="releaseHeading">
   <div class="release-top"><div><div class="eyebrow">WORLDHUB · LIVE PRODUCT UPDATES</div><h2 id="releaseHeading">What's new on your dashboard</h2><p>Website improvements are published here as they are released.</p></div><span class="release-live"><i></i> Update feed</span></div>
