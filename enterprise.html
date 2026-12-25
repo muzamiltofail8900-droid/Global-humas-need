@@ -64,14 +64,15 @@ async function pushCloud(showMessage=true){
  if(error)throw error;lastCloudStamp=stamp;
  if(showMessage)cloudStatus("Cloud backup saved successfully · "+new Date(stamp).toLocaleString());
 }
-async function pullCloud(showMessage=true){
+async function pullCloud(showMessage=true,mergeLocal=false){
  if(!cloudUser||!cloudClient)throw new Error("Sign in before restoring cloud data.");
  const {data:row,error}=await cloudClient.from("worldhub_enterprise_backups").select("payload,updated_at").eq("user_id",cloudUser.id).eq("record_key","enterprise-v1").maybeSingle();
  if(error)throw error;
  if(!row){if(showMessage)cloudStatus("No cloud backup exists yet. Your current device data is safe; save it to cloud to start.");return false}
  const b=row.payload;if(!b||b.format!=="WORLDHUB-EnterpriseOS"||!b.records)throw new Error("Cloud backup format is not recognised.");
- modules.forEach(([k])=>{if(Array.isArray(b.records[k])){data[k]=b.records[k];localStorage.setItem(prefix+k,JSON.stringify(data[k]))}});
+ modules.forEach(([k])=>{if(Array.isArray(b.records[k])){let rows=b.records[k];if(mergeLocal){const merged=new Map(rows.filter(x=>x&&x.id).map(x=>[x.id,x]));(data[k]||[]).forEach(x=>{if(x&&x.id)merged.set(x.id,x)});rows=[...merged.values()]}data[k]=rows;localStorage.setItem(prefix+k,JSON.stringify(data[k]))}});
  lastCloudStamp=row.updated_at||"";render();
+ if(mergeLocal)await pushCloud(false);
  if(showMessage)cloudStatus("Cloud data restored on this device · "+new Date(row.updated_at).toLocaleString());
  return true;
 }
@@ -85,10 +86,10 @@ async function startCloud(){
   cloudClient=window.supabase.createClient(CLOUD_URL,CLOUD_KEY);
   const {data:{session},error}=await cloudClient.auth.getSession();if(error)throw error;
   cloudUser=session?.user||null;cloudButtons();
-  if(cloudUser){await pullCloud(false);cloudReady=true;cloudStatus("Signed in as "+cloudUser.email+". Cloud sync is active.");subscribeCloud();}
-  cloudClient.auth.onAuthStateChange(async(_event,nextSession)=>{
+  if(cloudUser){const found=await pullCloud(false,true);cloudReady=true;if(!found)await pushCloud(false);cloudStatus("Signed in as "+cloudUser.email+". Cloud sync is active.");subscribeCloud();}
+  cloudClient.auth.onAuthStateChange((_event,nextSession)=>{
    cloudUser=nextSession?.user||null;cloudReady=false;cloudButtons();
-   if(cloudUser){try{await pullCloud(false);cloudReady=true;cloudStatus("Signed in as "+cloudUser.email+". Cloud sync is active.");subscribeCloud();}catch(e){cloudStatus("Cloud account connected, but sync could not finish: "+(e.message||"Unknown error"));}}
+   if(cloudUser){Promise.resolve().then(async()=>{try{const found=await pullCloud(false,true);cloudReady=true;if(!found)await pushCloud(false);cloudStatus("Signed in as "+cloudUser.email+". Cloud sync is active.");subscribeCloud();}catch(e){cloudStatus("Cloud account connected, but sync could not finish: "+(e.message||"Unknown error"));}});}
    else{if(cloudChannel){cloudClient.removeChannel(cloudChannel);cloudChannel=null;}cloudStatus("Signed out. Your device copy remains available.");}
   });
  }catch(e){cloudStatus("Cloud connection unavailable: "+(e.message||"Refresh the page and try again."));}
