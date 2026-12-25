@@ -137,6 +137,22 @@ header{min-height:76px;gap:24px}
 #worldWebExplorer .worldweb-card{display:flex;flex-direction:column;gap:7px;min-height:156px}#worldWebExplorer .worldweb-card .worldweb-kind{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#087e8b;font-weight:850}#worldWebExplorer .worldweb-card h3{margin:0;font-size:15px}#worldWebExplorer .worldweb-card p{margin:0 0 5px}#worldWebExplorer .worldweb-card a{margin-top:auto;align-self:flex-start;color:#315bd6;font-size:12px;font-weight:850}#worldWebExplorer .worldweb-card a:hover{text-decoration:underline}
 
 .worldweb-feature{display:flex;align-items:center;gap:16px;margin:18px 0 22px;padding:18px 20px;border:1px solid #b9d9df;border-radius:16px;background:linear-gradient(110deg,#edf9fa,#f6f8ff);box-shadow:0 8px 24px rgba(25,55,80,.07)}.worldweb-feature-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border-radius:14px;background:#d9f0f2;font-size:27px}.worldweb-feature-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}.worldweb-feature-copy strong{font-size:17px;color:#142238}.worldweb-feature-copy span{font-size:13px;color:#52647b;line-height:1.5}.worldweb-feature .btn{white-space:nowrap}@media(max-width:620px){.worldweb-feature{align-items:flex-start;flex-wrap:wrap}.worldweb-feature-copy{flex-basis:calc(100% - 72px)}.worldweb-feature .btn{width:100%;justify-content:center}}
+
+/* Visible release notes on the main dashboard */
+.release-panel{margin:22px 0 30px;padding:22px;border:1px solid #31506c;border-radius:20px;background:linear-gradient(145deg,#142a43,#101c31);box-shadow:0 16px 38px #02081740}
+.release-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.release-top h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.035em;margin:5px 0}
+.release-top p,.release-item p,.release-foot{color:var(--muted);font-size:12px}
+.release-live{display:inline-flex;align-items:center;gap:7px;border:1px solid #426b70;border-radius:999px;padding:6px 10px;color:var(--accent);font-size:10px;font-weight:800}
+.release-live i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.release-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.release-item{padding:16px;border:1px solid #ffffff1b;border-radius:15px;background:#0b172b}
+.release-tag{font-size:9px;letter-spacing:.1em;color:var(--accent);font-weight:900}
+.release-item h3{font-size:15px;margin:8px 0 5px}
+.release-item p{min-height:58px;line-height:1.65}
+.release-foot{margin:14px 0 0;font-size:10px}
+@media(max-width:760px){.release-grid{grid-template-columns:1fr}.release-panel{padding:16px}.release-item p{min-height:0}}
+
 </style>
 </head>
 <body class="dashboard-mode">
@@ -164,6 +180,16 @@ header{min-height:76px;gap:24px}
  <div class="portal-welcome"><div><div class="eyebrow">WORLDHUB · Knowledge &amp; services portal</div><h1>Explore your <em>workspace.</em></h1><p>Business tools, research resources and everyday services — organised in one place.</p></div><form class="portal-search" id="dashboardToolSearch" role="search"><input id="dashboardToolQuery" type="search" placeholder="Search tools, services and workspaces…" aria-label="Search dashboard tools"><button class="btn" type="submit">Search</button></form></div>
  <div class="worldweb-feature"><div class="worldweb-feature-icon">🌐</div><div class="worldweb-feature-copy"><strong>WorldWeb Explorer</strong><span>Find useful websites, online tools, learning resources and global services.</span></div><button class="btn" type="button" data-open-tool="worldWebExplorer">Open websites directory →</button></div>
  <div class="portal-shortcuts"><span>Quick access</span><a href="#" data-open-tool="operations">Operations</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="globalData">Global Data</a><a href="#" data-open-tool="quickTools">Calculator</a><a href="#" data-open-tool="suiteHub">Unified Suites</a></div>
+
+ <section class="release-panel" aria-labelledby="releaseHeading">
+  <div class="release-top"><div><div class="eyebrow">WORLDHUB · LIVE PRODUCT UPDATES</div><h2 id="releaseHeading">What's new on your dashboard</h2><p>Website improvements are published here as they are released.</p></div><span class="release-live"><i></i> Update feed</span></div>
+  <div class="release-grid">
+   <article class="release-item"><span class="release-tag">NEW WORKSPACE</span><h3>Unified Work Suites</h3><p>Business, productivity, collaboration and research tools are grouped in one hub. Provider links are marked as external.</p><button class="btn small" type="button" data-open-tool="suiteHub">View new suite →</button></article>
+   <article class="release-item"><span class="release-tag">BUSINESS TOOLS</span><h3>Operations Center</h3><p>Open CRM, sales, expenses, HR, projects, inventory and other starter workspaces from one dashboard.</p><button class="btn small" type="button" data-open-tool="operations">Open Operations →</button></article>
+   <article class="release-item"><span class="release-tag">SPREADSHEET</span><h3>World Excel</h3><p>Open the browser-based spreadsheet with supported range formulas and CSV export.</p><button class="btn small" type="button" data-open-tool="worldExcel">Open World Excel →</button></article>
+  </div>
+  <p class="release-foot">Build update · 26 December 2026 · New changes appear here after deployment. Some modules remain starter versions.</p>
+ </section>
  <div class="head"><div><div class="eyebrow">WORLDHUB · Main dashboard</div><h2>Browse all services</h2><p>Select a module to open its dedicated workspace.</p></div></div>
  <div class="grid" id="homeToolGrid">
   <button class="tile dashboard-tool" type="button" data-open-tool="quickTools"><span class="emoji">🧮</span><h3>Quick Calculator</h3><p>Percentage and everyday calculations.</p></button>
