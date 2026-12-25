@@ -16,6 +16,14 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 - Open the HTTPS website in a supported browser. On Android Chrome, use the browser's Install app / Add to Home screen option when available.
 - Android debug APK is available from the GitHub Actions artifact `WORLDHUB-Android-Packages` in the successful Android build workflow. It is a fresh-install debug build, not a signed production release.
 
+## Unified Work Suites hub
+
+- The main dashboard and Tools menu include a Unified Work Suites workspace.
+- The hub groups existing WORLDHUB starter modules into Business & Enterprise, Documents & Productivity, Customer & Team Collaboration, and Research, Data & Web.
+- Official Zoho One, Google Workspace, Notion and Bitrix24 links are outbound links, not connected integrations. Users need their own provider accounts.
+- WORLDHUB starter modules are not equivalent to full commercial ERP, spreadsheet, document-editing or CRM suites. External private data is not copied into WORLDHUB.
+- Future provider connections must use official APIs, documented authorization and each provider's terms and rate limits.
+
 ## Current implemented features
 
 - Responsive dashboard and category search/filter.
