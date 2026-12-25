@@ -340,7 +340,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <a class="nav-home" href="./">Home</a><a class="nav-home" href="#" data-open-tool="globalSoftwareCenter">Software Center</a><a class="nav-home" href="./enterprise.html">Enterprise OS ↗</a>
 <details class="menu-group"><summary>Business</summary><div class="menu-panel"><a href="#" data-open-tool="operations">Business Operations</a><a href="#" data-open-tool="enterpriseOS">Enterprise OS · 36 Modules</a><a href="#" data-open-tool="workHub">WorkHub · Projects &amp; Team</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="erpWorkspace">ERP Inventory &amp; Sales</a><a href="#" data-open-tool="erpAccounting">General Ledger</a></div></details>
 <details class="menu-group"><summary>Research &amp; Data</summary><div class="menu-panel"><a href="#" data-open-tool="globalData">Global Data Directory</a><a href="#" data-open-tool="worldWebExplorer">WorldWeb Explorer</a><a href="#" data-open-tool="nasaData">NASA Data Hub</a><a href="#" data-open-tool="historicalData">Historical Data Explorer</a></div></details>
-<details class="menu-group"><summary>Tools</summary><div class="menu-panel"><a href="#" data-open-tool="quickTools">Quick Calculator</a><a href="#" data-open-tool="currency">Live Currency Converter</a><a href="#" data-open-tool="weather">Live Weather</a><a href="#" data-open-tool="countryExplorer">World Countries</a><a href="#" data-open-tool="crypto">Digital Asset Tracker</a><a href="#" data-open-tool="worldClock">World Clock</a><a href="#" data-open-tool="unitConverter">Unit Converter</a><a href="#" data-open-tool="worldWebExplorer">World Web Explorer</a><a href="#" data-open-tool="suiteHub">Unified Work Suites</a><a href="#" data-open-tool="globalSoftwareCenter">Global Software Center · 79 apps</a><a href="#" data-open-tool="competitorIntel">Competitor Intelligence · 23 platforms</a><a href="#" data-open-tool="professionalTools">Professional Tools · Invoices &amp; Tasks</a><a href="#" data-open-tool="aiAssistant">ChatGPT AI Assistant</a><a href="#" data-open-tool="explore">Explore Categories</a></div></details>
+<details class="menu-group"><summary>Tools</summary><div class="menu-panel"><a href="#" data-open-tool="quickTools">Quick Calculator</a><a href="#" data-open-tool="liveDataCenter">Live Data Center</a><a href="#" data-open-tool="currency">Live Currency Converter</a><a href="#" data-open-tool="weather">Live Weather</a><a href="#" data-open-tool="countryExplorer">World Countries</a><a href="#" data-open-tool="crypto">Digital Asset Tracker</a><a href="#" data-open-tool="worldClock">World Clock</a><a href="#" data-open-tool="unitConverter">Unit Converter</a><a href="#" data-open-tool="worldWebExplorer">World Web Explorer</a><a href="#" data-open-tool="suiteHub">Unified Work Suites</a><a href="#" data-open-tool="globalSoftwareCenter">Global Software Center · 79 apps</a><a href="#" data-open-tool="competitorIntel">Competitor Intelligence · 23 platforms</a><a href="#" data-open-tool="professionalTools">Professional Tools · Invoices &amp; Tasks</a><a href="#" data-open-tool="aiAssistant">ChatGPT AI Assistant</a><a href="#" data-open-tool="explore">Explore Categories</a></div></details>
 <details class="menu-group"><summary>My Workspace</summary><div class="menu-panel"><a href="#" data-open-tool="workspace">Personal Workspace</a><a href="#" data-open-tool="cloud">Cloud Workspace</a><a href="#" data-open-tool="messaging">Messages</a><a href="#" data-open-tool="account">Account &amp; Security</a><a id="adminMenuLink" href="#" data-open-tool="adminPanel" hidden>Admin Moderation</a></div></details>
 </nav>
 </header>
@@ -453,6 +453,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <button class="tile dashboard-tool" type="button" data-open-tool="messaging"><span class="emoji">💬</span><h3>Messages</h3><p>Private member conversations.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="workspace"><span class="emoji">🗂️</span><h3>Personal Workspace</h3><p>Local business notes, drafts and contacts.</p></button>
 
+  <button class="tile dashboard-tool" type="button" data-open-tool="liveDataCenter"><span class="emoji">🌐</span><h3>Live Data Center</h3><p>Check connected public feeds and refresh live data modules together.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="currency"><span class="emoji">💱</span><h3>Live Currency Converter</h3><p>Latest available exchange rates with automatic refresh.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="weather"><span class="emoji">🌦️</span><h3>Live Weather</h3><p>Current conditions and forecast data by city.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="countryExplorer"><span class="emoji">🗺️</span><h3>World Countries</h3><p>Search country profiles, capitals and population.</p></button>
@@ -799,6 +800,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <article class="suite-card wide"><strong>Connection status</strong><p class="suite-muted">Official ChatGPT launch link is connected. This is a secure external launch, not an embedded API connection. Direct in-page AI responses require a server-side OpenAI API integration and a securely configured API key; no secret key is stored in this public website.</p></article>
  </div>
 </section>
+
+<section id="liveDataCenter" class="live-workspace">
+ <div class="head"><div><div class="eyebrow">WORLDHUB · Public data integrations</div><h2>Live Data Center</h2><p>One place to check and refresh the public data feeds currently connected to WORLDHUB.</p></div><span class="release-live"><i></i> LIVE CONNECTIONS</span></div>
+ <div class="panel">
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div><strong>Connection monitor</strong><p class="suite-muted" style="margin:4px 0">Feed status updates from each module. Data availability and update frequency depend on the provider.</p></div><button class="btn" id="liveRefreshAll" type="button">Refresh all feeds</button></div>
+  <p class="status" id="liveCenterStatus" aria-live="polite">Checking connected public data sources…</p>
+  <div class="grid" id="liveConnectionCards">
+   <article class="tile"><div class="eyebrow">Frankfurter · ECB reference rates</div><h3>Currency rates</h3><p id="liveCurrencyState">Waiting for first response…</p></article>
+   <article class="tile"><div class="eyebrow">Open-Meteo</div><h3>Weather &amp; forecast</h3><p id="liveWeatherState">Waiting for first response…</p></article>
+   <article class="tile"><div class="eyebrow">CoinGecko</div><h3>Digital asset markets</h3><p id="liveCryptoState">Waiting for first response…</p></article>
+   <article class="tile"><div class="eyebrow">REST Countries</div><h3>Country directory</h3><p id="liveCountryState">Waiting for first response…</p></article>
+   <article class="tile"><div class="eyebrow">NASA Open APIs</div><h3>Space &amp; astronomy</h3><p id="liveNasaState">Waiting for first response…</p></article>
+   <article class="tile"><div class="eyebrow">World Bank API</div><h3>Global indicators</h3><p id="liveBankState">Waiting for first response…</p></article>
+   <article class="tile"><div class="eyebrow">Device time-zone database</div><h3>World clocks</h3><p id="liveClockState">Updates continuously on this device.</p></article>
+  </div>
+  <div class="notice" style="margin-top:14px"><strong>Important:</strong> These are public informational feeds, not a universal real-time feed. Currency and economic indicators may be published with a delay; market and weather providers can rate-limit or temporarily fail. WORLDHUB does not currently connect private bank accounts, paid market terminals, private company systems, or every external platform. No provider API keys are exposed in this page.</div>
+ </div>
+</section>
+<script id="worldhub-live-center-js">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const sources=[["liveCurrencyState","fxStatus"],["liveWeatherState","weatherStatus"],["liveCryptoState","cryptoStatus"],["liveCountryState","countryStatus"],["liveNasaState","nasaLiveStatus"],["liveBankState","globalLiveStatus"]];
+ function sync(){let good=0,waiting=0;for(const [target,source] of sources){const node=$(target),status=$(source);if(!node||!status)continue;const value=status.textContent.trim()||"Waiting for first response…";node.textContent=value;const low=value.toLowerCase();if(/unavailable|failed|error|temporarily/.test(low)){node.style.color="#b45309"}else if(/loaded|refreshed|updated|records|rate|weather|fetching|loading|finding/.test(low)){node.style.color="#087e8b";if(/loaded|refreshed|updated/.test(low))good++;else waiting++}else waiting++;}
+ const clock=$("liveClockState");if(clock)clock.textContent="Running · local device time zones · refreshed every second";
+ const total=sources.length,center=$("liveCenterStatus");if(center)center.textContent=good+" feeds reporting recent data · "+waiting+" loading or awaiting a refresh · "+(total-good-waiting)+" unavailable or not yet checked. Last monitor check: "+new Date().toLocaleTimeString();}
+ $("liveRefreshAll")?.addEventListener("click",async()=>{const b=$("liveRefreshAll"),status=$("liveCenterStatus");b.disabled=true;b.textContent="Refreshing…";if(status)status.textContent="Requesting updates from connected public providers…";try{await window.WH_LIVE_REFRESH?.refreshAll?.();if(typeof window.loadNasaLiveData==="function")await window.loadNasaLiveData();if(typeof window.loadWorldBankLiveData==="function")await window.loadWorldBankLiveData();}finally{b.disabled=false;b.textContent="Refresh all feeds";sync();}});
+ setInterval(sync,2000);setTimeout(sync,1200);
+})();
+</script>
 </main>
 <footer><span>© <span id="year"></span> WORLDHUB</span><span><a href="./support.html">Support</a> · <a href="./privacy.html">Privacy notice</a> · Prototype release</span></footer>
 </div>
@@ -811,6 +841,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  const routes={
   professionalTools:{section:"professionalTools",title:"Professional Tools"},
   quickTools:{section:"quickTools",title:"Quick Calculator"},
+  liveDataCenter:{section:"liveDataCenter",title:"WORLDHUB Live Data Center"},
   currency:{section:"currencyWorkspace",title:"Live Currency Converter"},
   weather:{section:"weatherWorkspace",title:"Live Weather"},
   countryExplorer:{section:"countryWorkspace",title:"World Countries Explorer"},
@@ -1455,6 +1486,7 @@ $("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;inst
  unitSetup();fxLoad();countryLoad();cryptoLoad();clockTick();weatherLoad();
  setInterval(clockTick,1000);
  setInterval(fxLoad,300000);setInterval(cryptoLoad,300000);setInterval(()=>{if($("weatherCity").value.trim())weatherLoad()},300000);setInterval(countryLoad,21600000);
+ window.WH_LIVE_REFRESH={currency:fxLoad,weather:weatherLoad,countries:countryLoad,crypto:cryptoLoad,clock:clockTick,refreshAll:async()=>{await Promise.allSettled([fxLoad(),weatherLoad(),countryLoad(),cryptoLoad()]);clockTick();}};
 })();
 </script>
 <script>
