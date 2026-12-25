@@ -291,7 +291,7 @@ header{min-height:76px;gap:24px}
   <article class="suite-card"><div class="eyebrow">Spreadsheet</div><h3>World Excel</h3><p class="suite-muted">Edit cells, calculate common formulas and export CSV.</p><a class="btn small" href="#worldExcel">Open spreadsheet</a></article>
   <article class="suite-card"><div class="eyebrow">Enterprise resource planning</div><h3>ERP starter</h3><p class="suite-muted">Track sample inventory and purchase/sales records locally.</p><a class="btn small" href="#erpWorkspace">Open ERP workspace</a></article>
   <article class="suite-card wide" id="worldExcel">
-   <div class="head"><div><div class="eyebrow">World Excel · Spreadsheet</div><h3 style="margin:6px 0">Editable worksheet</h3><p>Enter values directly into cells. Supported formulas: =SUM(A1:A5), =AVERAGE(B1:B5), =MIN(), =MAX(), =COUNT().</p></div><button class="btn secondary small" id="excelExport" type="button">Export CSV</button></div>
+   <div class="head"><div><div class="eyebrow">World Excel · Spreadsheet</div><h3 style="margin:6px 0">Editable worksheet</h3><p>Enter values directly into cells. Supported formulas: =SUM(A1:A5), =AVERAGE(B1:B5), =MIN(), =MAX(), =COUNT().</p></div><div class="sheet-toolbar" style="margin:0"><button class="btn secondary small" id="excelImportBtn" type="button">Import CSV</button><input id="excelImportFile" type="file" accept=".csv,text/csv" hidden><button class="btn secondary small" id="excelExport" type="button">Export CSV</button></div></div>
    <div class="sheet-toolbar"><label class="suite-muted" for="excelCell">Selected cell</label><input class="field" id="excelCell" value="A1" readonly><label class="suite-muted" for="excelFormula">Value / formula</label><input class="field" id="excelFormula" placeholder="Type value or formula, e.g. =SUM(A1:A5)"><button class="btn small" id="excelApply" type="button">Apply</button><button class="btn secondary small" id="excelReset" type="button">Reset sheet</button></div>
    <div class="sheet-wrap"><table class="sheet" id="worldSheet" aria-label="World Excel worksheet"></table></div><p class="status" id="excelStatus" aria-live="polite">Worksheet is stored locally in this browser.</p>
   </article>
@@ -916,6 +916,30 @@ $("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;inst
  get("worldSheet")?.addEventListener("input",e=>{const td=e.target.closest("[data-r]");if(!td)return;const r=Number(td.dataset.r),c=Number(td.dataset.c);cells[r][c]=td.textContent;selected={r,c};store("worldhub_excel_v1",cells);get("excelCell").value=cellRef(r,c);get("excelFormula").value=cells[r][c]});
  get("excelApply")?.addEventListener("click",()=>{cells[selected.r][selected.c]=get("excelFormula").value;store("worldhub_excel_v1",cells);renderSheet();get("excelStatus").textContent="Cell "+cellRef(selected.r,selected.c)+" updated. Formula results recalculated."});
  get("excelReset")?.addEventListener("click",()=>{if(!confirm("Clear this local worksheet?"))return;cells=Array.from({length:8},()=>Array(6).fill(""));store("worldhub_excel_v1",cells);renderSheet();get("excelStatus").textContent="Worksheet reset."});
+
+ get("excelImportBtn")?.addEventListener("click",()=>get("excelImportFile")?.click());
+ get("excelImportFile")?.addEventListener("change",async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  try{
+   const source=await file.text(),rows=[];let row=[],field="",quoted=false;
+   for(let i=0;i<source.length;i++){const ch=source[i];
+    if(quoted){if(ch==='"'&&source[i+1]==='"'){field+='"';i++}else if(ch==='"')quoted=false;else field+=ch}
+    else if(ch==='"')quoted=true;
+    else if(ch===","){row.push(field);field=""}
+    else if(ch==="\\n"||ch==="\\r"){if(ch==="\\r"&&source[i+1]==="\\n")i++;row.push(field);rows.push(row);row=[];field=""}
+    else field+=ch;
+   }
+   if(field.length||row.length){row.push(field);rows.push(row)}
+   if(!rows.length)throw new Error("The CSV file is empty.");
+   const next=Array.from({length:8},()=>Array(6).fill(""));
+   rows.slice(0,8).forEach((line,r)=>line.slice(0,6).forEach((value,c)=>{next[r][c]=String(value).slice(0,5000)}));
+   cells=next;selected={r:0,c:0};
+   if(!store("worldhub_excel_v1",cells))throw new Error("Browser storage is unavailable or full.");
+   renderSheet();
+   get("excelStatus").textContent="CSV imported: "+Math.min(rows.length,8)+" rows × up to 6 columns. Extra data beyond A1:F8 was not imported.";
+  }catch(err){get("excelStatus").textContent="CSV import failed: "+err.message}
+  e.target.value="";
+ });
  get("excelExport")?.addEventListener("click",()=>{const csv=cells.map((row,r)=>row.map((_,c)=>{const v=valueAt(r,c);return '"'+String(v).replace(/"/g,'""')+'"'}).join(",")).join("\r\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="worldhub-sheet.csv";a.click();URL.revokeObjectURL(url);get("excelStatus").textContent="CSV export created."});
  function renderERP(){
   get("erpInventoryRows").innerHTML=inventory.length?inventory.map((x,i)=>"<tr><td>"+String(x.name).replace(/[&<>]/g,"")+"</td><td>"+String(x.sku).replace(/[&<>]/g,"")+"</td><td>"+x.qty+"</td><td>"+(x.qty*x.cost).toLocaleString(undefined,{maximumFractionDigits:2})+'</td><td><button class="btn secondary small" data-erp-remove="'+i+'" type="button">Remove</button></td></tr>').join(""):'<tr><td colspan="5" class="suite-muted">No inventory items yet.</td></tr>';
