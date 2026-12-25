@@ -9,6 +9,7 @@ on:
       - "sw.js"
       - "icon.svg"
       - "README.md"
+      - "support.html"
       - "supabase/migrations/**"
       - ".github/workflows/**"
       - ".github/actions/**"
@@ -53,7 +54,7 @@ jobs:
           from pathlib import Path
           from html.parser import HTMLParser
 
-          for name in ["index.html", "manifest.webmanifest", "sw.js", "icon.svg"]:
+          for name in ["index.html", "manifest.webmanifest", "sw.js", "icon.svg", "support.html"]:
               if not Path(name).is_file():
                   raise SystemExit(f"Missing required file: {name}")
 
