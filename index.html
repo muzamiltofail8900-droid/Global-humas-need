@@ -171,7 +171,7 @@ header{min-height:76px;gap:24px}
 <a class="brand" href="./" aria-label="WORLDHUB home"><span class="mark">W</span><span>WORLDHUB</span></a>
 <nav class="portal-nav" aria-label="Main navigation">
 <a class="nav-home" href="./">Home</a><a class="nav-home" href="#" data-open-tool="globalSoftwareCenter">Software Center</a>
-<details class="menu-group"><summary>Business</summary><div class="menu-panel"><a href="#" data-open-tool="operations">Business Operations</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="erpWorkspace">ERP Inventory &amp; Sales</a><a href="#" data-open-tool="erpAccounting">General Ledger</a></div></details>
+<details class="menu-group"><summary>Business</summary><div class="menu-panel"><a href="#" data-open-tool="operations">Business Operations</a><a href="#" data-open-tool="workHub">WorkHub · Projects &amp; Team</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="erpWorkspace">ERP Inventory &amp; Sales</a><a href="#" data-open-tool="erpAccounting">General Ledger</a></div></details>
 <details class="menu-group"><summary>Research &amp; Data</summary><div class="menu-panel"><a href="#" data-open-tool="globalData">Global Data Directory</a><a href="#" data-open-tool="worldWebExplorer">WorldWeb Explorer</a><a href="#" data-open-tool="nasaData">NASA Data Hub</a><a href="#" data-open-tool="historicalData">Historical Data Explorer</a></div></details>
 <details class="menu-group"><summary>Tools</summary><div class="menu-panel"><a href="#" data-open-tool="quickTools">Quick Calculator</a><a href="#" data-open-tool="currency">Live Currency Converter</a><a href="#" data-open-tool="weather">Live Weather</a><a href="#" data-open-tool="countryExplorer">World Countries</a><a href="#" data-open-tool="crypto">Digital Asset Tracker</a><a href="#" data-open-tool="worldClock">World Clock</a><a href="#" data-open-tool="unitConverter">Unit Converter</a><a href="#" data-open-tool="worldWebExplorer">World Web Explorer</a><a href="#" data-open-tool="suiteHub">Unified Work Suites</a><a href="#" data-open-tool="globalSoftwareCenter">Global Software Center · 77 apps</a><a href="#" data-open-tool="competitorIntel">Competitor Intelligence · 23 platforms</a><a href="#" data-open-tool="aiAssistant">ChatGPT AI Assistant</a><a href="#" data-open-tool="explore">Explore Categories</a></div></details>
 <details class="menu-group"><summary>My Workspace</summary><div class="menu-panel"><a href="#" data-open-tool="workspace">Personal Workspace</a><a href="#" data-open-tool="cloud">Cloud Workspace</a><a href="#" data-open-tool="messaging">Messages</a><a href="#" data-open-tool="account">Account &amp; Security</a><a id="adminMenuLink" href="#" data-open-tool="adminPanel" hidden>Admin Moderation</a></div></details>
@@ -214,6 +214,7 @@ header{min-height:76px;gap:24px}
  <div class="grid" id="homeToolGrid">
   <button class="tile dashboard-tool" type="button" data-open-tool="quickTools"><span class="emoji">🧮</span><h3>Quick Calculator</h3><p>Percentage and everyday calculations.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="operations"><span class="emoji">🏢</span><h3>Business Operations</h3><p>CRM, sales, expenses, HR, projects and assets.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="workHub"><span class="emoji">🧩</span><h3>WorkHub · Productivity</h3><p>Projects, tasks, knowledge base, support desk, calendar, meetings and team workspace.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="suiteHub"><span class="emoji">🌐</span><h3>Unified Work Suites</h3><p>One gateway for business, productivity, cloud and collaboration modules.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="globalSoftwareCenter"><span class="emoji">🧭</span><h3>Global Software Center</h3><p>Browse 69 official providers and open 8 WORLDHUB workspaces.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="competitorIntel"><span class="emoji">📡</span><h3>Competitor Intelligence</h3><p>Compare 23 platforms, research their strengths and track WORLDHUB priorities.</p></button>
@@ -284,14 +285,29 @@ header{min-height:76px;gap:24px}
   <article><strong>4. Trust and reliability</strong><p>Complete security testing, privacy, backups, accessibility, uptime monitoring and support before broad public launch.</p><span class="ci-state planned">Production work required</span></article>
  </div></div>
  <div class="ci-panel"><div class="eyebrow">WORLDHUB development priorities</div><h3>Build order</h3><ol class="ci-roadmap"><li><strong>Foundation:</strong> fix mobile usability, speed, navigation, accessibility and automated testing.</li><li><strong>Core value:</strong> make spreadsheet, accounting, operations and document tools more capable and reliably connected.</li><li><strong>Integrations:</strong> add secure AI and official third-party API connections.</li><li><strong>Scale:</strong> monitoring, team accounts, billing provider, support and compliance review.</li></ol></div>
+ <div class="ci-panel" id="ciFeatureParity">
+  <div class="eyebrow">PRODUCT CAPABILITY MAP · 23-PLATFORM LANDSCAPE</div><h3>Feature coverage &amp; next build priorities</h3>
+  <p class="suite-muted">A practical product-planning map based on the broad categories represented by the 23 platforms above. It is not a claim of equal depth, certification or feature parity with their enterprise products.</p>
+  <div class="ci-gap-grid">
+   <article><strong>Workspace &amp; collaboration</strong><p>WorkHub now includes projects, tasks, notes, knowledge articles, team contacts, meeting records and support tickets. Real-time multi-user collaboration, shared permissions and notifications remain future integrations.</p><span class="ci-state inapp">Local-first modules available</span></article>
+   <article><strong>Business &amp; ERP</strong><p>Operations provides starter CRM, invoices, expenses, inventory, purchasing, attendance, leave, budgets, assets and general ledger. Production-grade controls, tax compliance and audited accounting need specialist review.</p><span class="ci-state inapp">Starter suite available</span></article>
+   <article><strong>Documents &amp; data</strong><p>World Excel, global data, historical indicators and curated web discovery provide a foundation. Office-grade co-editing, document conversion and enterprise data connectors are not yet integrated.</p><span class="ci-state planned">Expand integrations</span></article>
+   <article><strong>Commerce &amp; payments</strong><p>Payment and commerce providers are listed in the Software Center. WORLDHUB checkout, subscriptions, refunds, tax handling and merchant settlement are not connected.</p><span class="ci-state planned">Provider onboarding required</span></article>
+   <article><strong>AI &amp; automation</strong><p>ChatGPT opens through its official service. Embedded AI, workflow execution, event triggers and automation logs need secure server-side services and authorised API credentials.</p><span class="ci-state planned">Secure integrations required</span></article>
+   <article><strong>Cloud &amp; developer platform</strong><p>Cloud backup is available for selected operations records. Full file storage, version history, public API, webhooks, developer keys and app marketplace are not yet implemented.</p><span class="ci-state planned">Platform engineering required</span></article>
+   <article><strong>Identity &amp; security</strong><p>Account authentication is present through the configured backend. Role-based access, organisation tenancy, MFA policy, audit events, security monitoring and independent testing need completion.</p><span class="ci-state planned">Production hardening</span></article>
+   <article><strong>Analytics &amp; reporting</strong><p>Operations dashboards and spreadsheet exports provide basic reporting. Cross-module analytics, scheduled reports, data warehouse and governed BI are future work.</p><span class="ci-state planned">Build unified reporting</span></article>
+  </div>
+  <div class="notice" style="margin-top:14px"><strong>Competitive principle:</strong> WORLDHUB should win by making common workflows simple and connected, not by pretending to reproduce proprietary services. External providers remain official links until an authorised integration is implemented.</div>
+ </div>
  <p class="ci-disclaimer">This is a feature-level landscape, not a claim that WORLDHUB currently outperforms these platforms. Competitor profiles link to official sites; ratings and market-share scores are intentionally not fabricated.</p>
 </section>
 <section id="globalSoftwareCenter" aria-label="Global Software Center">
- <div class="head"><div><div class="eyebrow">WORLDHUB · Software launchpad</div><h2>Global Software Center</h2><p>Browse 69 official software providers and 8 working WORLDHUB starter workspaces. Provider sites open securely in a new tab.</p></div></div>
+ <div class="head"><div><div class="eyebrow">WORLDHUB · Software launchpad</div><h2>Global Software Center</h2><p>Browse 69 official software providers and 9 working WORLDHUB starter workspaces. Provider sites open securely in a new tab.</p></div></div>
  <section class="enterprise-directory" aria-label="Global enterprise application directory">
-  <div class="enterprise-heading"><div><div class="eyebrow">WORLDHUB · Global app center</div><h2>Global Software Library</h2><p>Find software by name or category. Open WORLDHUB modules here, or visit each provider's official website.</p></div><div class="enterprise-count"><strong>77</strong><span>service entries</span></div></div>
+  <div class="enterprise-heading"><div><div class="eyebrow">WORLDHUB · Global app center</div><h2>Global Software Library</h2><p>Find software by name or category. Open WORLDHUB modules here, or visit each provider's official website.</p></div><div class="enterprise-count"><strong>78</strong><span>service entries</span></div></div>
   <div class="enterprise-controls"><input id="enterpriseAppSearch" class="field" type="search" placeholder="Search apps, features or providers…" aria-label="Search enterprise applications"><select id="enterpriseAppCategory" class="field" aria-label="Filter application category"><option value="all">All categories</option></select></div>
-  <div class="enterprise-meta"><span id="enterpriseAppCount" aria-live="polite">Loading application directory…</span><span>69 external providers · 8 WORLDHUB workspaces</span></div>
+  <div class="enterprise-meta"><span id="enterpriseAppCount" aria-live="polite">Loading application directory…</span><span>69 external providers · 9 WORLDHUB workspaces</span></div>
   <div id="enterpriseAppDirectory" class="enterprise-app-grid"></div>
   <div class="enterprise-disclaimer"><strong>How this directory works</strong><p>WORLDHUB's own modules open inside this dashboard. Third-party services open their official websites. Their proprietary source code, private customer data, paid features and APIs are not copied; connections require each provider's permission, credentials and applicable licensing.</p></div>
  </section>
@@ -300,6 +316,10 @@ header{min-height:76px;gap:24px}
 
 <section id="operationsWorkspace" aria-label="Business Operations workspace">
  <div class="operations-frame-wrap"><iframe src="./operations.html?embedded=1" title="WORLDHUB Business Operations modules" loading="lazy"></iframe></div>
+</section>
+
+<section id="workHubWorkspace" aria-label="WORLDHUB WorkHub productivity workspace">
+ <div class="operations-frame-wrap"><iframe src="./workhub.html?embedded=1" title="WORLDHUB WorkHub projects, tasks and collaboration modules" loading="lazy"></iframe></div>
 </section>
 
 <section id="account">
@@ -532,6 +552,7 @@ header{min-height:76px;gap:24px}
   worldClock:{section:"clockWorkspace",title:"World Clock"},
   unitConverter:{section:"unitWorkspace",title:"Unit Converter"},
   operations:{section:"operationsWorkspace",title:"Business Operations"},
+  workHub:{section:"workHubWorkspace",title:"WorkHub · Productivity & Collaboration"},
   suiteHub:{section:"suiteHub",title:"Unified Work Suites"},
   globalSoftwareCenter:{section:"globalSoftwareCenter",title:"Global Software Center"},
   competitorIntel:{section:"competitorIntel",title:"Competitor Intelligence Center"},
@@ -1269,6 +1290,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
   let html=own?[
    ["WORLDHUB","World Excel","Spreadsheet workspace, formulas and CSV export.","📊","worldExcel"],
    ["WORLDHUB","Business Operations","In-app operations workspace for business records.","🏢","operations"],
+   ["WORLDHUB","WorkHub · Productivity","Projects, tasks, knowledge, support, calendar, meetings and playbooks.","🧩","workHub"],
    ["WORLDHUB","ERP Inventory & Sales","Starter inventory and sales register.","📦","erpWorkspace"],
    ["WORLDHUB","General Ledger","Starter journal and ledger workspace.","📒","erpAccounting"],
    ["WORLDHUB","Global Data Directory","Explore public country and global data sources.","🌍","globalData"],
