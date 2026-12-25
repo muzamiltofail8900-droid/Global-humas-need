@@ -6,7 +6,7 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 
 - GitHub Pages: https://muzamiltofail8900-droid.github.io/Global-humas-need/
 - Supabase-hosted fallback: https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/
-- Latest GitHub Pages deployment completed successfully on 2026-12-24 (run 51548882211).
+- Latest GitHub Pages deployment status is tracked in the repository Actions page; see the latest successful deployment run for the current commit.
 
 ## Open and install
 
@@ -27,7 +27,7 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 - World Bank GDP and population indicators and a selected historical-indicator explorer.
 - Basic offline shell caching and PWA installation prompt support.
 - WORLDHUB Enterprise Suite starter: editable browser-based spreadsheet with common range formulas and CSV export; local inventory manager; local sales/order register; double-entry journal voucher and trial balance; official SAP, Odoo, ERPNext, Microsoft Excel and Google Sheets product links.
-- WORLDHUB Operations Center (`operations.html`): professional module-first dashboard with live local-record KPIs, searchable tool navigation, and click-to-open workspaces for CRM contacts, sales invoices, expenses, HR attendance, project tasks, pricing/margins, inventory, procurement/purchase orders, HR leave, budget planning and fixed assets. Includes CSV exports and JSON backup/restore.
+- WORLDHUB Operations Center (`operations.html`): professional module-first dashboard with live local-record KPIs, searchable tool navigation, and click-to-open workspaces for CRM contacts, sales invoices, expenses, HR attendance, project tasks, pricing/margins, inventory, procurement/purchase orders, HR leave, budget planning and fixed assets. Includes CSV exports, local JSON backup/restore, and optional manual per-user cloud backup/restore for Operations Center records. Cloud backup is not automatic or real-time.
 - GitHub Actions workflows for Pages deployment, Android builds and archive/app validation.
 
 ## Important limitations — not production complete
@@ -36,13 +36,13 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 - Business and contact notes remain local to each browser; this is not a verified business directory.
 - The historical-data explorer queries selected World Bank series on demand; it is not a complete mirrored global database.
 - The Android debug APK is for testing and uses a debug signing certificate. It is not a signed production APK. The release AAB build output has not been signed with a production upload key or submitted to Google Play. Physical-device installation and acceptance testing remain outstanding.
-- Spreadsheet, ERP starter and Operations Center records currently store data only in the current browser/device. They are not yet cloud-synchronised or multi-user. Dashboard KPIs are calculated from the current browser's local records and update after records are saved; they do not represent a shared company-wide database. Invoice and expense registers do not automatically post to the general ledger, reconcile bank statements, calculate tax, run payroll or move money. These modules are starter tools, not a replacement for SAP, Microsoft Excel desktop or a production ERP. AI provider connectivity and external ERP OAuth/API integrations are not yet implemented.
+- Spreadsheet and ERP starter records remain local to the current browser/device. Operations Center records are also local by default; its optional cloud backup is manual, per-user and only for the Operations Center record set. It is not real-time sync or a shared multi-user company database. Dashboard KPIs are calculated from the current browser's local records and update after records are saved; they do not represent a shared company-wide database. Invoice and expense registers do not automatically post to the general ledger, reconcile bank statements, calculate tax, run payroll or move money. These modules are starter tools, not a replacement for SAP, Microsoft Excel desktop or a production ERP. AI provider connectivity and external ERP OAuth/API integrations are not yet implemented.
 - There is no live payment collection, subscription billing, or payout integration. The separate payment sandbox only simulates order states locally and never moves money. No income or earnings are promised.
 - Public launch requires a complete privacy policy, support contact, abuse-reporting, moderation, reliability and security review. Account deletion is implemented but still needs end-to-end testing with a dedicated test account. Device-only notes remain on the device and are not deleted with the cloud account. Do not enter passwords, identity numbers, bank details, card details, PINs or OTPs into demo fields.
 
 ## Deployment
 
-The deployment workflow is `.github/workflows/deploy-pages.yml`. It now checks both inline app JavaScript and the service worker JavaScript before publishing. The service worker only removes older WORLDHUB caches, preserving unrelated caches on the same origin. Latest successful checks:
+The deployment workflow is `.github/workflows/deploy-pages.yml`. It checks inline app JavaScript and service-worker JavaScript before publishing. The PWA manifest theme is aligned with the current light interface, and the service-worker cache is versioned to `worldhub-shell-v13` so existing installs refresh the updated shell. The service worker only removes older WORLDHUB caches, preserving unrelated caches on the same origin. Latest successful checks:
 - [Website deployment run 51548882211](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882211)
 - [Website quality checks run 51548882182](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882182)
 - [App validation run 51548882105](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882105)
