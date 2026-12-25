@@ -17,7 +17,7 @@
 @media(min-width:900px){.workspace-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style></head><body>
 <header><strong>WORLDHUB · Operations</strong><a href="./">← Main WORLDHUB</a></header>
-<main class="wrap"><p class="muted">BUSINESS OPERATIONS WORKSPACE</p><h1>Run your business from one place.</h1><p class="muted">CRM, sales, expenses, HR, projects, inventory, procurement, leave, budgets and fixed assets. Records are stored in this browser only—not cloud-synchronised or shared with other users.</p>
+<main class="wrap"><p class="muted">BUSINESS OPERATIONS WORKSPACE</p><h1>Run your business from one place.</h1><p class="muted">CRM, sales, expenses, HR, projects, inventory, procurement, leave, budgets and fixed assets. Records are stored locally and can be manually backed up to your private WORLDHUB cloud account.</p>
 <p class="workspace-label">DASHBOARD OVERVIEW · SELECT A TOOL TO OPEN ITS WORKSPACE</p><div class="dashboard-overview" id="dashboardOverview"><div class="dashboard-stat">Business contacts<strong id="dashContacts">0</strong></div><div class="dashboard-stat">Sales invoices<strong id="dashInvoices">0</strong></div><div class="dashboard-stat">Recorded expenses<strong id="dashExpenses">0</strong></div><div class="dashboard-stat">Stock items<strong id="dashStock">0</strong></div><div class="dashboard-stat">Open tasks<strong id="dashTasks">0</strong></div><div class="dashboard-stat">Journal vouchers<strong id="dashJournals">0</strong></div><div class="dashboard-stat">Attendance records<strong id="dashAttendance">0</strong></div><div class="dashboard-stat">Purchase orders<strong id="dashPO">0</strong></div><div class="dashboard-stat">Leave requests<strong id="dashLeave">0</strong></div><div class="dashboard-stat">Fixed assets<strong id="dashAssets">0</strong></div><div class="dashboard-stat">Budget plans<strong id="dashBudgets">0</strong></div></div><p class="workspace-label">TOOL MODULES · CLICK A MODULE TO OPEN ITS DATA</p><input id="moduleSearch" type="search" placeholder="Search tools and modules…" aria-label="Search tool modules" style="max-width:420px;margin:8px 0"><nav class="workspace-nav" id="workspaceNav" aria-label="Business tool modules"></nav><div class="grid" id="moduleGrid">
 <section class="card"><h2>CRM · Customers & suppliers</h2><div class="fields"><input id="cName" placeholder="Person / business name" maxlength="100"><select id="cType"><option>Customer</option><option>Supplier</option><option>Partner</option><option>Lead</option></select><input id="cEmail" type="email" placeholder="Email (optional)"><input id="cPhone" placeholder="Phone (optional)" maxlength="40"></div><button id="addC">Save contact</button><p class="status" id="cMsg"></p><div class="tablewrap"><table><thead><tr><th>Name</th><th>Type</th><th>Contact</th><th></th></tr></thead><tbody id="cRows"></tbody></table></div></section>
 <section class="card"><h2>Sales · Invoice register</h2><div class="fields"><input id="iNo" placeholder="Invoice number"><input id="iCustomer" placeholder="Customer"><input id="iDate" type="date"><input id="iDue" type="date"><input id="iAmount" type="number" min=".01" step=".01" placeholder="Invoice total"><select id="iStatus"><option>Unpaid</option><option>Part-paid</option><option>Paid</option></select></div><div class="actions"><button id="addI">Save invoice</button><button class="secondary" id="exportI">Export CSV</button></div><p class="status" id="iMsg"></p><div class="tablewrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Amount</th><th>Status</th></tr></thead><tbody id="iRows"></tbody></table></div></section>
@@ -32,8 +32,10 @@
 <section class="card"><h2>Finance · Budget planner</h2><div class="fields"><input id="bPeriod" type="month"><input id="bCategory" placeholder="Budget category"><input id="bLimit" type="number" min=".01" step=".01" placeholder="Budget amount"></div><button id="addB">Set budget</button><p class="status" id="bMsg"></p><div class="tablewrap"><table><thead><tr><th>Period</th><th>Category</th><th>Budget</th><th>Actual expenses</th><th>Remaining</th></tr></thead><tbody id="bRows"></tbody></table></div><p class="muted">Actuals are matched to expenses by month and category.</p></section>
 <section class="card"><h2>Assets · Fixed asset register</h2><div class="fields"><input id="faName" placeholder="Asset name"><input id="faTag" placeholder="Asset tag / ID"><input id="faDate" type="date"><input id="faCost" type="number" min=".01" step=".01" placeholder="Purchase cost"><input id="faLife" type="number" min="1" step="1" placeholder="Useful life (years)"><input id="faResidual" type="number" min="0" step=".01" placeholder="Residual value"></div><div class="actions"><button id="addFA">Save asset</button><button class="secondary" id="exportFA">Export assets CSV</button></div><p class="status" id="faMsg"></p><div class="tablewrap"><table><thead><tr><th>Asset</th><th>Tag</th><th>Cost</th><th>Life</th><th>Annual straight-line depreciation</th></tr></thead><tbody id="faRows"></tbody></table></div><p class="muted">Planning estimate only; confirm accounting and tax treatment with a qualified professional.</p></section>
 
+<section class="card wide" id="cloudSyncCard"><h2>Private cloud sync</h2><p class="muted">Sign in on the main WORLDHUB page, then manually back up or restore this browser's operations records to your private account. Cloud data is protected by per-user database rules. Restoring replaces this browser's local records.</p><div class="actions"><button id="cloudSave" type="button">Save local records to cloud</button><button id="cloudLoad" class="secondary" type="button">Restore records from cloud</button></div><p class="status" id="cloudSyncStatus" role="status" aria-live="polite">Cloud sync is manual and starts only when you choose an action.</p></section>
 <section class="card wide"><h2>Backup & portability</h2><p class="muted">Export a JSON backup of these local records. The file may contain customer and employee details; store it securely. Import replaces the records in this browser.</p><div class="actions"><button id="backup">Export JSON backup</button><label class="button" for="restore" style="cursor:pointer">Import backup</label><input id="restore" type="file" accept="application/json,.json" hidden></div><p class="status" id="backupMsg"></p></section>
 </div><p class="muted" style="margin-top:20px">These are local-first operational modules, not a complete accounting, payroll, tax, banking or SAP system. No payments, stock exchange orders or money transfers occur here. Procurement orders do not automatically update stock or the general ledger.</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 <script>
 "use strict";
 if(new URLSearchParams(location.search).get("embedded")==="1")document.body.classList.add("embedded");
@@ -119,4 +121,74 @@ render();
  window.addEventListener("storage",refresh);
  setModule("dashboard");
 })();
+
+/* Private, explicit cloud backup. Uses the same WORLDHUB Auth session as the parent page. */
+(()=>{
+ const status=document.getElementById("cloudSyncStatus");
+ const saveButton=document.getElementById("cloudSave");
+ const loadButton=document.getElementById("cloudLoad");
+ if(!status||!saveButton||!loadButton)return;
+ const cloudUrl="https://fhwtjzvlnusexvuqbcek.supabase.co";
+ const publishableKey="sb_publishable_L3vtaKwrkn3s2b-CVCc8dA_KsB8cTA_";
+ let client=null;
+ const setStatus=(message)=>{status.textContent=message};
+ const getClient=()=>{
+  if(client)return client;
+  if(!window.supabase?.createClient)throw new Error("Cloud library did not load. Refresh and try again.");
+  client=window.supabase.createClient(cloudUrl,publishableKey);
+  return client;
+ };
+ const getUser=async()=>{
+  const {data,error}=await getClient().auth.getUser();
+  if(error)throw error;
+  if(!data.user)throw new Error("Please sign in on the main WORLDHUB page first.");
+  return data.user;
+ };
+ const validatePayload=(payload)=>{
+  if(!payload||typeof payload!=="object"||Array.isArray(payload))throw new Error("Cloud backup format is invalid.");
+  for(const key of Object.keys(keys)){
+   if(!Array.isArray(payload[key])||payload[key].length>10000)throw new Error("Cloud backup has invalid "+key+" records.");
+  }
+  return payload;
+ };
+ const setBusy=(busy)=>{saveButton.disabled=busy;loadButton.disabled=busy};
+ saveButton.addEventListener("click",async()=>{
+  setBusy(true);
+  try{
+   const user=await getUser();
+   const payload={};for(const key of Object.keys(keys))payload[key]=d[key];
+   const {data,error}=await getClient().from("worldhub_ops_backups").upsert(
+    {user_id:user.id,record_key:"operations-v1",payload,updated_at:new Date().toISOString()},
+    {onConflict:"user_id,record_key"}
+   ).select("updated_at").single();
+   if(error)throw error;
+   setStatus("Private cloud backup saved successfully at "+new Date(data.updated_at).toLocaleString()+".");
+  }catch(error){setStatus("Cloud save failed: "+(error.message||"Unknown error"))}
+  finally{setBusy(false)}
+ });
+ loadButton.addEventListener("click",async()=>{
+  if(!window.confirm("Restore your cloud backup? This replaces the operations records currently saved in this browser."))return;
+  setBusy(true);
+  try{
+   const user=await getUser();
+   const {data,error}=await getClient().from("worldhub_ops_backups").select("payload,updated_at").eq("user_id",user.id).eq("record_key","operations-v1").maybeSingle();
+   if(error)throw error;
+   if(!data)throw new Error("No cloud backup exists for this account yet.");
+   const payload=validatePayload(data.payload);
+   const previous={};for(const key of Object.keys(keys))previous[key]=d[key];
+   try{
+    for(const key of Object.keys(keys))d[key]=payload[key];
+    for(const key of Object.keys(keys))if(!save(key))throw new Error("Browser storage is unavailable.");
+   }catch(error){
+    for(const key of Object.keys(keys)){d[key]=previous[key];try{localStorage.setItem(keys[key],JSON.stringify(previous[key]))}catch{}}
+    throw error;
+   }
+   render();
+   if(window.whRefreshDashboard)window.whRefreshDashboard();
+   setStatus("Cloud backup restored. Last cloud save: "+new Date(data.updated_at).toLocaleString()+".");
+  }catch(error){setStatus("Cloud restore failed: "+(error.message||"Unknown error"))}
+  finally{setBusy(false)}
+ });
+})();
+
 </script></body></html>
