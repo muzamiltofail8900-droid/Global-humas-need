@@ -234,6 +234,14 @@ header{min-height:76px;gap:24px}
   <article class="suite-hub-card"><div class="suite-hub-icon">🤝</div><span class="suite-status mixed">IN-APP TOOLS + OFFICIAL LINKS</span><h3>Customer &amp; Team Collaboration</h3><p>Access community, communications and official CRM platform resources.</p><div class="suite-hub-actions"><button class="btn small" type="button" data-open-tool="publicListings">Community Listings</button><button class="btn secondary small" type="button" data-open-tool="messaging">Messages</button><button class="btn secondary small" type="button" data-open-tool="account">Account &amp; Security</button><a class="btn secondary small" href="https://www.zoho.com/one/" target="_blank" rel="noopener noreferrer">Zoho One ↗</a><a class="btn secondary small" href="https://www.bitrix24.com/" target="_blank" rel="noopener noreferrer">Bitrix24 ↗</a></div><div class="suite-hub-note">CRM integrations with external providers are not connected yet; these are official service links.</div></article>
   <article class="suite-hub-card"><div class="suite-hub-icon">🌍</div><span class="suite-status in-app">WORLDHUB RESEARCH TOOLS</span><h3>Research, Data &amp; Web</h3><p>Explore global public information and research directories.</p><div class="suite-hub-actions"><button class="btn small" type="button" data-open-tool="worldWebExplorer">WorldWeb Explorer</button><button class="btn secondary small" type="button" data-open-tool="globalData">Global Data Directory</button><button class="btn secondary small" type="button" data-open-tool="nasaData">NASA Data Hub</button><button class="btn secondary small" type="button" data-open-tool="historicalData">Historical Data Explorer</button></div><div class="suite-hub-note">Public source directory and data tools; not a mirror of every website or private database.</div></article>
  </div>
+
+ <section class="enterprise-directory" aria-label="Global enterprise application directory">
+  <div class="enterprise-heading"><div><div class="eyebrow">WORLDHUB · Global app center</div><h2>Global Enterprise App Center</h2><p>One searchable catalogue for business operations, productivity, collaboration, data and developer services.</p></div><div class="enterprise-count"><strong>60+</strong><span>service entries</span></div></div>
+  <div class="enterprise-controls"><input id="enterpriseAppSearch" class="field" type="search" placeholder="Search apps, features or providers…" aria-label="Search enterprise applications"><select id="enterpriseAppCategory" class="field" aria-label="Filter application category"><option value="all">All categories</option></select></div>
+  <div class="enterprise-meta"><span id="enterpriseAppCount" aria-live="polite">Loading application directory…</span><span>Official provider destinations · No false connected-status claims</span></div>
+  <div id="enterpriseAppDirectory" class="enterprise-app-grid"></div>
+  <div class="enterprise-disclaimer"><strong>How this directory works</strong><p>WORLDHUB's own modules open inside this dashboard. Third-party services open their official websites. Their proprietary source code, private customer data, paid features and APIs are not copied; connections require each provider's permission, credentials and applicable licensing.</p></div>
+ </section>
  <div class="suite-hub-footer"><strong>Integration principle</strong><p>WORLDHUB will connect services through official APIs, user-authorized sign-in and licensed public datasets. It will not scrape private accounts, bypass access controls or claim to contain every provider's data.</p></div>
 </section>
 
@@ -1091,3 +1099,121 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
 <style>
 .suite-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}.suite-hub-card{background:#fff;border:1px solid #dce4ef;border-radius:16px;padding:20px;box-shadow:0 8px 26px rgba(28,48,75,.05)} .suite-hub-icon{font-size:30px}.suite-status{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:999px;font-size:9px;font-weight:850;letter-spacing:.08em}.suite-status.in-app{background:#e6f6ef;color:#176b4a}.suite-status.mixed{background:#fff3dd;color:#8a5a10}.suite-hub-card h3{margin:9px 0 6px;color:#142238}.suite-hub-card p{color:#62738b;font-size:13px;line-height:1.6}.suite-hub-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.suite-hub-actions a{text-decoration:none}.suite-hub-note{border-top:1px solid #e8edf4;margin-top:14px;padding-top:11px;color:#718096;font-size:11px;line-height:1.5}.suite-hub-footer{padding:18px;background:#f2f6fb;border:1px solid #dce4ef;border-radius:14px;margin:16px 0}.suite-hub-footer p{margin:7px 0 0;color:#62738b;font-size:13px;line-height:1.6}@media(max-width:760px){.suite-hub-grid{grid-template-columns:1fr}}
 </style>
+
+<style>
+.enterprise-directory{margin:26px 0 18px;padding:22px;border:1px solid #dce4ef;border-radius:18px;background:linear-gradient(145deg,#fff,#f7faff);box-shadow:0 12px 34px #1935530b}
+.enterprise-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}.enterprise-heading h2{margin:5px 0;font-size:clamp(23px,3vw,30px);letter-spacing:-.04em}.enterprise-heading p{margin:5px 0;color:#62738b;font-size:13px}
+.enterprise-count{flex:0 0 auto;text-align:center;padding:10px 16px;border:1px solid #cce4e5;border-radius:13px;background:#edf8f7}.enterprise-count strong{display:block;color:#087e8b;font-size:25px}.enterprise-count span{font-size:10px;color:#62738b}
+.enterprise-controls{display:grid;grid-template-columns:1fr minmax(180px,240px);gap:10px;margin:18px 0 10px}.enterprise-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#718096;font-size:11px;margin-bottom:13px}
+.enterprise-app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.enterprise-app{display:flex;flex-direction:column;min-height:158px;padding:15px;border:1px solid #e0e7f0;border-radius:13px;background:#fff;min-width:0}
+.enterprise-app-top{display:flex;align-items:center;gap:9px}.enterprise-app-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:#edf5f6;font-size:19px;flex:0 0 auto}.enterprise-app h3{margin:0;font-size:14px;color:#142238}.enterprise-app p{margin:9px 0;color:#62738b;font-size:11px;line-height:1.55;flex:1}
+.enterprise-app small{color:#087e8b;font-size:9px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.enterprise-app a,.enterprise-app button{align-self:flex-start;border:0;background:#edf5f6;color:#087e8b;border-radius:8px;padding:8px 10px;font-size:11px;font-weight:800;text-decoration:none;cursor:pointer}.enterprise-app a:hover,.enterprise-app button:hover{background:#dff0ef}
+.enterprise-disclaimer{margin-top:16px;padding:14px 16px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb}.enterprise-disclaimer p{margin:5px 0 0;color:#62738b;font-size:11px;line-height:1.65}
+@media(max-width:760px){.enterprise-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.enterprise-controls{grid-template-columns:1fr}.enterprise-heading{align-items:flex-start}}
+@media(max-width:480px){.enterprise-app-grid{grid-template-columns:1fr}.enterprise-directory{padding:15px}.enterprise-meta{display:block}.enterprise-meta span{display:block;margin:4px 0}}
+</style>
+
+<script>
+/* WORLDHUB original app directory: curated public provider links, not copied software. */
+(()=> {
+ const root=document.getElementById("enterpriseAppDirectory");
+ if(!root || root.dataset.ready==="1") return;
+ root.dataset.ready="1";
+ const apps=[
+ ["CRM & Sales","Customer relationship management","Zoho CRM","Manage leads, accounts, sales pipelines and customer relationships.","https://www.zoho.com/crm/","🤝"],
+ ["CRM & Sales","Customer relationship management","Salesforce","Enterprise customer relationship and sales platform.","https://www.salesforce.com/","☁️"],
+ ["CRM & Sales","Customer relationship management","HubSpot","Customer platform for marketing, sales and service.","https://www.hubspot.com/","🧡"],
+ ["CRM & Sales","Customer relationship management","Pipedrive","Sales pipeline and deal management.","https://www.pipedrive.com/","📈"],
+ ["CRM & Sales","Customer relationship management","Freshsales","Sales CRM and customer engagement.","https://www.freshworks.com/crm/sales/","🎯"],
+ ["Finance & ERP","Accounting and finance","Zoho Books","Accounting, invoices, expenses and financial reports.","https://www.zoho.com/books/","📒"],
+ ["Finance & ERP","Accounting and finance","QuickBooks","Small-business accounting and bookkeeping.","https://quickbooks.intuit.com/","🧾"],
+ ["Finance & ERP","Accounting and finance","Xero","Cloud accounting, invoicing and bank reconciliation.","https://www.xero.com/","💹"],
+ ["Finance & ERP","Enterprise resource planning","SAP","Enterprise resource planning and business applications.","https://www.sap.com/","🏭"],
+ ["Finance & ERP","Enterprise resource planning","Oracle NetSuite","Cloud ERP, finance and business management.","https://www.netsuite.com/","🏢"],
+ ["Finance & ERP","Enterprise resource planning","Microsoft Dynamics 365","Connected ERP and customer business applications.","https://www.microsoft.com/dynamics-365","🔷"],
+ ["Finance & ERP","Billing and expenses","Zoho Invoice","Customer invoicing and payment tracking.","https://www.zoho.com/invoice/","🧮"],
+ ["Finance & ERP","Billing and expenses","Stripe","Online payment infrastructure and billing tools.","https://stripe.com/","💳"],
+ ["Finance & ERP","Billing and expenses","PayPal Business","Business payment and invoicing services.","https://www.paypal.com/business","🌐"],
+ ["People & HR","Human resources","Workday","Enterprise human capital and finance management.","https://www.workday.com/","👥"],
+ ["People & HR","Human resources","BambooHR","HR information and employee lifecycle management.","https://www.bamboohr.com/","🧑‍💼"],
+ ["People & HR","Human resources","Zoho People","HR, attendance, leave and employee management.","https://www.zoho.com/people/","🗓️"],
+ ["People & HR","Recruitment","Greenhouse","Recruiting and applicant tracking workflows.","https://www.greenhouse.com/","🧲"],
+ ["People & HR","Recruitment","Lever","Recruitment relationship management and hiring.","https://www.lever.co/","📋"],
+ ["People & HR","Payroll","Gusto","Payroll and people operations services.","https://gusto.com/","💼"],
+ ["Projects & Work","Project management","Asana","Projects, goals and team work management.","https://asana.com/","✅"],
+ ["Projects & Work","Project management","Monday.com","Work management, projects and team workflows.","https://monday.com/","🟣"],
+ ["Projects & Work","Project management","ClickUp","Tasks, documents, goals and project workflows.","https://clickup.com/","📌"],
+ ["Projects & Work","Project management","Trello","Visual boards and task organisation.","https://trello.com/","🗂️"],
+ ["Projects & Work","Project management","Jira","Software development and service project tracking.","https://www.atlassian.com/software/jira","🛠️"],
+ ["Documents & Office","Office productivity","Microsoft 365","Documents, spreadsheets, presentations and collaboration.","https://www.microsoft.com/microsoft-365","📊"],
+ ["Documents & Office","Office productivity","Google Workspace","Cloud documents, spreadsheets, email and meetings.","https://workspace.google.com/","📝"],
+ ["Documents & Office","Office productivity","Zoho Workplace","Business email, documents and collaboration.","https://www.zoho.com/workplace/","📚"],
+ ["Documents & Office","Knowledge management","Notion","Connected notes, documents, wikis and projects.","https://www.notion.com/","📓"],
+ ["Documents & Office","PDF and e-signatures","Adobe Acrobat","PDF document creation, editing and signing.","https://www.adobe.com/acrobat.html","📄"],
+ ["Cloud & Storage","Cloud storage","Google Drive","Cloud file storage and sharing.","https://drive.google.com/","☁️"],
+ ["Cloud & Storage","Cloud storage","Microsoft OneDrive","Personal and business cloud file storage.","https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage","🗃️"],
+ ["Cloud & Storage","Cloud storage","Dropbox","File storage, sharing and team content.","https://www.dropbox.com/","📦"],
+ ["Cloud & Storage","Cloud storage","Box","Secure enterprise content management.","https://www.box.com/","🗄️"],
+ ["Communication","Email and calendar","Microsoft Outlook","Email, calendar and contacts.","https://outlook.office.com/","✉️"],
+ ["Communication","Email and calendar","Gmail","Email and communication services.","https://mail.google.com/","📨"],
+ ["Communication","Team messaging","Slack","Team messaging and connected workflows.","https://slack.com/","💬"],
+ ["Communication","Team messaging","Microsoft Teams","Meetings, chat and team collaboration.","https://www.microsoft.com/microsoft-teams/","🎧"],
+ ["Communication","Video meetings","Zoom","Video meetings, webinars and team communication.","https://zoom.us/","🎥"],
+ ["Communication","Video meetings","Google Meet","Online video meetings and collaboration.","https://meet.google.com/","📹"],
+ ["Marketing & Commerce","Marketing automation","Mailchimp","Email marketing and customer campaigns.","https://mailchimp.com/","📣"],
+ ["Marketing & Commerce","Marketing automation","Zoho Campaigns","Email marketing and campaign automation.","https://www.zoho.com/campaigns/","📬"],
+ ["Marketing & Commerce","E-commerce","Shopify","Online store and commerce management.","https://www.shopify.com/","🛍️"],
+ ["Marketing & Commerce","E-commerce","WooCommerce","Open-source commerce for WordPress websites.","https://woocommerce.com/","🛒"],
+ ["Marketing & Commerce","Website building","Wix","Website creation and online business tools.","https://www.wix.com/","🌐"],
+ ["Marketing & Commerce","Website building","Webflow","Visual website design and publishing.","https://webflow.com/","🧩"],
+ ["Customer Service","Help desk","Zendesk","Customer service and support ticket management.","https://www.zendesk.com/","🎫"],
+ ["Customer Service","Help desk","Freshdesk","Customer support and helpdesk workflows.","https://www.freshworks.com/freshdesk/","🛎️"],
+ ["Customer Service","Help desk","Zoho Desk","Customer support and service operations.","https://www.zoho.com/desk/","🎧"],
+ ["Customer Service","Knowledge base","Intercom","Customer messaging and support automation.","https://www.intercom.com/","🤖"],
+ ["Data & Analytics","Business intelligence","Power BI","Business intelligence, reports and dashboards.","https://powerbi.microsoft.com/","📊"],
+ ["Data & Analytics","Business intelligence","Tableau","Visual analytics and data exploration.","https://www.tableau.com/","📉"],
+ ["Data & Analytics","Data science","Google Colab","Hosted notebooks for coding and data analysis.","https://colab.research.google.com/","🧪"],
+ ["Data & Analytics","Public datasets","World Bank Data","International development indicators and datasets.","https://data.worldbank.org/","🌍"],
+ ["Data & Analytics","Public datasets","Our World in Data","Research and global datasets for public understanding.","https://ourworldindata.org/","📚"],
+ ["Automation & Development","Workflow automation","Zapier","Connect apps and automate routine workflows.","https://zapier.com/","⚡"],
+ ["Automation & Development","Workflow automation","Make","Visual workflow automation and integrations.","https://www.make.com/","🔗"],
+ ["Automation & Development","Low-code applications","Microsoft Power Apps","Build business apps with low-code tools.","https://www.microsoft.com/power-platform/products/power-apps","🧱"],
+ ["Automation & Development","Low-code applications","Zoho Creator","Build custom business applications.","https://www.zoho.com/creator/","🛠️"],
+ ["Automation & Development","Developer collaboration","GitHub","Code hosting, version control and collaboration.","https://github.com/","🐙"],
+ ["Automation & Development","Cloud infrastructure","AWS","Cloud computing and infrastructure services.","https://aws.amazon.com/","☁️"],
+ ["Automation & Development","Cloud infrastructure","Microsoft Azure","Cloud computing, data and application services.","https://azure.microsoft.com/","🔹"],
+ ["Automation & Development","Cloud infrastructure","Google Cloud","Cloud infrastructure, analytics and AI services.","https://cloud.google.com/","🌤️"],
+ ["Security & Identity","Identity management","Microsoft Entra","Identity, access and directory services.","https://www.microsoft.com/security/business/identity-access/microsoft-entra","🔐"],
+ ["Security & Identity","Password management","1Password","Password and secrets management for teams.","https://1password.com/","🔑"],
+ ["Security & Identity","Security awareness","Cloudflare","Internet performance, security and application services.","https://www.cloudflare.com/","🛡️"],
+ ["Business Platforms","Unified business suite","Zoho One","Connected business applications across departments.","https://www.zoho.com/one/","🌐"],
+ ["Business Platforms","Unified business suite","Bitrix24","Business collaboration, CRM and work management.","https://www.bitrix24.com/","🏬"],
+ ["Business Platforms","Unified business suite","Odoo","Business applications including CRM, ERP and commerce.","https://www.odoo.com/","🟪"]
+ ];
+ const search=document.getElementById("enterpriseAppSearch"),category=document.getElementById("enterpriseAppCategory"),count=document.getElementById("enterpriseAppCount");
+ const cats=[...new Set(apps.map(a=>a[0]))];
+ category.innerHTML+='<option value="WORLDHUB">WORLDHUB in-app modules</option>'+cats.map(c=>'<option value="'+c.replace(/"/g,'&quot;')+'">'+c+'</option>').join("");
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function render(){
+  const q=search.value.trim().toLowerCase(),cat=category.value;
+  const rows=apps.filter(a=>(cat==="all"||cat===a[0])&&a.join(" ").toLowerCase().includes(q));
+  const own=cat==="all"||cat==="WORLDHUB";
+  let html=own?[
+   ["WORLDHUB","World Excel","Spreadsheet workspace, formulas and CSV export.","📊","worldExcel"],
+   ["WORLDHUB","Business Operations","In-app operations workspace for business records.","🏢","operations"],
+   ["WORLDHUB","ERP Inventory & Sales","Starter inventory and sales register.","📦","erpWorkspace"],
+   ["WORLDHUB","General Ledger","Starter journal and ledger workspace.","📒","erpAccounting"],
+   ["WORLDHUB","Global Data Directory","Explore public country and global data sources.","🌍","globalData"],
+   ["WORLDHUB","WorldWeb Explorer","Search the curated public website directory.","🔎","worldWebExplorer"],
+   ["WORLDHUB","NASA Data Hub","Public space and science resources.","🚀","nasaData"],
+   ["WORLDHUB","Quick Calculator","Everyday and percentage calculations.","🧮","quickTools"]
+  ].filter(a=>(cat==="all"||cat==="WORLDHUB")&&a.join(" ").toLowerCase().includes(q)).map(a=>'<article class="enterprise-app"><div class="enterprise-app-top"><span class="enterprise-app-icon">'+a[3]+'</span><div><small>WORLDHUB · IN-APP</small><h3>'+a[1]+'</h3></div></div><p>'+a[2]+'</p><button type="button" data-open-tool="'+a[4]+'">Open workspace →</button></article>').join(""):"";
+  html+=rows.map(a=>'<article class="enterprise-app"><div class="enterprise-app-top"><span class="enterprise-app-icon">'+a[5]+'</span><div><small>'+esc(a[0])+'</small><h3>'+esc(a[2])+'</h3></div></div><p>'+esc(a[3])+'</p><a href="'+a[4]+'" target="_blank" rel="noopener noreferrer">Official provider website ↗</a></article>').join("");
+  root.innerHTML=html||'<div class="empty">No matching applications. Try another search or category.</div>';
+  count.textContent=(html?root.querySelectorAll(".enterprise-app").length:0)+" applications shown · "+(apps.length+8)+" catalogue entries";
+ }
+ search.addEventListener("input",render);category.addEventListener("change",render);render();
+})();
+</script>
