@@ -63,7 +63,11 @@ jobs:
               print("Duplicate HTML IDs:", ", ".join(duplicates))
               sys.exit(1)
           refs = set(re.findall(r'\$\(["\']([^"\']+)["\']\)', source))
-          missing = sorted(refs - set(audit.ids))
+          # Some panels are built with innerHTML templates, so their IDs are
+          # present as literal id="..." attributes in JavaScript strings rather
+          # than in the initial HTML parsed by HTMLParser.
+          generated_ids = set(re.findall(r'\bid=["\']([^"\']+)["\']', source))
+          missing = sorted(refs - set(audit.ids) - generated_ids)
           if missing:
               print("Missing DOM IDs referenced by $():", ", ".join(missing))
               sys.exit(1)
