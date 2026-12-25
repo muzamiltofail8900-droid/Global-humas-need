@@ -326,7 +326,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <a class="nav-home" href="./">Home</a><a class="nav-home" href="#" data-open-tool="globalSoftwareCenter">Software Center</a><a class="nav-home" href="./enterprise.html">Enterprise OS ↗</a>
 <details class="menu-group"><summary>Business</summary><div class="menu-panel"><a href="#" data-open-tool="operations">Business Operations</a><a href="#" data-open-tool="enterpriseOS">Enterprise OS · 36 Modules</a><a href="#" data-open-tool="workHub">WorkHub · Projects &amp; Team</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="erpWorkspace">ERP Inventory &amp; Sales</a><a href="#" data-open-tool="erpAccounting">General Ledger</a></div></details>
 <details class="menu-group"><summary>Research &amp; Data</summary><div class="menu-panel"><a href="#" data-open-tool="globalData">Global Data Directory</a><a href="#" data-open-tool="worldWebExplorer">WorldWeb Explorer</a><a href="#" data-open-tool="nasaData">NASA Data Hub</a><a href="#" data-open-tool="historicalData">Historical Data Explorer</a></div></details>
-<details class="menu-group"><summary>Tools</summary><div class="menu-panel"><a href="#" data-open-tool="quickTools">Quick Calculator</a><a href="#" data-open-tool="currency">Live Currency Converter</a><a href="#" data-open-tool="weather">Live Weather</a><a href="#" data-open-tool="countryExplorer">World Countries</a><a href="#" data-open-tool="crypto">Digital Asset Tracker</a><a href="#" data-open-tool="worldClock">World Clock</a><a href="#" data-open-tool="unitConverter">Unit Converter</a><a href="#" data-open-tool="worldWebExplorer">World Web Explorer</a><a href="#" data-open-tool="suiteHub">Unified Work Suites</a><a href="#" data-open-tool="globalSoftwareCenter">Global Software Center · 79 apps</a><a href="#" data-open-tool="competitorIntel">Competitor Intelligence · 23 platforms</a><a href="#" data-open-tool="aiAssistant">ChatGPT AI Assistant</a><a href="#" data-open-tool="explore">Explore Categories</a></div></details>
+<details class="menu-group"><summary>Tools</summary><div class="menu-panel"><a href="#" data-open-tool="quickTools">Quick Calculator</a><a href="#" data-open-tool="currency">Live Currency Converter</a><a href="#" data-open-tool="weather">Live Weather</a><a href="#" data-open-tool="countryExplorer">World Countries</a><a href="#" data-open-tool="crypto">Digital Asset Tracker</a><a href="#" data-open-tool="worldClock">World Clock</a><a href="#" data-open-tool="unitConverter">Unit Converter</a><a href="#" data-open-tool="worldWebExplorer">World Web Explorer</a><a href="#" data-open-tool="suiteHub">Unified Work Suites</a><a href="#" data-open-tool="globalSoftwareCenter">Global Software Center · 79 apps</a><a href="#" data-open-tool="competitorIntel">Competitor Intelligence · 23 platforms</a><a href="#" data-open-tool="professionalTools">Professional Tools · Invoices &amp; Tasks</a><a href="#" data-open-tool="aiAssistant">ChatGPT AI Assistant</a><a href="#" data-open-tool="explore">Explore Categories</a></div></details>
 <details class="menu-group"><summary>My Workspace</summary><div class="menu-panel"><a href="#" data-open-tool="workspace">Personal Workspace</a><a href="#" data-open-tool="cloud">Cloud Workspace</a><a href="#" data-open-tool="messaging">Messages</a><a href="#" data-open-tool="account">Account &amp; Security</a><a id="adminMenuLink" href="#" data-open-tool="adminPanel" hidden>Admin Moderation</a></div></details>
 </nav>
 </header>
@@ -373,6 +373,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
    <button type="button" data-open-tool="competitorIntel"><span>📡</span><strong>Competitor Intelligence</strong><small>Compare 23 platforms</small></button>
    <button type="button" data-open-tool="aiAssistant"><span>✳️</span><strong>ChatGPT Assistant</strong><small>Open AI workspace</small></button>
    <button type="button" data-open-tool="suiteHub"><span>🧩</span><strong>Unified Work Suites</strong><small>Explore connected suites</small></button>
+   <button type="button" data-open-tool="professionalTools"><span>🧾</span><strong>Professional Tools</strong><small>Invoices, tasks and notes</small></button>
   </div>
  </section>
 
@@ -579,6 +580,40 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <button class="btn small" id="sendMessage" type="button" style="margin-top:10px">Send message</button>
 </div>
 </section>
+<section id="professionalTools" aria-label="Professional business tools">
+ <div class="head"><div><div class="eyebrow">WORLDHUB · PROFESSIONAL WORKSPACE</div><h2>Professional Tools</h2><p>Create a simple invoice, organise tasks and keep quick notes in one workspace.</p></div></div>
+ <div class="suite-shell">
+  <article class="suite-card wide">
+   <div class="eyebrow">01 · INVOICE BUILDER</div><h3>Invoice generator</h3>
+   <div class="formgrid">
+    <input class="field" id="ptBusiness" maxlength="100" placeholder="Business / sender name">
+    <input class="field" id="ptClient" maxlength="100" placeholder="Customer / client">
+    <input class="field" id="ptInvoiceNo" maxlength="40" placeholder="Invoice number">
+    <input class="field" id="ptInvoiceDate" type="date" aria-label="Invoice date">
+    <input class="field" id="ptItem" maxlength="120" placeholder="Item or service description">
+    <input class="field" id="ptQty" type="number" min="0.01" step="any" value="1" placeholder="Quantity">
+    <input class="field" id="ptPrice" type="number" min="0" step="0.01" placeholder="Unit price">
+    <input class="field" id="ptTax" type="number" min="0" max="100" step="0.01" value="0" placeholder="Tax % (optional)">
+   </div>
+   <div class="sheet-toolbar"><button class="btn" id="ptBuildInvoice" type="button">Create invoice preview</button><button class="btn secondary" id="ptPrintInvoice" type="button" disabled>Print / Save PDF</button></div>
+   <div id="ptInvoicePreview" class="notice" aria-live="polite">Complete the invoice fields and select Create invoice preview. This tool creates a printable draft; it does not send invoices or collect payments.</div>
+  </article>
+  <article class="suite-card half">
+   <div class="eyebrow">02 · TASK MANAGER</div><h3>My tasks</h3>
+   <div class="formgrid" style="grid-template-columns:1fr"><input class="field" id="ptTaskInput" maxlength="180" placeholder="Add a task…"><select class="field" id="ptTaskPriority"><option>Normal</option><option>High</option><option>Low</option></select></div>
+   <button class="btn small" id="ptAddTask" type="button">Add task</button><p class="status" id="ptTaskStatus" aria-live="polite">Tasks are saved in this browser on this device.</p><div class="records" id="ptTaskList"></div>
+  </article>
+  <article class="suite-card half">
+   <div class="eyebrow">03 · QUICK NOTES</div><h3>Notes workspace</h3>
+   <input class="field" id="ptNoteTitle" maxlength="100" placeholder="Note title">
+   <textarea class="field" id="ptNoteBody" rows="7" maxlength="10000" placeholder="Write your notes here…" style="margin-top:10px;resize:vertical"></textarea>
+   <div class="sheet-toolbar"><button class="btn small" id="ptSaveNote" type="button">Save note</button><button class="btn secondary small" id="ptExportNote" type="button">Export .txt</button></div>
+   <p class="status" id="ptNoteStatus" aria-live="polite">Notes stay in this browser unless you export them.</p>
+   <div class="records" id="ptSavedNotes"></div>
+  </article>
+ </div>
+ <p class="notice" style="margin-top:14px">Privacy note: invoice drafts, tasks and notes are stored locally in this browser. Do not use this prototype for sensitive personal, payment-card or confidential client data.</p>
+</section>
 <section id="quickTools">
 <div class="head"><div><div class="eyebrow">Everyday utilities</div><h2>Quick Percentage Calculator</h2><p>Calculate a percentage, add it to a value, or subtract it.</p></div></div>
 <div class="panel">
@@ -760,6 +795,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  const body=document.body, dashboard=document.getElementById("homeDashboard");
  if(!dashboard)return;
  const routes={
+  professionalTools:{section:"professionalTools",title:"Professional Tools"},
   quickTools:{section:"quickTools",title:"Quick Calculator"},
   currency:{section:"currencyWorkspace",title:"Live Currency Converter"},
   weather:{section:"weatherWorkspace",title:"Live Weather"},
