@@ -1,7 +1,7 @@
 "use strict";
 
-const CACHE = "worldhub-shell-v24";
-const APP_FILES = ["./", "./index.html", "./operations.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "worldhub-shell-v25";
+const APP_FILES = ["./", "./index.html", "./operations.html", "./workhub.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_FILES)));
