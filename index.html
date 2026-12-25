@@ -89,7 +89,10 @@ footer{border-color:#dce4ef;color:#62738b}
 body.dashboard-mode main>section:not(#homeDashboard){display:none!important}
 body.dashboard-mode .hero{display:none!important}
 body.dashboard-mode #homeDashboard{display:block!important}
-body.tool-mode #homeDashboard{display:none!important}
+body.tool-mode #homeDashboard{display:block!important}
+body.tool-mode #homeDashboard>:not(section.tool-active){display:none!important}
+body.tool-mode #homeDashboard>section.tool-active{display:block!important}
+body.tool-mode #homeDashboard>section.tool-active .operations-frame-wrap{display:block!important}
 /* Keep the shared WORLDHUB header, but show only the selected tool workspace. */
 body.tool-mode .hero,body.tool-mode footer{display:none!important}
 body.tool-mode main>section{display:none!important}
@@ -170,7 +173,7 @@ header{min-height:76px;gap:24px}
 <header>
 <a class="brand" href="./" aria-label="WORLDHUB home"><span class="mark">W</span><span>WORLDHUB</span></a>
 <nav class="portal-nav" aria-label="Main navigation">
-<a class="nav-home" href="./">Home</a><a class="nav-home" href="#" data-open-tool="globalSoftwareCenter">Software Center</a>
+<a class="nav-home" href="./">Home</a><a class="nav-home" href="#" data-open-tool="globalSoftwareCenter">Software Center</a><a class="nav-home" href="./enterprise.html">Enterprise OS ↗</a>
 <details class="menu-group"><summary>Business</summary><div class="menu-panel"><a href="#" data-open-tool="operations">Business Operations</a><a href="#" data-open-tool="enterpriseOS">Enterprise OS · 36 Modules</a><a href="#" data-open-tool="workHub">WorkHub · Projects &amp; Team</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="erpWorkspace">ERP Inventory &amp; Sales</a><a href="#" data-open-tool="erpAccounting">General Ledger</a></div></details>
 <details class="menu-group"><summary>Research &amp; Data</summary><div class="menu-panel"><a href="#" data-open-tool="globalData">Global Data Directory</a><a href="#" data-open-tool="worldWebExplorer">WorldWeb Explorer</a><a href="#" data-open-tool="nasaData">NASA Data Hub</a><a href="#" data-open-tool="historicalData">Historical Data Explorer</a></div></details>
 <details class="menu-group"><summary>Tools</summary><div class="menu-panel"><a href="#" data-open-tool="quickTools">Quick Calculator</a><a href="#" data-open-tool="currency">Live Currency Converter</a><a href="#" data-open-tool="weather">Live Weather</a><a href="#" data-open-tool="countryExplorer">World Countries</a><a href="#" data-open-tool="crypto">Digital Asset Tracker</a><a href="#" data-open-tool="worldClock">World Clock</a><a href="#" data-open-tool="unitConverter">Unit Converter</a><a href="#" data-open-tool="worldWebExplorer">World Web Explorer</a><a href="#" data-open-tool="suiteHub">Unified Work Suites</a><a href="#" data-open-tool="globalSoftwareCenter">Global Software Center · 79 apps</a><a href="#" data-open-tool="competitorIntel">Competitor Intelligence · 23 platforms</a><a href="#" data-open-tool="aiAssistant">ChatGPT AI Assistant</a><a href="#" data-open-tool="explore">Explore Categories</a></div></details>
@@ -189,7 +192,7 @@ header{min-height:76px;gap:24px}
 <section id="homeDashboard" aria-label="Main tools dashboard">
  <section aria-label="Latest WORLDHUB updates" style="margin:14px 0 18px;padding:14px 16px;border:1px solid #b8d9e5;border-radius:16px;background:linear-gradient(110deg,#e8f8f6,#eef2ff);color:#13243a;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
  <div style="min-width:0;flex:1"><div style="font-size:10px;font-weight:900;letter-spacing:.12em;color:#087e89">LATEST WEBSITE UPDATES · 26 DEC 2026</div><strong style="display:block;font-size:16px;margin:4px 0">New tools are now visible on your dashboard</strong><span style="font-size:12px;line-height:1.5">Open the Software Center to browse the global software directory and WORLDHUB workspaces. World Excel and Operations tools are also available.</span></div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" type="button" data-open-tool="globalSoftwareCenter">Open Software Center</button><button class="btn secondary small" type="button" data-open-tool="worldExcel">Open World Excel</button><button class="btn secondary small" type="button" data-open-tool="suiteHub">Explore suites</button></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" type="button" data-open-tool="globalSoftwareCenter">Open Software Center</button><a class="btn small" href="./enterprise.html">Open Enterprise OS ↗</a><button class="btn secondary small" type="button" data-open-tool="worldExcel">Open World Excel</button><button class="btn secondary small" type="button" data-open-tool="suiteHub">Explore suites</button></div>
 </section>
 
  <div class="portal-welcome"><div><div class="eyebrow">WORLDHUB · Knowledge &amp; services portal</div><h1>Explore your <em>workspace.</em></h1><p>Business tools, research resources and everyday services — organised in one place.</p></div><form class="portal-search" id="dashboardToolSearch" role="search"><input id="dashboardToolQuery" type="search" placeholder="Search tools, services and workspaces…" aria-label="Search dashboard tools"><button class="btn" type="submit">Search</button></form></div>
