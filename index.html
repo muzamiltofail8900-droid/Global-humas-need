@@ -272,6 +272,51 @@ body.dashboard-mode main>section:not(#homeDashboard){display:none!important}
  #homeDashboard>.worldhub-launcher .worldhub-launcher-heading h2{font-size:21px}
 }
 </style>
+
+<style id="worldhub-visual-refresh">
+:root{--bg:#f5f7fb;--ink:#17243b;--muted:#65758d;--accent:#087e8b;--blue:#315bd6;--line:#e2e8f0;--shadow:0 18px 48px rgba(26,48,78,.08)}
+html{scroll-padding-top:105px}
+body{background:linear-gradient(180deg,#f8fbff 0,#f4f7fb 45%,#f8fafc 100%);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body:before{opacity:.16;background-size:56px 56px}
+.wrap{width:min(1380px,calc(100% - 56px))}
+header{min-height:82px;padding:13px 28px;margin:0 -28px;background:rgba(255,255,255,.92);border-bottom:1px solid #e5ebf2;box-shadow:0 8px 30px rgba(20,42,70,.045)}
+.brand{font-size:14px;letter-spacing:.12em}.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#087e8b,#315bd6);box-shadow:0 7px 18px #087e8b2b}
+.portal-nav{gap:7px}.portal-nav>a,.menu-group>summary{padding:11px 14px;border-radius:10px;font-size:13px}
+.portal-nav>a:hover,.menu-group>summary:hover,.menu-group[open]>summary{background:#eaf5f5;color:#087e8b}
+.hero{padding:68px 0 48px;gap:50px}.hero:after{right:8%;top:5%;border-color:#315bd61a;box-shadow:0 0 0 55px #315bd608,0 0 0 110px #315bd605}
+.eyebrow{font-size:10px;letter-spacing:.18em}
+h1{font-size:clamp(44px,6.3vw,76px);line-height:1.02;letter-spacing:-.065em}
+.lead{font-size:17px;line-height:1.85;max-width:650px}
+.portal-welcome{padding:38px 36px;margin:20px 0 22px;border-radius:22px;background:linear-gradient(115deg,#eaf5f5 0%,#f4f7ff 58%,#f5f2ff 100%);border:1px solid #dce8ee;box-shadow:0 14px 36px rgba(35,65,95,.055)}
+.portal-welcome h1{font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.055em}
+.portal-welcome p{font-size:14px;line-height:1.8}
+.portal-search input,.search input,.field{border-radius:12px;border-color:#d6e0eb;padding:14px 16px;box-shadow:0 2px 5px #1b355207}
+.btn{border-radius:11px;padding:13px 19px;background:linear-gradient(110deg,#087e8b,#315bd6);box-shadow:0 7px 18px #315bd625}
+.btn:hover{box-shadow:0 10px 24px #315bd62b}
+.btn.secondary{background:#fff;border-color:#dce4ef;color:#344b68}
+section{padding:38px 0 44px}
+.head{margin-bottom:22px}.head h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.05em}.head p{font-size:13px;line-height:1.7}
+.panel,.hero-card{border-radius:21px;padding:27px;box-shadow:var(--shadow);border-color:#e2e8f0}
+.stats{gap:13px}.stat{padding:18px;border-radius:15px}.stat strong{font-size:29px}
+.grid{gap:17px}
+.tile,.suite-card{border-radius:19px;padding:22px;border-color:#e1e8f0;box-shadow:0 7px 22px rgba(22,47,77,.045)}
+.tile{min-height:166px}.tile:hover{transform:translateY(-5px);box-shadow:0 17px 34px rgba(22,47,77,.10);border-color:#a6cfd0}
+.tile .emoji{width:47px;height:47px;border-radius:15px;font-size:24px}
+.tile h3{font-size:16px;letter-spacing:-.025em}.tile p{font-size:12.5px;line-height:1.75}
+.tab,.chip{padding:10px 16px;border-radius:999px;font-size:12px}
+.navtabs,.filters{gap:10px;padding-bottom:19px}
+.record{border-radius:14px;padding:14px 16px}
+.release-panel{border-radius:21px;padding:25px;background:linear-gradient(145deg,#132c45,#172943);box-shadow:0 18px 42px rgba(10,29,52,.14)}
+.release-item{border-radius:16px;padding:18px}
+.worldweb-feature{border-radius:18px;padding:20px 22px}
+.category-detail .panel{border-radius:20px}
+.sheet-wrap{border-radius:15px}
+footer{padding:30px 0 42px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #087e8b55;outline-offset:3px}
+@media(max-width:820px){.wrap{width:calc(100% - 32px)}header{margin:0 -16px;padding:12px 16px}.hero{padding:46px 0 34px;gap:30px}.portal-welcome{padding:27px 23px}}
+@media(max-width:540px){.wrap{width:calc(100% - 26px)}header{margin:0 -13px;padding:10px 13px}.hero{padding-top:34px}h1{font-size:43px}.portal-welcome{padding:23px 18px;border-radius:17px}.portal-welcome h1{font-size:34px}.panel,.hero-card{padding:18px}.tile{padding:19px}.grid{gap:12px}section{padding:29px 0 34px}}
+</style>
+
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
