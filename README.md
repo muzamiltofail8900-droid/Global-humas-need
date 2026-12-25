@@ -10,6 +10,8 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 
 ## Open and install
 
+- Help and support: `support.html` provides troubleshooting, prototype limitations and a public issue-tracker route. It is not a staffed private support channel.
+
 - Website entry point: `index.html`.
 - PWA manifest: `manifest.webmanifest`; icon: `icon.svg`.
 - Offline service worker: `sw.js`.
