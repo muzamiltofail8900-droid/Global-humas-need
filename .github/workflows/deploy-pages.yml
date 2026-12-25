@@ -8,6 +8,7 @@ on:
     paths:
       - "index.html"
       - "operations.html"
+      - "workhub.html"
       - "manifest.webmanifest"
       - "sw.js"
       - "icon.svg"
@@ -56,7 +57,7 @@ jobs:
                   if tag == "script" and self.active:
                       self.scripts.append("".join(self.current))
                       self.active = False
-          for filename in ("index.html", "operations.html"):
+          for filename in ("index.html", "operations.html", "workhub.html"):
               parser = InlineScripts()
               parser.feed(Path(filename).read_text(encoding="utf-8"))
               if not parser.scripts:
@@ -67,6 +68,7 @@ jobs:
           PY
           node --check /tmp/index.js
           node --check /tmp/operations.js
+          node --check /tmp/workhub.js
           node --check sw.js
 
       - name: Configure GitHub Pages
