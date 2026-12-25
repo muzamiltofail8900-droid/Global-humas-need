@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "worldhub-shell-v22";
+const CACHE = "worldhub-shell-v23";
 const APP_FILES = ["./", "./index.html", "./operations.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
