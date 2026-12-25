@@ -149,6 +149,7 @@ jobs:
           test -s index.html
           test -s operations.html
           test -s privacy.html
+          test -s support.html
           test -s manifest.webmanifest
           test -s sw.js
           test -s icon.svg
