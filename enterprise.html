@@ -1,11 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a43"><title>WORLDHUB Enterprise OS</title><style>
 :root{font-family:Inter,system-ui,Arial,sans-serif;color:#17283d;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}header{position:sticky;top:0;z-index:5;background:#102a43;color:white;padding:13px max(18px,calc((100% - 1300px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}header a{color:#b7f2e7;text-decoration:none;font-weight:800}.wrap{max-width:1300px;margin:auto;padding:20px 16px}.hero{padding:23px;border-radius:18px;background:linear-gradient(120deg,#102a43,#176b76);color:white}.hero p{max-width:850px;color:#d3e6ef;line-height:1.6}.eyebrow{font-size:10px;font-weight:900;letter-spacing:.15em;color:#83dfd0}.hero h1{font-size:clamp(28px,4vw,42px);margin:7px 0;letter-spacing:-.04em}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.metric,.panel,.module{background:white;border:1px solid #dbe3ec;border-radius:13px;padding:14px}.metric span{display:block;color:#718096;font-size:11px}.metric strong{display:block;color:#087e8b;font-size:25px;margin-top:4px}.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:13px}.sidebar{align-self:start;position:sticky;top:70px;max-height:calc(100vh - 85px);overflow:auto}.sidebar button{display:block;width:100%;text-align:left;background:transparent;color:#33465e;padding:9px;border-radius:8px;border:0;font-weight:700}.sidebar button.active,.sidebar button:hover{background:#e6f4f3;color:#087e8b}.content{min-width:0}.module{display:none}.module.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#596a7f;font-weight:750}.field input,.field select,.field textarea,.search{width:100%;padding:10px;border:1px solid #d3deea;border-radius:8px;font:inherit;font-size:13px;color:#17283d;background:white}.field textarea{min-height:75px}.wide{grid-column:1/-1}.btn{border:0;border-radius:8px;background:#087e8b;color:white;padding:10px 13px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}.btn.secondary{background:#edf2f7;color:#34465e;border:1px solid #d5dfeb}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar>*{flex:1;min-width:130px}.records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.record{border:1px solid #e0e7ef;border-radius:10px;padding:12px;min-width:0}.record h3{margin:5px 0;font-size:14px}.record p{font-size:12px;color:#687990;white-space:pre-wrap;overflow-wrap:anywhere}.tag{font-size:10px;color:#087e8b;font-weight:850}.empty{padding:20px;text-align:center;border:1px dashed #c9d5e2;border-radius:10px;color:#738197;font-size:12px}.small{font-size:11px;color:#718096}.status{font-size:12px;color:#087e8b;min-height:18px}.bar{height:8px;border-radius:99px;background:#eaf0f5;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#087e8b,#5278d8)}@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none;display:flex;overflow:auto;gap:5px}.sidebar button{white-space:nowrap;width:auto}.metrics{grid-template-columns:repeat(2,1fr)}.records{grid-template-columns:1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
 </style></head><body><header><strong>🌐 WORLDHUB · Enterprise OS</strong><a href="./">← Main dashboard</a></header><main class="wrap">
-<section class="hero"><div class="eyebrow">UNIFIED BUSINESS PLATFORM</div><h1>One operating system for your work.</h1><p>Manage customer relationships, sales, finance, procurement, inventory, people, projects, support, compliance, risks and performance in one organised workspace. Records are stored on this device; use backup export to protect them.</p><div class="toolbar"><button class="btn" id="backup">Export full backup</button><button class="btn secondary" id="restore">Restore backup</button><button class="btn secondary" id="allCsv">Export all records CSV</button><input type="file" id="backupFile" accept="application/json" hidden></div><div class="status" id="status" aria-live="polite"></div></section>
+<section class="hero"><div class="eyebrow">UNIFIED BUSINESS PLATFORM</div><h1>One operating system for your work.</h1><p>Manage customer relationships, sales, finance, procurement, inventory, people, projects, support, compliance, risks and performance in one organised workspace. Records are stored on this device; use backup export to protect them.</p><div class="toolbar"><button class="btn" id="backup">Export full backup</button><button class="btn secondary" id="restore">Restore backup</button><button class="btn secondary" id="allCsv">Export all records CSV</button><input type="file" id="backupFile" accept="application/json" hidden></div><div class="status" id="status" aria-live="polite"></div><div class="panel" style="margin-top:14px" id="cloudPanel"><h2 style="margin:0 0 6px">☁️ Secure cloud workspace</h2><p class="small">Sign in to keep your Enterprise OS records backed up across your devices. Each account can access only its own records.</p><form id="cloudAuthForm" class="toolbar"><input class="search" id="cloudEmail" type="email" autocomplete="email" placeholder="Email address" required><input class="search" id="cloudPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Password (8+ characters)" required><button class="btn" id="cloudSignIn" type="button">Sign in</button><button class="btn secondary" id="cloudSignUp" type="button">Create account</button><button class="btn secondary" id="cloudSignOut" type="button" hidden>Sign out</button><button class="btn" id="cloudSave" type="button" hidden>Save to cloud</button><button class="btn secondary" id="cloudRestore" type="button" hidden>Restore from cloud</button></form><div class="status" id="cloudStatus" role="status" aria-live="polite">Cloud sync is available after you sign in.</div></div></section>
 <div class="metrics"><div class="metric"><span>All records</span><strong id="mAll">0</strong></div><div class="metric"><span>Open work items</span><strong id="mOpen">0</strong></div><div class="metric"><span>Pipeline value</span><strong id="mPipe">0</strong></div><div class="metric"><span>Outstanding invoices</span><strong id="mDue">0</strong></div></div>
 <div class="layout"><nav class="sidebar" id="nav"></nav><div class="content"><section class="module active" id="mod-overview"><div class="panel"><h2>Executive overview</h2><p class="small">Live summaries calculated from records entered in Enterprise OS.</p><div class="grid" id="summary"></div><h3>Global record search</h3><input class="search" id="globalSearch" placeholder="Search customers, invoices, people, tasks, risks…"><div class="records" id="globalResults"></div></div></section><div id="modules"></div></div></div>
 <p class="small">Data note: this standalone module uses browser-local storage. It is not yet a multi-user cloud ERP, a regulated accounting system, or a background automation service. Review financial, tax, HR and compliance records with qualified professionals before operational use.</p>
-</main><script>
+</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+<script>
 "use strict";(()=>{const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),today=()=>new Date().toISOString().slice(0,10),prefix="wh_enterprise_v1_";
 const modules=[
 ["crm","🧲 CRM & Customers",[["name","Customer / company","text"],["contact","Contact person","text"],["email","Email","email"],["phone","Phone","tel"],["source","Lead source","text"],["owner","Account owner","text"],["value","Opportunity value","number"],["next","Next follow-up","date"],["status","Stage","select","New|Contacted|Qualified|Proposal|Won|Lost"],["notes","Notes","textarea"]]],
@@ -32,7 +33,7 @@ const modules=[
 ["automations","⚡ Workflow Playbooks",[["name","Workflow name","text"],["trigger","Trigger / event","text"],["conditions","Conditions","textarea"],["actions","Actions / steps","textarea"],["owner","Owner","text"],["frequency","Frequency","select","Manual|Daily|Weekly|Monthly|Event-based"],["status","Status","select","Draft|Review|Ready|Paused"]]]
 ];
 const data={};modules.forEach(([k])=>{try{const a=JSON.parse(localStorage.getItem(prefix+k)||"[]");data[k]=Array.isArray(a)?a:[]}catch{data[k]=[]}});
-const save=k=>{try{localStorage.setItem(prefix+k,JSON.stringify(data[k]));return true}catch{return false}},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const save=k=>{try{localStorage.setItem(prefix+k,JSON.stringify(data[k]));scheduleCloudSave();return true}catch{return false}},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function formField(f){const [id,label,type,opts]=f;let el=type==="select"?'<select name="'+id+'">'+opts.split("|").map(x=>'<option>'+esc(x)+'</option>').join("")+'</select>':type==="textarea"?'<textarea name="'+id+'"></textarea>':'<input name="'+id+'" type="'+type+'">';return '<label class="field">'+esc(label)+el+'</label>'}
 function renderList(k){const q=($("q-"+k)?.value||"").toLowerCase(),arr=data[k].filter(x=>Object.values(x).join(" ").toLowerCase().includes(q));$("records-"+k).innerHTML=arr.length?arr.slice().reverse().map(x=>'<article class="record"><div class="tag">'+esc(x.status||modules.find(m=>m[0]===k)[1])+'</div><h3>'+esc(x.name||x.title||x.subject||x.number||x.risk||x.requirement||x.goal||x.employee||"Record")+'</h3><p>'+esc(Object.entries(x).filter(([f])=>!["id","created"].includes(f)).map(([f,v])=>f+": "+v).join(" · ").slice(0,500))+'</p><div class="toolbar"><button class="btn secondary" data-delete="'+k+'" data-id="'+x.id+'">Delete record</button></div></article>').join(""):'<div class="empty">No records yet. Create your first record above.</div>'}
 function render(){const all=modules.reduce((n,[k])=>n+data[k].length,0),open=modules.reduce((n,[k])=>n+data[k].filter(x=>x.status&&!/completed|closed|paid|won|lost|resolved|cancelled|archived|retired|inactive/i.test(x.status)).length,0),pipe=data.sales.reduce((n,x)=>n+(Number(x.value)||0),0)+data.crm.reduce((n,x)=>n+(Number(x.value)||0),0),due=data.invoices.reduce((n,x)=>n+Math.max(0,(Number(x.amount)||0)-(Number(x.paid)||0)),0);$("mAll").textContent=all;$("mOpen").textContent=open;$("mPipe").textContent=pipe.toLocaleString();$("mDue").textContent=due.toLocaleString();modules.forEach(([k])=>renderList(k));$("summary").innerHTML=modules.map(([k,label])=>'<article class="record"><div class="tag">'+esc(label)+'</div><h3>'+data[k].length+' records</h3><div class="bar"><i style="width:'+Math.min(100,data[k].length*10)+'%"></i></div></article>').join("")}
@@ -49,4 +50,76 @@ $("allCsv").onclick=()=>{const rows=modules.flatMap(([k,label])=>data[k].map(x=>
 $("backup").onclick=()=>{const blob=new Blob([JSON.stringify({format:"WORLDHUB-EnterpriseOS",version:1,exportedAt:new Date().toISOString(),records:data},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="worldhub-enterprise-backup.json";a.click();URL.revokeObjectURL(url);$("status").textContent="Full backup exported."};
 $("restore").onclick=()=>$("backupFile").click();$("backupFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const b=JSON.parse(await file.text());if(b.format!=="WORLDHUB-EnterpriseOS"||!b.records)throw Error("Invalid backup file.");if(!confirm("Replace Enterprise OS data with this backup?"))return;modules.forEach(([k])=>{if(!Array.isArray(b.records[k]))throw Error("Backup missing "+k);data[k]=b.records[k];save(k)});render();$("status").textContent="Backup restored."}catch(err){$("status").textContent="Restore failed: "+err.message}e.target.value=""};
 render();
+
+const CLOUD_URL="https://fhwtjzvlnusexvuqbcek.supabase.co";
+const CLOUD_KEY="sb_publishable_L3vtaKwrkn3s2b-CVCc8dA_KsB8cTA_";
+let cloudClient=null,cloudUser=null,cloudTimer=null,cloudChannel=null,cloudReady=false,lastCloudStamp="";
+const cloudStatus=(message)=>{const el=$("cloudStatus");if(el)el.textContent=message};
+function cloudButtons(){const signed=!!cloudUser;["cloudSignOut","cloudSave","cloudRestore"].forEach(id=>$(id).hidden=!signed);$("cloudSignIn").hidden=signed;$("cloudSignUp").hidden=signed;$("cloudEmail").disabled=signed;$("cloudPassword").disabled=signed}
+function cloudPayload(){const records={};modules.forEach(([k])=>records[k]=data[k]);return {format:"WORLDHUB-EnterpriseOS",version:1,exportedAt:new Date().toISOString(),records}}
+async function pushCloud(showMessage=true){
+ if(!cloudUser||!cloudClient)throw new Error("Sign in before saving to cloud.");
+ const payload=cloudPayload(),stamp=new Date().toISOString();
+ const {error}=await cloudClient.from("worldhub_enterprise_backups").upsert({user_id:cloudUser.id,record_key:"enterprise-v1",payload,updated_at:stamp},{onConflict:"user_id,record_key"});
+ if(error)throw error;lastCloudStamp=stamp;
+ if(showMessage)cloudStatus("Cloud backup saved successfully · "+new Date(stamp).toLocaleString());
+}
+async function pullCloud(showMessage=true){
+ if(!cloudUser||!cloudClient)throw new Error("Sign in before restoring cloud data.");
+ const {data:row,error}=await cloudClient.from("worldhub_enterprise_backups").select("payload,updated_at").eq("user_id",cloudUser.id).eq("record_key","enterprise-v1").maybeSingle();
+ if(error)throw error;
+ if(!row){if(showMessage)cloudStatus("No cloud backup exists yet. Your current device data is safe; save it to cloud to start.");return false}
+ const b=row.payload;if(!b||b.format!=="WORLDHUB-EnterpriseOS"||!b.records)throw new Error("Cloud backup format is not recognised.");
+ modules.forEach(([k])=>{if(Array.isArray(b.records[k])){data[k]=b.records[k];localStorage.setItem(prefix+k,JSON.stringify(data[k]))}});
+ lastCloudStamp=row.updated_at||"";render();
+ if(showMessage)cloudStatus("Cloud data restored on this device · "+new Date(row.updated_at).toLocaleString());
+ return true;
+}
+function scheduleCloudSave(){
+ if(!cloudReady||!cloudUser)return;
+ clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>pushCloud(false).then(()=>cloudStatus("All changes saved to your secure cloud workspace.")).catch(e=>cloudStatus("Cloud save failed: "+(e.message||"Check your connection."))),1400);
+}
+async function startCloud(){
+ try{
+  if(!window.supabase?.createClient)throw new Error("Cloud library did not load. Refresh and try again.");
+  cloudClient=window.supabase.createClient(CLOUD_URL,CLOUD_KEY);
+  const {data:{session},error}=await cloudClient.auth.getSession();if(error)throw error;
+  cloudUser=session?.user||null;cloudButtons();
+  if(cloudUser){await pullCloud(false);cloudReady=true;cloudStatus("Signed in as "+cloudUser.email+". Cloud sync is active.");subscribeCloud();}
+  cloudClient.auth.onAuthStateChange(async(_event,nextSession)=>{
+   cloudUser=nextSession?.user||null;cloudReady=false;cloudButtons();
+   if(cloudUser){try{await pullCloud(false);cloudReady=true;cloudStatus("Signed in as "+cloudUser.email+". Cloud sync is active.");subscribeCloud();}catch(e){cloudStatus("Cloud account connected, but sync could not finish: "+(e.message||"Unknown error"));}}
+   else{if(cloudChannel){cloudClient.removeChannel(cloudChannel);cloudChannel=null;}cloudStatus("Signed out. Your device copy remains available.");}
+  });
+ }catch(e){cloudStatus("Cloud connection unavailable: "+(e.message||"Refresh the page and try again."));}
+}
+function subscribeCloud(){
+ if(!cloudClient||!cloudUser)return;
+ if(cloudChannel)cloudClient.removeChannel(cloudChannel);
+ cloudChannel=cloudClient.channel("enterprise-backup-"+cloudUser.id)
+  .on("postgres_changes",{event:"*",schema:"public",table:"worldhub_enterprise_backups",filter:"user_id=eq."+cloudUser.id},async(payload)=>{
+   const row=payload.new;if(!row?.updated_at||row.updated_at<=lastCloudStamp)return;
+   if(cloudTimer)return;
+   try{await pullCloud(false);cloudStatus("A newer cloud backup was synced to this device.");}catch(e){cloudStatus("Realtime update received; refresh cloud sync if needed.");}
+  }).subscribe();
+}
+$("cloudSignIn").addEventListener("click",async()=>{
+ const email=$("cloudEmail").value.trim(),password=$("cloudPassword").value;
+ if(!email||!password){cloudStatus("Enter your email and password.");return}
+ $("cloudSignIn").disabled=true;cloudStatus("Signing in…");
+ try{const {error}=await cloudClient.auth.signInWithPassword({email,password});if(error)throw error;cloudStatus("Sign-in successful. Loading your cloud records…");}
+ catch(e){cloudStatus(e.message||"Sign-in failed.");}finally{$("cloudSignIn").disabled=false;}
+});
+$("cloudSignUp").addEventListener("click",async()=>{
+ const email=$("cloudEmail").value.trim(),password=$("cloudPassword").value;
+ if(!email||password.length<8){cloudStatus("Enter a valid email and a password of at least 8 characters.");return}
+ $("cloudSignUp").disabled=true;cloudStatus("Creating your secure account…");
+ try{const {data:result,error}=await cloudClient.auth.signUp({email,password});if(error)throw error;if(result.session)cloudStatus("Account created. Your cloud workspace is being prepared.");else cloudStatus("Account created. Check your email to confirm it, then sign in.");}
+ catch(e){cloudStatus(e.message||"Account creation failed.");}finally{$("cloudSignUp").disabled=false;}
+});
+$("cloudSignOut").addEventListener("click",async()=>{const {error}=await cloudClient.auth.signOut();cloudStatus(error?error.message:"Signed out.");});
+$("cloudSave").addEventListener("click",async()=>{try{cloudStatus("Saving your workspace…");await pushCloud(true)}catch(e){cloudStatus("Cloud save failed: "+(e.message||"Try again."))}});
+$("cloudRestore").addEventListener("click",async()=>{if(!confirm("Replace this device's Enterprise OS records with the latest cloud backup?"))return;try{cloudStatus("Restoring cloud workspace…");await pullCloud(true)}catch(e){cloudStatus("Cloud restore failed: "+(e.message||"Try again."))}});
+startCloud();
+
 })();</script></body></html>
