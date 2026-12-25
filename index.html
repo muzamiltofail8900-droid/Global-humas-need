@@ -918,6 +918,19 @@ $("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;inst
  }
  get("worldSheet")?.addEventListener("click",e=>{const td=e.target.closest("[data-r]");if(!td)return;selected={r:Number(td.dataset.r),c:Number(td.dataset.c)};get("excelCell").value=cellRef(selected.r,selected.c);get("excelFormula").value=String(cells[selected.r][selected.c]??"");renderSheet()});
  get("worldSheet")?.addEventListener("input",e=>{const td=e.target.closest("[data-r]");if(!td)return;const r=Number(td.dataset.r),c=Number(td.dataset.c);cells[r][c]=td.textContent;selected={r,c};store("worldhub_excel_v1",cells);get("excelCell").value=cellRef(r,c);get("excelFormula").value=cells[r][c]});
+ get("worldSheet")?.addEventListener("paste",e=>{
+  const td=e.target.closest("[data-r]");if(!td)return;
+  const raw=e.clipboardData?.getData("text/plain");if(!raw)return;
+  if(!raw.includes("\\t")&&!raw.includes("\\n")&&!raw.includes("\\r"))return;
+  e.preventDefault();
+  const startR=Number(td.dataset.r),startC=Number(td.dataset.c);
+  const rows=raw.replace(/\\r\\n/g,"\\n").replace(/\\r/g,"\\n").split("\\n");
+  rows.forEach((line,ri)=>{if(startR+ri>=8)return;line.split("\\t").forEach((value,ci)=>{if(startC+ci<6)cells[startR+ri][startC+ci]=value.slice(0,5000)})});
+  selected={r:startR,c:startC};
+  if(!store("worldhub_excel_v1",cells)){get("excelStatus").textContent="Paste applied in view but browser storage is unavailable or full.";return}
+  renderSheet();
+  get("excelStatus").textContent="Pasted spreadsheet data into the worksheet. The grid limit is A1:F8.";
+ });
  get("excelApply")?.addEventListener("click",()=>{cells[selected.r][selected.c]=get("excelFormula").value;store("worldhub_excel_v1",cells);renderSheet();get("excelStatus").textContent="Cell "+cellRef(selected.r,selected.c)+" updated. Formula results recalculated."});
  get("excelReset")?.addEventListener("click",()=>{if(!confirm("Clear this local worksheet?"))return;cells=Array.from({length:8},()=>Array(6).fill(""));store("worldhub_excel_v1",cells);renderSheet();get("excelStatus").textContent="Worksheet reset."});
 
