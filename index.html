@@ -1306,7 +1306,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
   ].filter(a=>(cat==="all"||cat==="WORLDHUB")&&a.join(" ").toLowerCase().includes(q)).map(a=>'<article class="enterprise-app"><div class="enterprise-app-top"><span class="enterprise-app-icon">'+a[3]+'</span><div><small>WORLDHUB · IN-APP</small><h3>'+a[1]+'</h3></div></div><p>'+a[2]+'</p><button type="button" data-open-tool="'+a[4]+'">Open workspace →</button></article>').join(""):"";
   html+=rows.map(a=>'<article class="enterprise-app"><div class="enterprise-app-top"><span class="enterprise-app-icon">'+a[5]+'</span><div><small>'+esc(a[0])+'</small><h3>'+esc(a[2])+'</h3></div></div><p>'+esc(a[3])+'</p><a href="'+a[4]+'" target="_blank" rel="noopener noreferrer">Official provider website ↗</a></article>').join("");
   root.innerHTML=html||'<div class="empty">No matching applications. Try another search or category.</div>';
-  count.textContent=(html?root.querySelectorAll(".enterprise-app").length:0)+" applications shown · "+(apps.length+9)+" catalogue entries";
+  count.textContent=(html?root.querySelectorAll(".enterprise-app").length:0)+" applications shown · "+(apps.length+10)+" catalogue entries";
  }
  search.addEventListener("input",render);category.addEventListener("change",render);render();
 })();
