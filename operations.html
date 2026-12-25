@@ -103,7 +103,7 @@ render();
   names.forEach(x=>x.card.classList.toggle("module-visible",x.id===id));
   nav.querySelectorAll("button").forEach(b=>{const active=b.dataset.module===id;b.classList.toggle("active",active);b.setAttribute("aria-current",active?"page":"false")});
   if(id==="dashboard"){names.forEach(x=>x.card.classList.remove("module-visible"));dashboard.hidden=false}
-  else dashboard.hidden=false;
+  else dashboard.hidden=true;
   document.getElementById("moduleGrid").scrollIntoView({behavior:"smooth",block:"start"});
  }
  const home=document.createElement("button");home.type="button";home.textContent="⌂  Dashboard";home.dataset.module="dashboard";home.onclick=()=>{setModule("dashboard");window.scrollTo({top:0,behavior:"smooth"})};nav.append(home);
