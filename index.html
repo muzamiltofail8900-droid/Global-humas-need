@@ -163,7 +163,7 @@ header{min-height:76px;gap:24px}
 <a class="nav-home" href="./">Home</a><a class="nav-home" href="#" data-open-tool="globalSoftwareCenter">Software Center</a>
 <details class="menu-group"><summary>Business</summary><div class="menu-panel"><a href="#" data-open-tool="operations">Business Operations</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="erpWorkspace">ERP Inventory &amp; Sales</a><a href="#" data-open-tool="erpAccounting">General Ledger</a></div></details>
 <details class="menu-group"><summary>Research &amp; Data</summary><div class="menu-panel"><a href="#" data-open-tool="globalData">Global Data Directory</a><a href="#" data-open-tool="worldWebExplorer">WorldWeb Explorer</a><a href="#" data-open-tool="nasaData">NASA Data Hub</a><a href="#" data-open-tool="historicalData">Historical Data Explorer</a></div></details>
-<details class="menu-group"><summary>Tools</summary><div class="menu-panel"><a href="#" data-open-tool="quickTools">Quick Calculator</a><a href="#" data-open-tool="currency">Live Currency Converter</a><a href="#" data-open-tool="weather">Live Weather</a><a href="#" data-open-tool="countryExplorer">World Countries</a><a href="#" data-open-tool="crypto">Digital Asset Tracker</a><a href="#" data-open-tool="worldClock">World Clock</a><a href="#" data-open-tool="unitConverter">Unit Converter</a><a href="#" data-open-tool="worldWebExplorer">World Web Explorer</a><a href="#" data-open-tool="suiteHub">Unified Work Suites</a><a href="#" data-open-tool="globalSoftwareCenter">Global Software Center · 77 apps</a><a href="#" data-open-tool="competitorIntel">Competitor Intelligence · 23 platforms</a><a href="#" data-open-tool="explore">Explore Categories</a></div></details>
+<details class="menu-group"><summary>Tools</summary><div class="menu-panel"><a href="#" data-open-tool="quickTools">Quick Calculator</a><a href="#" data-open-tool="currency">Live Currency Converter</a><a href="#" data-open-tool="weather">Live Weather</a><a href="#" data-open-tool="countryExplorer">World Countries</a><a href="#" data-open-tool="crypto">Digital Asset Tracker</a><a href="#" data-open-tool="worldClock">World Clock</a><a href="#" data-open-tool="unitConverter">Unit Converter</a><a href="#" data-open-tool="worldWebExplorer">World Web Explorer</a><a href="#" data-open-tool="suiteHub">Unified Work Suites</a><a href="#" data-open-tool="globalSoftwareCenter">Global Software Center · 77 apps</a><a href="#" data-open-tool="competitorIntel">Competitor Intelligence · 23 platforms</a><a href="#" data-open-tool="aiAssistant">ChatGPT AI Assistant</a><a href="#" data-open-tool="explore">Explore Categories</a></div></details>
 <details class="menu-group"><summary>My Workspace</summary><div class="menu-panel"><a href="#" data-open-tool="workspace">Personal Workspace</a><a href="#" data-open-tool="cloud">Cloud Workspace</a><a href="#" data-open-tool="messaging">Messages</a><a href="#" data-open-tool="account">Account &amp; Security</a><a id="adminMenuLink" href="#" data-open-tool="adminPanel" hidden>Admin Moderation</a></div></details>
 </nav>
 </header>
@@ -477,6 +477,18 @@ header{min-height:76px;gap:24px}
  <div class="head"><div><div class="eyebrow">Everyday utilities</div><h2>Unit Converter</h2><p>Instant conversions calculated locally in your browser.</p></div></div>
  <div class="panel"><div class="formgrid"><select class="field" id="unitType"><option value="length">Length</option><option value="mass">Weight / Mass</option><option value="volume">Volume</option><option value="temperature">Temperature</option></select><input class="field" id="unitValue" type="number" step="any" value="1" aria-label="Value"><select class="field" id="unitFrom" aria-label="Convert from"></select><select class="field" id="unitTo" aria-label="Convert to"></select></div><div class="calcresult" id="unitResult" aria-live="polite">1 kilometre = 1,000 metres</div></div>
 </section>
+
+<section id="aiAssistant" aria-label="WORLDHUB AI Assistant">
+ <div class="head"><div><div class="eyebrow">WORLDHUB · AI workspace</div><h2>ChatGPT AI Assistant</h2><p>Open ChatGPT from inside WORLDHUB and use it alongside your research, planning and productivity tools.</p></div></div>
+ <div class="suite-shell">
+  <article class="suite-card wide" style="background:linear-gradient(115deg,#eff9f7,#f1f4ff);border-color:#c9dfe4">
+   <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div style="width:58px;height:58px;border-radius:16px;background:#dcefeb;display:grid;place-items:center;font-size:30px">✳</div><div style="flex:1;min-width:220px"><div class="eyebrow">AI COMPANION · CHATGPT</div><h3 style="font-size:24px;margin:5px 0;color:#142238">Your AI workspace is ready</h3><p class="suite-muted">Launch the official ChatGPT service in a new tab. Sign in with your own account to chat, research, draft, analyse files and work with supported tools.</p></div><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a></div>
+  </article>
+  <article class="suite-card half"><div class="eyebrow">RESEARCH</div><h3>AI research &amp; discovery</h3><p class="suite-muted">Use ChatGPT to organise research questions, compare public information and turn findings into structured summaries.</p><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="color:#315bd6;font-weight:800">Start research ↗</a></article>
+  <article class="suite-card half"><div class="eyebrow">PRODUCTIVITY</div><h3>Writing, planning &amp; analysis</h3><p class="suite-muted">Draft documents, plan projects, explain concepts, analyse spreadsheets and prepare business workflows.</p><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="color:#315bd6;font-weight:800">Open assistant ↗</a></article>
+  <article class="suite-card wide"><strong>Connection status</strong><p class="suite-muted">Official ChatGPT launch link is connected. This is a secure external launch, not an embedded API connection. Direct in-page AI responses require a server-side OpenAI API integration and a securely configured API key; no secret key is stored in this public website.</p></article>
+ </div>
+</section>
 </main>
 <footer><span>© <span id="year"></span> WORLDHUB</span><span><a href="./privacy.html">Privacy notice</a> · Prototype release</span></footer>
 </div>
@@ -498,6 +510,7 @@ header{min-height:76px;gap:24px}
   suiteHub:{section:"suiteHub",title:"Unified Work Suites"},
   globalSoftwareCenter:{section:"globalSoftwareCenter",title:"Global Software Center"},
   competitorIntel:{section:"competitorIntel",title:"Competitor Intelligence Center"},
+  aiAssistant:{section:"aiAssistant",title:"WORLDHUB AI Assistant · ChatGPT"},
   worldExcel:{section:"businessSuite",child:"worldExcel",title:"World Excel"},
   erpWorkspace:{section:"businessSuite",child:"erpWorkspace",title:"ERP Inventory & Sales"},
   erpAccounting:{section:"businessSuite",child:"erpAccounting",title:"General Ledger"},
