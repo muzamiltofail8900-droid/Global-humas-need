@@ -624,14 +624,27 @@ header{min-height:76px;gap:24px}
   window.scrollTo({top:0,behavior:"smooth"});
  }
  function openTool(key){
-  const route=routes[key];if(!route)return;
+  const route=routes[key];
+  if(!route){console.warn("WORLDHUB: unknown tool route",key);return}
   if(route.url){location.href=route.url;return}
-  const section=document.getElementById(route.section);if(!section)return;
+  const section=document.getElementById(route.section);
+  if(!section){console.error("WORLDHUB: workspace section is missing",route.section);return}
+  // Clear the previous workspace before opening another. Without this, two
+  // sections can remain active and overlap when users switch tools directly.
+  document.querySelectorAll("main .tool-active,main .tool-subactive").forEach(node=>node.classList.remove("tool-active","tool-subactive"));
   body.classList.remove("dashboard-mode");body.classList.add("tool-mode");
   section.classList.add("tool-active");
-  if(route.child){const child=document.getElementById(route.child);if(child)child.classList.add("tool-subactive")}
+  if(route.child){
+   const child=document.getElementById(route.child);
+   if(child&&section.contains(child))child.classList.add("tool-subactive");
+   else console.error("WORLDHUB: child workspace is missing",route.child);
+  }
   let bar=section.querySelector(":scope > .workspace-back");
-  if(!bar){bar=document.createElement("div");bar.className="workspace-back";bar.innerHTML='<button type="button" data-dashboard-back>← Dashboard</button><strong></strong>';section.insertBefore(bar,section.firstChild)}
+  if(!bar){
+   bar=document.createElement("div");bar.className="workspace-back";
+   bar.innerHTML='<button type="button" data-dashboard-back>← Dashboard</button><strong></strong>';
+   section.insertBefore(bar,section.firstChild);
+  }
   bar.querySelector("strong").textContent=route.title;
   window.scrollTo({top:0,behavior:"smooth"});
  }
