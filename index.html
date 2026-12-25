@@ -177,6 +177,60 @@ header{min-height:76px;gap:24px}
 @media(max-width:380px){.comparison-metrics{grid-template-columns:1fr}}
 
 </style>
+
+<style id="worldhub-professional-mobile-fix">
+/* WORLDHUB professional responsive dashboard + workspace visibility fix */
+body{overflow-x:hidden}
+.wrap{max-width:1320px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(255,255,255,.96)}
+.portal-nav{scrollbar-width:thin;overscroll-behavior-x:contain}
+.portal-nav>a,.menu-group>summary{transition:background .18s ease,color .18s ease}
+#homeDashboard{padding-top:16px}
+#homeDashboard>.head{margin-top:24px}
+#homeDashboard .portal-welcome{box-shadow:0 14px 34px rgba(25,55,90,.06)}
+#homeDashboard .worldweb-feature{border-radius:16px;box-shadow:0 8px 24px rgba(25,55,90,.04)}
+#homeToolGrid{grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px}
+#homeToolGrid .dashboard-tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:178px;padding:20px;background:linear-gradient(145deg,#fff,#f5f8fc);border:1px solid #dce5ef;border-radius:17px;box-shadow:0 8px 22px rgba(25,55,90,.045);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+#homeToolGrid .dashboard-tool:hover{transform:translateY(-3px);border-color:#9bcacb;box-shadow:0 14px 28px rgba(25,55,90,.09)}
+#homeToolGrid .dashboard-tool .emoji{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#e5f6f3,#eaf0ff);font-size:23px}
+#homeToolGrid .dashboard-tool h3{margin:13px 0 6px;font-size:16px;line-height:1.35}
+#homeToolGrid .dashboard-tool p{color:#64748b;font-size:12px;line-height:1.65}
+#homeToolGrid .dashboard-tool:after{margin-top:auto;padding-top:13px;font-size:11px;letter-spacing:.01em}
+#homeDashboard>section[aria-label="Latest WORLDHUB updates"]{box-shadow:0 10px 28px rgba(25,55,90,.05)}
+.enterprise-directory,.panel,.suite-card{border-radius:18px}
+.enterprise-app-grid{gap:13px}
+.workspace-back{position:sticky;top:76px;z-index:20;box-shadow:0 6px 20px rgba(25,55,90,.06)}
+/* Critical: dashboard is the parent of many workspaces; keep it visible in tool mode. */
+body.tool-mode main>section#homeDashboard{display:block!important}
+body.tool-mode #homeDashboard>section.tool-active{display:block!important}
+body.tool-mode #homeDashboard>section:not(.tool-active){display:none!important}
+body.tool-mode #homeDashboard>section.tool-active .workspace-back{display:flex!important}
+body.tool-mode main>section#homeDashboard~section{display:none!important}
+@media(max-width:820px){
+ header{position:sticky;top:0;gap:7px;padding:9px 12px!important;margin:0 -13px!important}
+ .portal-nav{display:flex;flex-wrap:nowrap!important;white-space:nowrap;overflow-x:auto;width:100%;padding:2px 0 7px}
+ .portal-nav>a,.menu-group>summary{font-size:12px;padding:9px 11px}
+ .menu-panel{position:fixed;left:12px;right:12px;top:auto;min-width:0;max-height:70vh;overflow:auto}
+ .portal-welcome{gap:18px;margin-top:12px}
+ #homeToolGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+ #homeDashboard{padding-top:8px}
+ #homeDashboard>section[aria-label="Latest WORLDHUB updates"]{padding:16px!important;gap:12px!important}
+ #homeDashboard>section[aria-label="Latest WORLDHUB updates"]>div:last-child{width:100%}
+ #homeDashboard>section[aria-label="Latest WORLDHUB updates"] .btn{flex:1 1 calc(50% - 8px);text-align:center;white-space:normal}
+ .portal-welcome{padding:22px 18px;margin:10px 0 14px;border-radius:17px}
+ .portal-welcome h1{font-size:34px;line-height:1.08}
+ .portal-search{display:grid;grid-template-columns:1fr}
+ .portal-search .btn{width:100%}
+ #homeToolGrid{grid-template-columns:1fr;gap:11px}
+ #homeToolGrid .dashboard-tool{min-height:140px;padding:17px}
+ .workspace-back{top:110px;flex-wrap:wrap}
+ .operations-frame-wrap{height:calc(100dvh - 150px);min-height:560px}
+ .enterprise-controls{display:grid;grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){#homeToolGrid .dashboard-tool{transition:none}}
+</style>
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
