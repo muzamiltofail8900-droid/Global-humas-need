@@ -114,11 +114,39 @@ jobs:
           print(f"PASS: Operations Center has {len(audit.ids)} unique IDs.")
           PY
           node --check /tmp/worldhub-operations.js
+      - name: Validate Privacy Notice HTML
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import sys
+
+          source = Path("privacy.html").read_text(encoding="utf-8")
+          class Audit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+              def handle_starttag(self, tag, attrs):
+                  value = dict(attrs).get("id")
+                  if value:
+                      self.ids.append(value)
+
+          audit = Audit()
+          audit.feed(source)
+          duplicates = sorted({value for value in audit.ids if audit.ids.count(value) > 1})
+          if duplicates:
+              print("Duplicate Privacy Notice IDs:", ", ".join(duplicates))
+              sys.exit(1)
+          print(f"PASS: Privacy Notice HTML parsed; {len(audit.ids)} unique IDs.")
+          PY
+
       - name: Verify required web app files
         run: |
           test -s index.html
+          test -s operations.html
+          test -s privacy.html
           test -s manifest.webmanifest
           test -s sw.js
           test -s icon.svg
           python -m json.tool manifest.webmanifest >/dev/null
-          echo "PASS: required PWA files exist and manifest JSON is valid."
+          echo "PASS: required PWA and privacy files exist; manifest JSON is valid."
