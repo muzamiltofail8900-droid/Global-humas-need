@@ -153,6 +153,16 @@ header{min-height:76px;gap:24px}
 .release-foot{margin:14px 0 0;font-size:10px}
 @media(max-width:760px){.release-grid{grid-template-columns:1fr}.release-panel{padding:16px}.release-item p{min-height:0}}
 
+
+.ci-platform-card{background:#fff;border:1px solid #dce5ef;border-radius:14px;padding:16px;min-width:0}
+.ci-platform-card h4{font-size:16px;margin:7px 0;color:#142238}
+.ci-platform-card p{font-size:13px;line-height:1.55;min-height:58px;color:#53647a}
+.ci-platform-card a{font-size:12px;font-weight:800;color:#315bd6;text-decoration:none}
+#ciPlatformGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin-top:12px}
+#ciBenchmarkDirectory .ci-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr);gap:10px}
+@media(max-width:620px){#ciBenchmarkDirectory .ci-controls{grid-template-columns:1fr}#ciPlatformGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){#ciPlatformGrid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body class="dashboard-mode">
@@ -250,6 +260,20 @@ header{min-height:76px;gap:24px}
   <div class="ci-number"><strong>23</strong><span>platforms benchmarked</span></div>
  </div>
  <div class="ci-stats"><article><strong>23</strong><span>Competitor profiles</span></article><article><strong>8</strong><span>WORLDHUB starter workspaces</span></article><article><strong>4</strong><span>Strategic focus areas</span></article><article><strong>0</strong><span>Unverified competitor scores</span></article></div>
+ <div class="ci-panel" id="ciBenchmarkDirectory">
+  <div class="eyebrow">23-PLATFORM LANDSCAPE · OFFICIAL SOURCES</div><h3>Global competitor benchmark</h3>
+  <p class="suite-muted">Explore the 23 selected platforms by market category and open verified official destinations. This directory is a capability landscape, not a fabricated live market-share or quality ranking.</p>
+  <div class="ci-controls"><input id="ciPlatformSearch" class="field" type="search" placeholder="Find a platform or capability…" aria-label="Search 23 platform benchmark"><select id="ciPlatformCategory" class="field" aria-label="Filter platform category"><option value="all">All platform categories</option></select></div>
+  <p id="ciPlatformCount" class="suite-muted" aria-live="polite">23 platforms</p><div id="ciPlatformGrid" class="ci-grid"></div>
+ </div>
+ <div class="ci-panel"><div class="eyebrow">WORLDHUB · Competitive scorecard</div><h3>Capability targets to close the gap</h3>
+  <div class="ci-gap-grid">
+   <article><strong>Unified workspace</strong><p>One consistent dashboard, shared search, unified navigation and mobile-first access.</p><span class="ci-state inapp">Dashboard foundation present</span></article>
+   <article><strong>Real AI assistance</strong><p>Secure server-side model connection, user-controlled context, usage limits and transparent AI actions.</p><span class="ci-state planned">API integration pending</span></article>
+   <article><strong>Connected business suite</strong><p>Shared customer, finance, inventory, HR and reporting records with role-based permissions.</p><span class="ci-state planned">Integration and testing required</span></article>
+   <article><strong>Trust & resilience</strong><p>Automated tests, accessibility, backups, privacy controls, monitoring and incident response.</p><span class="ci-state planned">Production hardening required</span></article>
+  </div>
+ </div>
  <div class="ci-controls"><input id="ciSearch" class="field" type="search" placeholder="Search competitor, category or capability…" aria-label="Search competitors"><select id="ciCategory" class="field" aria-label="Filter competitor category"><option value="all">All categories</option></select></div>
  <p id="ciCount" class="suite-muted" aria-live="polite">23 competitor profiles</p>
  <div id="ciGrid" class="ci-grid"></div>
@@ -1257,6 +1281,42 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
   count.textContent=(html?root.querySelectorAll(".enterprise-app").length:0)+" applications shown · "+(apps.length+8)+" catalogue entries";
  }
  search.addEventListener("input",render);category.addEventListener("change",render);render();
+})();
+</script>
+
+<script>
+(()=> {
+ const root=document.getElementById("ciPlatformGrid"); if(!root||root.dataset.ready==="1")return; root.dataset.ready="1";
+ const data=[
+ ["Google","Search & AI","Search, maps, productivity, cloud and AI","https://about.google/"],
+ ["Microsoft","Productivity & Cloud","Office, Windows, Azure, identity and AI","https://www.microsoft.com/"],
+ ["Apple","Devices & Ecosystem","Hardware, operating systems and services","https://www.apple.com/"],
+ ["Amazon","Commerce & Cloud","Marketplace, logistics, AWS and AI","https://www.amazon.com/"],
+ ["Meta","Social & AI","Social platforms, messaging and AI research","https://about.meta.com/"],
+ ["OpenAI","AI Platforms","AI models, ChatGPT and developer APIs","https://openai.com/"],
+ ["Salesforce","CRM & Enterprise","CRM, customer data, sales and automation","https://www.salesforce.com/"],
+ ["SAP","ERP & Enterprise","Enterprise resource planning and business data","https://www.sap.com/"],
+ ["Oracle","Database & ERP","Databases, cloud infrastructure and enterprise apps","https://www.oracle.com/"],
+ ["Adobe","Creative & Documents","Creative Cloud, PDF workflows and digital experience","https://www.adobe.com/"],
+ ["Canva","Design & Productivity","Visual design, presentations and collaboration","https://www.canva.com/"],
+ ["Notion","Knowledge & Work","Documents, knowledge bases and project workspaces","https://www.notion.com/"],
+ ["Atlassian","Developer & Team Work","Jira, Confluence and software delivery workflows","https://www.atlassian.com/"],
+ ["Shopify","Commerce","Online stores, payments and merchant operations","https://www.shopify.com/"],
+ ["Stripe","Payments","Payment infrastructure and financial services APIs","https://stripe.com/"],
+ ["PayPal","Payments","Digital payments and merchant checkout","https://www.paypal.com/"],
+ ["Zoom","Communication","Video meetings, phone and collaboration","https://zoom.us/"],
+ ["Slack","Communication","Business messaging and workflow integrations","https://slack.com/"],
+ ["Dropbox","Cloud Storage","File storage, sharing and collaboration","https://www.dropbox.com/"],
+ ["Amazon Web Services","Cloud Infrastructure","Compute, storage, databases and cloud services","https://aws.amazon.com/"],
+ ["IBM","Enterprise & AI","Hybrid cloud, AI and enterprise technology","https://www.ibm.com/"],
+ ["HubSpot","CRM & Marketing","CRM, marketing, sales and customer service","https://www.hubspot.com/"],
+ ["monday.com","Work Management","Project, portfolio and workflow management","https://monday.com/"]
+ ];
+ const search=document.getElementById("ciPlatformSearch"),select=document.getElementById("ciPlatformCategory"),count=document.getElementById("ciPlatformCount");
+ [...new Set(data.map(x=>x[1]))].sort().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;select.append(o)});
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function render(){const q=search.value.trim().toLowerCase(),cat=select.value;const rows=data.filter(x=>(cat==="all"||x[1]===cat)&&x.join(" ").toLowerCase().includes(q));root.innerHTML=rows.map(x=>'<article class="ci-platform-card"><div class="eyebrow">'+esc(x[1])+'</div><h4>'+esc(x[0])+'</h4><p>'+esc(x[2])+'</p><a href="'+esc(x[3])+'" target="_blank" rel="noopener noreferrer">Official platform ↗</a></article>').join("")||'<p class="suite-muted">No platforms match this search.</p>';count.textContent=rows.length+' of 23 platforms shown';}
+ search.addEventListener("input",render);select.addEventListener("change",render);render();
 })();
 </script>
 </body>
