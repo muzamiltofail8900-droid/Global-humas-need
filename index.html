@@ -317,6 +317,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(max-width:540px){.wrap{width:calc(100% - 26px)}header{margin:0 -13px;padding:10px 13px}.hero{padding-top:34px}h1{font-size:43px}.portal-welcome{padding:23px 18px;border-radius:17px}.portal-welcome h1{font-size:34px}.panel,.hero-card{padding:18px}.tile{padding:19px}.grid{gap:12px}section{padding:29px 0 34px}}
 </style>
 
+<style id="worldhub-professional-tools">
+#professionalTools .suite-card{box-shadow:0 10px 28px rgba(20,42,70,.055);border-radius:18px}
+#professionalTools .suite-card h3{font-size:19px;letter-spacing:-.025em}
+#professionalTools .formgrid{gap:11px}
+#professionalTools .records .record{align-items:flex-start}
+#professionalTools .record button{border:1px solid #d6e0eb;background:#fff;color:#36516d;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:750}
+#professionalTools .record button:hover{border-color:#087e8b;color:#087e8b}
+#professionalTools .pt-done{text-decoration:line-through;color:#8391a4}
+#ptInvoicePreview{background:#fff;border:1px solid #dce4ef;color:#182940;padding:20px;border-radius:14px;overflow:auto}
+#ptInvoicePreview table{width:100%;border-collapse:collapse;margin:16px 0}
+#ptInvoicePreview th,#ptInvoicePreview td{padding:9px;border-bottom:1px solid #e5ebf3;text-align:left}
+#ptInvoicePreview .pt-total{text-align:right;font-size:19px;font-weight:850;color:#087e8b}
+@media print{body *{visibility:hidden!important}#ptInvoicePreview,#ptInvoicePreview *{visibility:visible!important}#ptInvoicePreview{position:absolute;inset:0;width:100%;border:0}}
+</style>
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
@@ -1646,5 +1660,61 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
 })();
 </script>
 
+<script id="worldhub-professional-tools-js">
+(()=> {
+ const $=id=>document.getElementById(id);
+ const safe=window.escapeHTML||((v)=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])));
+ const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem("wh_pt_"+key)||"null");return v??fallback}catch{return fallback}};
+ const write=(key,value)=>{try{localStorage.setItem("wh_pt_"+key,JSON.stringify(value));return true}catch{return false}};
+ const money=n=>Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+ let tasks=read("tasks",[]),notes=read("notes",[]);
+ const renderTasks=()=>{
+  const root=$("ptTaskList");if(!root)return;
+  root.innerHTML=tasks.length?tasks.map((t,i)=>'<div class="record"><span><strong class="'+(t.done?"pt-done":"")+'">'+safe(t.text)+'</strong><small style="display:block;color:#718096">'+safe(t.priority)+' priority · '+(t.done?"Completed":"Open")+'</small></span><span style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" data-task-done="'+i+'">'+(t.done?"Undo":"Done")+'</button><button type="button" data-task-delete="'+i+'">Delete</button></span></div>').join(""):'<div class="empty">No tasks yet. Add your first task above.</div>';
+ };
+ $("ptAddTask")?.addEventListener("click",()=>{
+  const input=$("ptTaskInput"),text=input.value.trim();if(!text){$("ptTaskStatus").textContent="Enter a task first.";return}
+  tasks.unshift({text,priority:$("ptTaskPriority").value,done:false,created:new Date().toISOString()});
+  if(!write("tasks",tasks)){tasks.shift();$("ptTaskStatus").textContent="Browser storage is full; task was not saved.";return}
+  input.value="";$("ptTaskStatus").textContent="Task saved on this device.";renderTasks();
+ });
+ $("ptTaskList")?.addEventListener("click",e=>{
+  const done=e.target.closest("[data-task-done]"),del=e.target.closest("[data-task-delete]");
+  if(done){const i=Number(done.dataset.taskDone);tasks[i].done=!tasks[i].done}
+  if(del)tasks.splice(Number(del.dataset.taskDelete),1);
+  if((done||del)&&write("tasks",tasks)){renderTasks();$("ptTaskStatus").textContent="Task list updated."}
+ });
+ const renderNotes=()=>{
+  const root=$("ptSavedNotes");if(!root)return;
+  root.innerHTML=notes.length?notes.map((n,i)=>'<div class="record"><span><strong>'+safe(n.title||"Untitled note")+'</strong><small style="display:block;color:#718096">'+new Date(n.updated).toLocaleString()+'</small></span><span style="display:flex;gap:5px"><button type="button" data-note-open="'+i+'">Open</button><button type="button" data-note-delete="'+i+'">Delete</button></span></div>').join(""):'<div class="empty">No saved notes yet.</div>';
+ };
+ $("ptSaveNote")?.addEventListener("click",()=>{
+  const title=$("ptNoteTitle").value.trim()||"Untitled note",body=$("ptNoteBody").value;
+  if(!body.trim()){$("ptNoteStatus").textContent="Write a note before saving.";return}
+  notes.unshift({title,body,updated:new Date().toISOString()});
+  if(!write("notes",notes)){notes.shift();$("ptNoteStatus").textContent="Storage is full; note was not saved.";return}
+  $("ptNoteStatus").textContent="Note saved on this device.";renderNotes();
+ });
+ $("ptSavedNotes")?.addEventListener("click",e=>{
+  const open=e.target.closest("[data-note-open]"),del=e.target.closest("[data-note-delete]");
+  if(open){const n=notes[Number(open.dataset.noteOpen)];$("ptNoteTitle").value=n.title;$("ptNoteBody").value=n.body;$("ptNoteStatus").textContent="Note opened for editing. Save to create an updated copy."}
+  if(del){notes.splice(Number(del.dataset.noteDelete),1);if(write("notes",notes)){renderNotes();$("ptNoteStatus").textContent="Note deleted from this device."}}
+ });
+ $("ptExportNote")?.addEventListener("click",()=>{
+  const content=($("ptNoteTitle").value.trim()||"WORLDHUB Note")+"\n\n"+$("ptNoteBody").value;
+  const blob=new Blob([content],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="worldhub-note.txt";a.click();URL.revokeObjectURL(url);
+ });
+ $("ptBuildInvoice")?.addEventListener("click",()=>{
+  const business=$("ptBusiness").value.trim(),client=$("ptClient").value.trim(),item=$("ptItem").value.trim(),qty=Number($("ptQty").value),price=Number($("ptPrice").value),tax=Number($("ptTax").value||0);
+  if(!business||!client||!item||!Number.isFinite(qty)||qty<=0||!Number.isFinite(price)||price<0||!Number.isFinite(tax)||tax<0||tax>100){$("ptInvoicePreview").textContent="Please enter a sender, customer, item, valid quantity, price and tax rate (0–100%).";$("ptPrintInvoice").disabled=true;return}
+  const subtotal=qty*price,total=subtotal*(1+tax/100),date=$("ptInvoiceDate").value||new Date().toISOString().slice(0,10),no=$("ptInvoiceNo").value.trim()||"Draft";
+  $("ptInvoicePreview").innerHTML='<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><div style="font-size:11px;letter-spacing:.12em;color:#087e8b;font-weight:900">WORLDHUB · INVOICE</div><h2 style="margin:8px 0">'+safe(business)+'</h2><p>Bill to: <strong>'+safe(client)+'</strong></p></div><div><strong>Invoice '+safe(no)+'</strong><p>Date: '+safe(date)+'</p></div></div><table><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody><tr><td>'+safe(item)+'</td><td>'+money(qty)+'</td><td>'+money(price)+'</td><td>'+money(subtotal)+'</td></tr></tbody></table><p style="text-align:right">Subtotal: '+money(subtotal)+'<br>Tax ('+money(tax)+'%): '+money(subtotal*tax/100)+'</p><p class="pt-total">Total: '+money(total)+'</p><p style="font-size:11px;color:#718096">Draft invoice generated locally by WORLDHUB. Verify tax and legal requirements before use.</p>';
+  $("ptPrintInvoice").disabled=false;
+ });
+ $("ptPrintInvoice")?.addEventListener("click",()=>window.print());
+ renderTasks();renderNotes();
+})();
+</script>
 </body>
 </html>
