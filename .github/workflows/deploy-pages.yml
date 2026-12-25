@@ -11,6 +11,7 @@ on:
       - "manifest.webmanifest"
       - "sw.js"
       - "icon.svg"
+      - "privacy.html"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
