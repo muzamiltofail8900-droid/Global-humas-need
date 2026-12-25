@@ -340,7 +340,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <a class="nav-home" href="./">Home</a><a class="nav-home" href="#" data-open-tool="globalSoftwareCenter">Software Center</a><a class="nav-home" href="./enterprise.html">Enterprise OS ↗</a>
 <details class="menu-group"><summary>Business</summary><div class="menu-panel"><a href="#" data-open-tool="operations">Business Operations</a><a href="#" data-open-tool="enterpriseOS">Enterprise OS · 36 Modules</a><a href="#" data-open-tool="workHub">WorkHub · Projects &amp; Team</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="erpWorkspace">ERP Inventory &amp; Sales</a><a href="#" data-open-tool="erpAccounting">General Ledger</a></div></details>
 <details class="menu-group"><summary>Research &amp; Data</summary><div class="menu-panel"><a href="#" data-open-tool="globalData">Global Data Directory</a><a href="#" data-open-tool="worldWebExplorer">WorldWeb Explorer</a><a href="#" data-open-tool="nasaData">NASA Data Hub</a><a href="#" data-open-tool="historicalData">Historical Data Explorer</a></div></details>
-<details class="menu-group"><summary>Tools</summary><div class="menu-panel"><a href="#" data-open-tool="quickTools">Quick Calculator</a><a href="#" data-open-tool="liveDataCenter">Live Data Center</a><a href="#" data-open-tool="currency">Live Currency Converter</a><a href="#" data-open-tool="weather">Live Weather</a><a href="#" data-open-tool="countryExplorer">World Countries</a><a href="#" data-open-tool="crypto">Digital Asset Tracker</a><a href="#" data-open-tool="worldClock">World Clock</a><a href="#" data-open-tool="unitConverter">Unit Converter</a><a href="#" data-open-tool="worldWebExplorer">World Web Explorer</a><a href="#" data-open-tool="suiteHub">Unified Work Suites</a><a href="#" data-open-tool="globalSoftwareCenter">Global Software Center · 79 apps</a><a href="#" data-open-tool="competitorIntel">Competitor Intelligence · 23 platforms</a><a href="#" data-open-tool="professionalTools">Professional Tools · Invoices &amp; Tasks</a><a href="#" data-open-tool="aiAssistant">ChatGPT AI Assistant</a><a href="#" data-open-tool="explore">Explore Categories</a></div></details>
+<details class="menu-group"><summary>Tools</summary><div class="menu-panel"><a href="#" data-open-tool="quickTools">Quick Calculator</a><a href="#" data-open-tool="liveDataCenter">Live Data Center</a><a href="#" data-open-tool="countryExplorer">World Countries</a><a href="#" data-open-tool="crypto">Digital Asset Tracker</a><a href="#" data-open-tool="unitConverter">Unit Converter</a><a href="#" data-open-tool="worldWebExplorer">World Web Explorer</a><a href="#" data-open-tool="suiteHub">Unified Work Suites</a><a href="#" data-open-tool="globalSoftwareCenter">Global Software Center · 79 apps</a><a href="#" data-open-tool="competitorIntel">Competitor Intelligence · 23 platforms</a><a href="#" data-open-tool="professionalTools">Professional Tools · Invoices &amp; Tasks</a><a href="#" data-open-tool="aiAssistant">ChatGPT AI Assistant</a><a href="#" data-open-tool="explore">Explore Categories</a></div></details>
 <details class="menu-group"><summary>My Workspace</summary><div class="menu-panel"><a href="#" data-open-tool="workspace">Personal Workspace</a><a href="#" data-open-tool="cloud">Cloud Workspace</a><a href="#" data-open-tool="messaging">Messages</a><a href="#" data-open-tool="account">Account &amp; Security</a><a id="adminMenuLink" href="#" data-open-tool="adminPanel" hidden>Admin Moderation</a></div></details>
 </nav>
 </header>
@@ -454,11 +454,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <button class="tile dashboard-tool" type="button" data-open-tool="workspace"><span class="emoji">🗂️</span><h3>Personal Workspace</h3><p>Local business notes, drafts and contacts.</p></button>
 
   <button class="tile dashboard-tool" type="button" data-open-tool="liveDataCenter"><span class="emoji">🌐</span><h3>Live Data Center</h3><p>Check connected public feeds and refresh live data modules together.</p></button>
-  <button class="tile dashboard-tool" type="button" data-open-tool="currency"><span class="emoji">💱</span><h3>Live Currency Converter</h3><p>Latest available exchange rates with automatic refresh.</p></button>
-  <button class="tile dashboard-tool" type="button" data-open-tool="weather"><span class="emoji">🌦️</span><h3>Live Weather</h3><p>Current conditions and forecast data by city.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="countryExplorer"><span class="emoji">🗺️</span><h3>World Countries</h3><p>Search country profiles, capitals and population.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="crypto"><span class="emoji">₿</span><h3>Digital Asset Tracker</h3><p>Public market prices; informational only.</p></button>
-  <button class="tile dashboard-tool" type="button" data-open-tool="worldClock"><span class="emoji">🕒</span><h3>World Clock</h3><p>Live clocks for major cities and time zones.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="unitConverter"><span class="emoji">📐</span><h3>Unit Converter</h3><p>Convert common length, weight, temperature and volume units.</p></button>
  </div>
 </section>
@@ -761,17 +758,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </section>
 <section id="about"><div class="notice"><strong>Current project status:</strong> WORLDHUB includes a PWA interface, Supabase account and cloud listing features, plus a database-backed directory of 65 official global and NASA data sources with source/API links. External providers host their own datasets; WORLDHUB indexes trusted portals rather than copying every global dataset. Business notes and contact notes remain on this device. Messaging, admin moderation, payment collection, subscriptions and payouts are not connected.</div></section>
 
-<section id="currencyWorkspace" class="live-workspace">
- <div class="head"><div><div class="eyebrow">Live market data · Frankfurter</div><h2>Currency Converter</h2><p>Indicative reference exchange rates from the latest available European Central Bank data. Not a bank quote.</p></div></div>
- <div class="panel">
-  <div class="formgrid"><input class="field" id="fxAmount" type="number" min="0" step="any" value="1" aria-label="Amount"><select class="field" id="fxFrom"><option>USD</option><option>PKR</option><option>EUR</option><option>GBP</option><option>SGD</option><option>AED</option><option>INR</option><option>JPY</option><option>CAD</option><option>AUD</option></select><select class="field" id="fxTo"><option>PKR</option><option>USD</option><option>EUR</option><option>GBP</option><option>SGD</option><option>AED</option><option>INR</option><option>JPY</option><option>CAD</option><option>AUD</option></select></div>
-  <button class="btn small" id="fxConvert" type="button">Convert now</button><div class="calcresult" id="fxResult" aria-live="polite">Loading latest exchange rate…</div><p class="status" id="fxStatus" aria-live="polite"></p><p class="suite-muted">Auto-refreshes every 5 minutes while WORLDHUB is open. Actual bank/card rates and fees may differ.</p>
- </div>
-</section>
-<section id="weatherWorkspace" class="live-workspace">
- <div class="head"><div><div class="eyebrow">Live weather · Open-Meteo</div><h2>Weather Explorer</h2><p>Current conditions from public weather forecast services. Choose a city to load its latest available data.</p></div></div>
- <div class="panel"><div class="search" style="margin:0;max-width:none"><input class="field" id="weatherCity" value="Singapore" maxlength="80" placeholder="Enter city name" aria-label="City name"><button class="btn" id="weatherLoad" type="button">Get weather</button></div><p class="status" id="weatherStatus" aria-live="polite">Ready to load a city.</p><div class="grid" id="weatherCards"></div><p class="suite-muted">Weather values are model-based and can change. Refreshes every 5 minutes after a successful city lookup.</p></div>
-</section>
 <section id="countryWorkspace" class="live-workspace">
  <div class="head"><div><div class="eyebrow">World reference data · REST Countries</div><h2>World Countries Explorer</h2><p>Search country names and explore capitals, regions, population and currencies.</p></div></div>
  <div class="panel"><div class="search" style="margin:0;max-width:none"><input class="field" id="countrySearch" type="search" placeholder="Search country, capital or region…" aria-label="Search countries"><button class="btn secondary" id="countryReload" type="button">Refresh</button></div><p class="status" id="countryStatus" aria-live="polite">Loading country reference data…</p><div class="grid" id="countryCards"></div><p class="suite-muted">Reference information is refreshed every 6 hours while the page remains open. Population values may be estimates and are not live counters.</p></div>
@@ -779,10 +765,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <section id="cryptoWorkspace" class="live-workspace">
  <div class="head"><div><div class="eyebrow">Public market feed · CoinGecko</div><h2>Digital Asset Price Tracker</h2><p>Informational market prices only. This module does not trade, hold assets or provide investment recommendations.</p></div></div>
  <div class="panel"><div class="formgrid"><select class="field" id="cryptoCurrency"><option value="usd">USD</option><option value="eur">EUR</option><option value="pkr">PKR</option><option value="sgd">SGD</option></select><select class="field" id="cryptoAssets"><option value="bitcoin,ethereum,solana">Bitcoin · Ethereum · Solana</option><option value="bitcoin,ethereum">Bitcoin · Ethereum</option></select></div><button class="btn small" id="cryptoRefresh" type="button">Refresh prices</button><p class="status" id="cryptoStatus" aria-live="polite">Loading public market prices…</p><div class="grid" id="cryptoCards"></div><p class="suite-muted">Prices can be delayed, volatile or temporarily unavailable. Verify independently before making financial decisions.</p></div>
-</section>
-<section id="clockWorkspace" class="live-workspace">
- <div class="head"><div><div class="eyebrow">Live local time</div><h2>World Clock</h2><p>Live clocks update every second on this device.</p></div></div>
- <div class="grid" id="clockCards"></div>
 </section>
 <section id="unitWorkspace" class="live-workspace">
  <div class="head"><div><div class="eyebrow">Everyday utilities</div><h2>Unit Converter</h2><p>Instant conversions calculated locally in your browser.</p></div></div>
@@ -807,13 +789,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div><strong>Connection monitor</strong><p class="suite-muted" style="margin:4px 0">Feed status updates from each module. Data availability and update frequency depend on the provider.</p></div><button class="btn" id="liveRefreshAll" type="button">Refresh all feeds</button></div>
   <p class="status" id="liveCenterStatus" aria-live="polite">Checking connected public data sources…</p>
   <div class="grid" id="liveConnectionCards">
-   <article class="tile"><div class="eyebrow">Frankfurter · ECB reference rates</div><h3>Currency rates</h3><p id="liveCurrencyState">Waiting for first response…</p></article>
-   <article class="tile"><div class="eyebrow">Open-Meteo</div><h3>Weather &amp; forecast</h3><p id="liveWeatherState">Waiting for first response…</p></article>
    <article class="tile"><div class="eyebrow">CoinGecko</div><h3>Digital asset markets</h3><p id="liveCryptoState">Waiting for first response…</p></article>
    <article class="tile"><div class="eyebrow">REST Countries</div><h3>Country directory</h3><p id="liveCountryState">Waiting for first response…</p></article>
    <article class="tile"><div class="eyebrow">NASA Open APIs</div><h3>Space &amp; astronomy</h3><p id="liveNasaState">Waiting for first response…</p></article>
    <article class="tile"><div class="eyebrow">World Bank API</div><h3>Global indicators</h3><p id="liveBankState">Waiting for first response…</p></article>
-   <article class="tile"><div class="eyebrow">Device time-zone database</div><h3>World clocks</h3><p id="liveClockState">Updates continuously on this device.</p></article>
   </div>
   <div class="notice" style="margin-top:14px"><strong>Important:</strong> These are public informational feeds, not a universal real-time feed. Currency and economic indicators may be published with a delay; market and weather providers can rate-limit or temporarily fail. WORLDHUB does not currently connect private bank accounts, paid market terminals, private company systems, or every external platform. No provider API keys are exposed in this page.</div>
  </div>
@@ -821,9 +800,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <script id="worldhub-live-center-js">
 (()=>{
  const $=id=>document.getElementById(id);
- const sources=[["liveCurrencyState","fxStatus"],["liveWeatherState","weatherStatus"],["liveCryptoState","cryptoStatus"],["liveCountryState","countryStatus"],["liveNasaState","nasaLiveStatus"],["liveBankState","globalLiveStatus"]];
+ const sources=[["liveCryptoState","cryptoStatus"],["liveCountryState","countryStatus"],["liveNasaState","nasaLiveStatus"],["liveBankState","globalLiveStatus"]];
  function sync(){let good=0,waiting=0;for(const [target,source] of sources){const node=$(target),status=$(source);if(!node||!status)continue;const value=status.textContent.trim()||"Waiting for first response…";node.textContent=value;const low=value.toLowerCase();if(/unavailable|failed|error|temporarily/.test(low)){node.style.color="#b45309"}else if(/loaded|refreshed|updated|records|rate|weather|fetching|loading|finding/.test(low)){node.style.color="#087e8b";if(/loaded|refreshed|updated/.test(low))good++;else waiting++}else waiting++;}
- const clock=$("liveClockState");if(clock)clock.textContent="Running · local device time zones · refreshed every second";
  const total=sources.length,center=$("liveCenterStatus");if(center)center.textContent=good+" feeds reporting recent data · "+waiting+" loading or awaiting a refresh · "+(total-good-waiting)+" unavailable or not yet checked. Last monitor check: "+new Date().toLocaleTimeString();}
  $("liveRefreshAll")?.addEventListener("click",async()=>{const b=$("liveRefreshAll"),status=$("liveCenterStatus");b.disabled=true;b.textContent="Refreshing…";if(status)status.textContent="Requesting updates from connected public providers…";try{await window.WH_LIVE_REFRESH?.refreshAll?.();if(typeof window.WH_LIVE_REFRESH_NASA?.nasa==="function")await window.WH_LIVE_REFRESH_NASA.nasa();if(typeof window.WH_LIVE_REFRESH_NASA?.worldBank==="function")await window.WH_LIVE_REFRESH_NASA.worldBank();}finally{b.disabled=false;b.textContent="Refresh all feeds";sync();}});
  setInterval(sync,2000);setTimeout(sync,1200);
@@ -842,11 +820,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   professionalTools:{section:"professionalTools",title:"Professional Tools"},
   quickTools:{section:"quickTools",title:"Quick Calculator"},
   liveDataCenter:{section:"liveDataCenter",title:"WORLDHUB Live Data Center"},
-  currency:{section:"currencyWorkspace",title:"Live Currency Converter"},
-  weather:{section:"weatherWorkspace",title:"Live Weather"},
   countryExplorer:{section:"countryWorkspace",title:"World Countries Explorer"},
   crypto:{section:"cryptoWorkspace",title:"Digital Asset Tracker"},
-  worldClock:{section:"clockWorkspace",title:"World Clock"},
   unitConverter:{section:"unitWorkspace",title:"Unit Converter"},
   operations:{section:"operationsWorkspace",title:"Business Operations"},
   workHub:{section:"workHubWorkspace",title:"WorkHub · Productivity & Collaboration"},
@@ -1404,34 +1379,6 @@ $("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;inst
  const $=id=>document.getElementById(id);
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const money=(v,c)=>Number(v).toLocaleString(undefined,{maximumFractionDigits:6})+" "+String(c).toUpperCase();
- async function fxLoad(){
-  const from=$("fxFrom").value,to=$("fxTo").value,amount=Number($("fxAmount").value);
-  $("fxStatus").textContent="Fetching latest reference rate…";
-  try{
-   if(!Number.isFinite(amount)||amount<0)throw new Error("Enter a valid non-negative amount.");
-   let rate=1,date="same currency";
-   if(from!==to){const r=await fetch("https://api.frankfurter.app/latest?from="+encodeURIComponent(from)+"&to="+encodeURIComponent(to));if(!r.ok)throw new Error("Rate service returned HTTP "+r.status);const d=await r.json();rate=Number(d.rates?.[to]);date=d.date;if(!Number.isFinite(rate))throw new Error("Rate not available for this currency pair.")}
-   $("fxResult").textContent=money(amount*rate,to)+"  ·  Rate: "+rate.toLocaleString(undefined,{maximumFractionDigits:6});
-   $("fxStatus").textContent="Latest published reference rate · "+date+" · refreshed "+new Date().toLocaleTimeString();
-  }catch(e){$("fxStatus").textContent="Currency feed unavailable: "+e.message}
- }
- $("fxConvert").addEventListener("click",fxLoad);["fxAmount","fxFrom","fxTo"].forEach(id=>$(id).addEventListener("change",fxLoad));
- async function weatherLoad(){
-  const city=$("weatherCity").value.trim();if(!city)return;
-  $("weatherStatus").textContent="Finding city and current conditions…";
-  try{
-   const g=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(city)+"&count=1&language=en&format=json");
-   if(!g.ok)throw new Error("City search returned HTTP "+g.status);
-   const gd=await g.json(),p=gd.results?.[0];if(!p)throw new Error("City not found. Try another spelling.");
-   const u="https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m,weather_code&timezone=auto";
-   const r=await fetch(u);if(!r.ok)throw new Error("Weather service returned HTTP "+r.status);
-   const d=await r.json(),c=d.current;
-   const cards=[["Temperature",c.temperature_2m+" "+d.current_units.temperature_2m],["Feels like",c.apparent_temperature+" "+d.current_units.apparent_temperature],["Humidity",c.relative_humidity_2m+"%"],["Wind",c.wind_speed_10m+" "+d.current_units.wind_speed_10m],["Precipitation",c.precipitation+" "+d.current_units.precipitation]];
-   $("weatherCards").innerHTML=cards.map(x=>'<article class="tile"><div class="suite-muted">'+esc(x[0])+'</div><div class="suite-kpi">'+esc(x[1])+'</div></article>').join("");
-   $("weatherStatus").textContent=p.name+", "+(p.admin1||p.country||"")+(p.country?", "+p.country:"")+" · Updated "+new Date(c.time).toLocaleString();
-  }catch(e){$("weatherStatus").textContent="Weather feed unavailable: "+e.message}
- }
- $("weatherLoad").addEventListener("click",weatherLoad);
  async function countryLoad(){
   $("countryStatus").textContent="Loading world country reference…";
   try{
@@ -1459,10 +1406,6 @@ $("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;inst
   }catch(e){$("cryptoStatus").textContent="Market feed unavailable: "+e.message+" · Try again later."}
  }
  $("cryptoRefresh").addEventListener("click",cryptoLoad);$("cryptoCurrency").addEventListener("change",cryptoLoad);$("cryptoAssets").addEventListener("change",cryptoLoad);
- const zones=[["Singapore","Asia/Singapore"],["Karachi","Asia/Karachi"],["London","Europe/London"],["New York","America/New_York"],["Tokyo","Asia/Tokyo"],["Dubai","Asia/Dubai"]];
- function clockTick(){
-  $("clockCards").innerHTML=zones.map(([city,zone])=>'<article class="tile"><div class="eyebrow">'+esc(city)+'</div><div class="suite-kpi" data-zone="'+esc(zone)+'">'+new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date())+'</div><p>'+new Intl.DateTimeFormat("en",{timeZone:zone,dateStyle:"full"}).format(new Date())+'</p></article>').join("");
- }
  const unitMap={
   length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048,in:.0254},
   mass:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.028349523125},
@@ -1486,10 +1429,9 @@ $("installBtn").addEventListener("click",async()=>{if(!installPrompt)return;inst
  }
  ["unitType","unitValue","unitFrom","unitTo"].forEach(id=>$(id).addEventListener("change",()=>{if(id==="unitType")unitSetup();else unitCalc()}));
  $("unitValue").addEventListener("input",unitCalc);
- unitSetup();fxLoad();countryLoad();cryptoLoad();clockTick();weatherLoad();
- setInterval(clockTick,1000);
- setInterval(fxLoad,300000);setInterval(cryptoLoad,300000);setInterval(()=>{if($("weatherCity").value.trim())weatherLoad()},300000);setInterval(countryLoad,21600000);
- window.WH_LIVE_REFRESH={currency:fxLoad,weather:weatherLoad,countries:countryLoad,crypto:cryptoLoad,clock:clockTick,refreshAll:async()=>{await Promise.allSettled([fxLoad(),weatherLoad(),countryLoad(),cryptoLoad()]);clockTick();}};
+ unitSetup();countryLoad();cryptoLoad();
+ setInterval(cryptoLoad,300000);setInterval(countryLoad,21600000);
+ window.WH_LIVE_REFRESH={countries:countryLoad,crypto:cryptoLoad,refreshAll:async()=>{await Promise.allSettled([countryLoad(),cryptoLoad()]);}};
 })();
 </script>
 <script>
