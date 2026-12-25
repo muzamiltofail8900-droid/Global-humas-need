@@ -43,7 +43,7 @@ jobs:
                   raise SystemExit("Embedded website is stale or missing: "+marker)
           print("PASS: current dashboard is embedded in deployment source.")
           PY
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@db40df660d57006daca82304fe4ca02b38d35246 # pinned commit
         with:
           version: latest
       - name: Deploy Supabase website
