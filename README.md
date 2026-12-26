@@ -4,6 +4,12 @@
 
 # WORLDHUB
 
+## Professional integration review
+- Six-track review: [docs/INTEGRATION-REVIEW.md](docs/INTEGRATION-REVIEW.md).
+- Homepage SEO now includes canonical, Open Graph, Twitter and JSON-LD metadata.
+- Public crawler discovery files: `sitemap.xml` and `robots.txt`.
+- Partner and SEO assets are included in the multi-host build and route smoke-test configuration.
+
 WORLDHUB is an early-stage web/PWA platform for exploring business, learning, careers, travel, technology and community categories.
 
 ## Live website
