@@ -2056,10 +2056,10 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
  const blockedHosts=["gemini.google.com","chatgpt.com","claude.ai","copilot.microsoft.com","perplexity.ai"];
  function isBlockedHost(u){return blockedHosts.some(host=>u.hostname===host||u.hostname.endsWith("."+host))}
  function renderBlocked(u){
-  frame.style.display="none";blocked.hidden=false;blocked.style.display="flex";
+  frame.src="about:blank";frame.style.display="none";blocked.hidden=false;blocked.style.display="flex";
   document.getElementById("whViewerBlockedTitle").textContent="This provider needs direct browser access";
   document.getElementById("whViewerBlockedText").textContent=u.hostname+" does not permit embedded viewing inside WORLDHUB. For secure sign-in and full compatibility, continue to the provider's official website in this same browser tab. Use your browser Back button to return to WORLDHUB.";
-  status.textContent="Provider requires direct access";
+  status.textContent="Embedded viewing blocked · same-tab access available";
  }
  frame.addEventListener("load",()=>{if(current&&status)status.textContent="Provider response received · if blank, use Open in this tab";clearTimeout(loadTimer);loadTimer=setTimeout(()=>{if(current&&shell.classList.contains("is-open")&&status)status.textContent="If the page is blank or blocked, use Open in this tab";},5000);});
  const safeUrl=value=>{try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u:null}catch{return null}};
