@@ -341,6 +341,28 @@ body.dashboard-mode #whHomeLauncher{display:block!important;visibility:visible!i
 #whHomeLauncher .wh-search-results{max-width:850px;margin:18px auto;max-height:58vh;overflow:auto}
 body.tool-mode main>#homeDashboard{display:none!important}
 </style>
+
+<style id="worldhub-navigation-premium-v3">
+.worldhub-topbar{gap:20px!important;padding:13px 22px!important;min-height:82px!important}
+.worldhub-topbar .brand{font-size:21px!important;letter-spacing:-.045em!important}
+.worldhub-topbar .brand .mark{width:42px!important;height:42px!important;border-radius:13px!important;font-size:21px!important}
+.worldhub-main-nav{gap:6px!important;flex-wrap:nowrap!important}
+.worldhub-main-nav>a,.worldhub-main-nav>.menu-group>summary{min-height:42px;padding:11px 13px!important;border:1px solid transparent!important;border-radius:12px!important;font-size:13px!important;font-weight:750!important;letter-spacing:.005em;transition:background .18s,border-color .18s,transform .18s!important}
+.worldhub-main-nav>a:hover,.worldhub-main-nav>.menu-group>summary:hover,.worldhub-main-nav>.menu-group[open]>summary{background:linear-gradient(135deg,#eaf7f6,#eef2ff)!important;border-color:#d5e8ea!important;color:#087e8b!important}
+.worldhub-main-nav .menu-group[open]>summary{box-shadow:0 5px 14px #10263c0d}
+.worldhub-main-nav .menu-panel{top:calc(100% + 9px)!important;min-width:255px!important;padding:9px!important;border:1px solid #dce6ef!important;border-radius:16px!important;box-shadow:0 22px 54px #12243a24!important}
+.worldhub-main-nav .menu-panel a{min-height:42px;padding:11px 12px!important;border-radius:10px!important;font-size:13px!important;line-height:1.35}
+.worldhub-main-nav .menu-panel a:hover{transform:translateX(2px);background:#edf7f6!important}
+.worldhub-main-nav .worldhub-signin{min-height:42px;padding:11px 17px!important;border:0!important;border-radius:12px!important;font-size:13px!important;font-weight:850!important}
+.worldhub-nav-history{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;margin-left:3px;padding:4px;border:1px solid #e0e8f0;border-radius:13px;background:#f7f9fc}
+.worldhub-nav-history button{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:9px;background:#fff;color:#29445f;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 1px 3px #10263c0c}
+.worldhub-nav-history button:hover:not(:disabled){background:#eaf5f5;color:#087e8b}
+.worldhub-nav-history button:disabled{opacity:.35;cursor:not-allowed}
+.worldhub-main-nav .menu-group>summary:focus-visible,.worldhub-nav-history button:focus-visible{outline:3px solid #087e8b66;outline-offset:2px}
+@media(max-width:1100px){.worldhub-topbar{align-items:stretch!important;gap:9px!important}.worldhub-main-nav{width:100%;flex-wrap:nowrap!important;overflow-x:auto!important;padding:3px 1px 9px!important;scrollbar-width:thin}.worldhub-main-nav>a,.worldhub-main-nav>.menu-group>summary{font-size:12px!important;padding:10px 11px!important}.worldhub-nav-history{position:sticky;right:0;background:#f7f9fc}}
+@media(max-width:820px){.worldhub-topbar{padding:10px 12px!important}.worldhub-topbar .brand{font-size:19px!important}.worldhub-main-nav .menu-panel{top:112px!important;left:10px!important;right:10px!important;max-height:65vh!important;overflow:auto!important}.worldhub-nav-history{margin-left:2px}}
+@media(max-width:440px){.worldhub-main-nav>a,.worldhub-main-nav>.menu-group>summary{font-size:11px!important;padding:9px 10px!important}.worldhub-main-nav .menu-panel{top:105px!important}}
+</style>
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
@@ -2315,5 +2337,51 @@ list.addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!
 </script>
 
 <script src="./reliability.js" defer></script>
+
+<script id="worldhub-navigation-behaviour-v3">
+(()=> {
+ const nav=document.querySelector(".worldhub-main-nav");
+ if(!nav)return;
+ const groups=[...nav.querySelectorAll("details.menu-group")];
+ // Menus behave like one organised accordion: opening one closes every other menu.
+ groups.forEach(group=>group.addEventListener("toggle",()=>{
+   if(group.open)groups.forEach(other=>{if(other!==group)other.open=false});
+ }));
+ // Any click outside a dropdown dismisses all open menus.
+ document.addEventListener("click",event=>{
+   if(!event.target.closest(".worldhub-main-nav .menu-group"))groups.forEach(group=>group.open=false);
+ },true);
+ // Home always returns to the dashboard and dismisses any open menu.
+ nav.querySelectorAll('a.nav-home[href="./"]').forEach(link=>link.addEventListener("click",event=>{
+   event.preventDefault();groups.forEach(group=>group.open=false);
+   if(document.body.classList.contains("tool-mode"))history.back();
+   else {document.body.classList.add("dashboard-mode");window.scrollTo({top:0,behavior:"smooth"});}
+ }));
+ // Add persistent Back / Forward controls; browser history remains the source of truth.
+ if(!nav.querySelector(".worldhub-nav-history")){
+   const controls=document.createElement("div");
+   controls.className="worldhub-nav-history";
+   controls.setAttribute("role","group");controls.setAttribute("aria-label","Page navigation");
+   controls.innerHTML='<button type="button" data-wh-history-back aria-label="Go back" title="Back">←</button><button type="button" data-wh-history-forward aria-label="Go forward" title="Forward">→</button>';
+   nav.append(controls);
+   controls.querySelector("[data-wh-history-back]").addEventListener("click",()=>{
+     if(history.state?.worldhub==="tool")history.back();
+     else if(document.body.classList.contains("tool-mode"))history.back();
+     else if(history.length>1)history.back();
+   });
+   controls.querySelector("[data-wh-history-forward]").addEventListener("click",()=>history.forward());
+ }
+ const refresh=()=>{
+   const back=nav.querySelector("[data-wh-history-back]"),forward=nav.querySelector("[data-wh-history-forward]");
+   if(back)back.disabled=history.length<=1;
+   if(forward)forward.disabled=!document.body.classList.contains("tool-mode") && !history.state?.worldhub;
+ };
+ window.addEventListener("popstate",refresh);
+ document.addEventListener("click",event=>{
+   if(event.target.closest("[data-open-tool]")||event.target.closest("[data-dashboard-back]"))setTimeout(refresh,30);
+ });
+ refresh();
+})();
+</script>
 </body>
 </html>
