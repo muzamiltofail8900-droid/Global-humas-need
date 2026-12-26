@@ -418,12 +418,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  <section id="worldhub-module-catalog" aria-labelledby="worldhub-module-heading" style="margin:18px 0 24px;padding:22px;border:1px solid #dce5ef;border-radius:20px;background:linear-gradient(145deg,#ffffff,#f4f8fc);box-shadow:0 12px 32px rgba(25,55,90,.055)">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px">
    <div><div class="eyebrow">WORLDHUB · COMPLETE DISPLAY DIRECTORY</div><h2 id="worldhub-module-heading" style="margin:6px 0;font-size:clamp(22px,3vw,30px);color:#142238">Explore every workspace</h2><p style="margin:0;color:#62738b;font-size:13px">All major WORLDHUB modules are visible here. Select any tile to open its dedicated screen.</p></div>
-   <span style="padding:7px 11px;border-radius:999px;background:#e7f5f3;border:1px solid #b9ddd8;color:#087e8b;font-size:11px;font-weight:850">23 WORKSPACES</span>
+   <span style="padding:7px 11px;border-radius:999px;background:#e7f5f3;border:1px solid #b9ddd8;color:#087e8b;font-size:11px;font-weight:850">24 WORKSPACES</span>
   </div>
   <label for="worldhub-module-search" style="display:block;font-size:12px;font-weight:800;color:#52647c;margin-bottom:7px">Find a workspace</label>
   <input id="worldhub-module-search" class="field" type="search" placeholder="Search ERP, AI, reports, research, community…" style="max-width:520px;margin-bottom:15px">
   <div id="worldhub-module-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px">
    <button type="button" data-open-tool="globalSoftwareCenter" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🌐</span><strong style="display:block;margin:7px 0 3px">Global Software Center</strong><small style="color:#62738b">Software directory &amp; services</small></button>
+   <button type="button" data-open-tool="shoppingMarketplace" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🛍️</span><strong style="display:block;margin:7px 0 3px">WORLDHUB Shopping</strong><small style="color:#62738b">Compare global stores beyond Amazon</small></button>
    <button type="button" data-open-tool="enterpriseOS" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🏢</span><strong style="display:block;margin:7px 0 3px">Enterprise OS</strong><small style="color:#62738b">Business management suite</small></button>
    <button type="button" data-open-tool="operations" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">⚙️</span><strong style="display:block;margin:7px 0 3px">Business Operations</strong><small style="color:#62738b">Operational workspaces</small></button>
    <button type="button" data-open-tool="erpWorkspace" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">📦</span><strong style="display:block;margin:7px 0 3px">ERP Inventory &amp; Sales</strong><small style="color:#62738b">Stock and order registers</small></button>
@@ -530,6 +531,52 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <button class="tile dashboard-tool" type="button" data-open-tool="unitConverter"><span class="emoji">📐</span><h3>Unit Converter</h3><p>Convert common length, weight, temperature and volume units.</p></button>
  </div>
 </section>
+
+<section id="shoppingMarketplace" aria-label="WORLDHUB Shopping Marketplace" style="padding:24px 0 42px">
+ <div class="panel" style="padding:clamp(18px,3vw,30px)">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+   <div><div class="eyebrow">WORLDHUB · GLOBAL SHOPPING</div><h2 style="margin:7px 0 6px;font-size:clamp(26px,4vw,38px);color:#142238">Shop across the world</h2><p style="margin:0;color:#62738b;max-width:680px">Search products across international and local marketplaces from one place. Compare availability, delivery and seller terms before ordering.</p></div>
+   <span style="padding:7px 11px;border-radius:999px;background:#e7f5f3;color:#087e8b;font-size:11px;font-weight:850">MULTI-STORE SEARCH</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr auto;gap:9px;margin:22px 0 10px">
+   <input id="whShopQuery" class="field" type="search" placeholder="What do you want to shop for? e.g. headphones, books, shoes…" aria-label="Product search">
+   <button id="whShopSearch" class="btn" type="button">Search stores</button>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px">
+   <button class="chip" type="button" data-shop-category="Electronics">Electronics</button><button class="chip" type="button" data-shop-category="Clothing">Fashion</button><button class="chip" type="button" data-shop-category="Books">Books</button><button class="chip" type="button" data-shop-category="Home and kitchen">Home &amp; kitchen</button><button class="chip" type="button" data-shop-category="Beauty">Beauty</button><button class="chip" type="button" data-shop-category="Sports">Sports</button>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><strong style="font-size:15px;color:#142238">Choose a marketplace</strong><span id="whShopStatus" class="status" aria-live="polite">Enter a product to search multiple stores.</span></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+   <article class="tile"><div class="emoji">📦</div><h3>Amazon</h3><p>Global product catalogue and seller offers.</p><button class="btn small" type="button" data-shop-store="amazon">Search Amazon ↗</button></article>
+   <article class="tile"><div class="emoji">🛒</div><h3>eBay</h3><p>New, used and collectible marketplace listings.</p><button class="btn small" type="button" data-shop-store="ebay">Search eBay ↗</button></article>
+   <article class="tile"><div class="emoji">🌏</div><h3>AliExpress</h3><p>International marketplace and cross-border sellers.</p><button class="btn small" type="button" data-shop-store="aliexpress">Search AliExpress ↗</button></article>
+   <article class="tile"><div class="emoji">🎨</div><h3>Etsy</h3><p>Handmade, craft and independent seller products.</p><button class="btn small" type="button" data-shop-store="etsy">Search Etsy ↗</button></article>
+   <article class="tile"><div class="emoji">🏬</div><h3>Walmart</h3><p>Retail catalogue and marketplace offers where available.</p><button class="btn small" type="button" data-shop-store="walmart">Search Walmart ↗</button></article>
+   <article class="tile"><div class="emoji">🇵🇰</div><h3>Daraz Pakistan</h3><p>Local marketplace listings for Pakistan shoppers.</p><button class="btn small" type="button" data-shop-store="daraz">Search Daraz ↗</button></article>
+   <article class="tile"><div class="emoji">🔎</div><h3>Google Shopping</h3><p>Discover and compare offers from more retailers.</p><button class="btn small" type="button" data-shop-store="google">Compare prices ↗</button></article>
+  </div>
+  <div style="margin-top:20px;padding:15px 17px;border:1px solid #dce5ef;border-radius:13px;background:#f8fafc">
+   <strong style="color:#142238">WORLDHUB buyer protection notice</strong>
+   <p style="margin:5px 0 0;color:#62738b;font-size:12px">Orders and payments are completed on each retailer's own website. Check seller ratings, shipping to your location, customs, return policies and final prices before paying. WORLDHUB does not currently process orders or hold customer payment details.</p>
+  </div>
+  <div style="margin-top:12px;padding:14px 17px;border:1px solid #b9ddd8;border-radius:13px;background:#eef8f7">
+   <strong style="color:#087e8b">WORLDHUB earning model</strong>
+   <p style="margin:5px 0 0;color:#52647c;font-size:12px">Affiliate commissions can be earned only after the relevant retailer approves WORLDHUB and approved tracking links are configured. This version uses ordinary store-search links; it does not claim commissions or sales revenue.</p>
+  </div>
+ </div>
+</section>
+<script id="worldhub-shopping-marketplace-js">
+(()=>{const q=document.getElementById("whShopQuery"),status=document.getElementById("whShopStatus");if(!q||!status||q.dataset.ready==="1")return;q.dataset.ready="1";
+ const stores={amazon:x=>"https://www.amazon.com/s?k="+encodeURIComponent(x),ebay:x=>"https://www.ebay.com/sch/i.html?_nkw="+encodeURIComponent(x),aliexpress:x=>"https://www.aliexpress.com/w/wholesale-"+encodeURIComponent(x).replace(/%20/g,"-")+".html",etsy:x=>"https://www.etsy.com/search?q="+encodeURIComponent(x),walmart:x=>"https://www.walmart.com/search?q="+encodeURIComponent(x),daraz:x=>"https://www.daraz.pk/catalog/?q="+encodeURIComponent(x),google:x=>"https://www.google.com/search?tbm=shop&q="+encodeURIComponent(x)};
+ const open=key=>{const term=q.value.trim();if(!term){status.textContent="Please enter a product name first.";q.focus();return}const url=stores[key]?.(term);if(url){window.open(url,"_blank","noopener,noreferrer");status.textContent="Opened "+key+" search for “"+term+"” in a new tab."}};
+ document.getElementById("whShopSearch")?.addEventListener("click",()=>{const term=q.value.trim();if(!term){status.textContent="Please enter a product name first.";q.focus();return}Object.keys(stores).forEach(k=>{const url=stores[k](term);const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.hidden=true;document.body.appendChild(a);a.click();a.remove()});status.textContent="Opened searches across "+Object.keys(stores).length+" stores. Compare total price and delivery before ordering."});
+ document.querySelectorAll("[data-shop-store]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.shopStore)));
+ document.querySelectorAll("[data-shop-category]").forEach(b=>b.addEventListener("click",()=>{q.value=b.dataset.shopCategory;status.textContent="Category selected. Choose Search stores.";q.focus()}));
+ q.addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("whShopSearch")?.click()});
+})();
+</script>
+
+
 
 <section id="suiteHub" aria-label="Unified Work Suites">
  <div class="head"><div><div class="eyebrow">WORLDHUB · Unified platform</div><h2>One workspace. Four work suites.</h2><p>Open available WORLDHUB modules from one place. External services are official links only unless an integration is explicitly marked as connected.</p></div></div>
@@ -914,6 +961,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   enterpriseOS:{section:"enterpriseOSWorkspace",title:"Enterprise OS · Business Management"},
   suiteHub:{section:"suiteHub",title:"Unified Work Suites"},
   globalSoftwareCenter:{section:"globalSoftwareCenter",title:"Global Software Center"},
+  shoppingMarketplace:{section:"shoppingMarketplace",title:"WORLDHUB Shopping · Global Store Finder"},
   competitorIntel:{section:"competitorIntel",title:"Competitor Intelligence Center"},
   aiAssistant:{section:"aiAssistant",title:"WORLDHUB AI Assistant · ChatGPT"},
   worldExcel:{section:"businessSuite",child:"worldExcel",title:"World Excel"},
