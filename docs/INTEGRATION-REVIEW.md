@@ -1,6 +1,6 @@
 # WORLDHUB Professional Integration Review
 
-Review date: 26 December 2026  
+Review date: 26 December 2026 (database hardening follow-up)  
 Repository: `muzamiltofail8900-droid/Global-humas-need`  
 Primary web app: `index.html`  
 Backend project: Supabase project `fhwtjzvlnusexvuqbcek`
@@ -34,7 +34,7 @@ WORLDHUB has a functioning discovery dashboard, an email/password account founda
 
 The repository has GitHub Actions checks for browser routes, JavaScript syntax, HTML/PWA assets, archive integrity, reliability endpoints and publishing. A successful workflow verifies only the steps that it actually ran; it does not prove a provider integration, financial transaction, user journey or app-store release unless that exact flow was tested.
 
-The 26 December 2026 release checks for commit `c36584b115504eb8a2256eaf4753e689e0cd1a78` completed successfully for GitHub Pages deployment, browser/app validation, website quality checks and archive validation. Supabase project checks report no current security, performance or health issues; the `worldhub-web` Edge Function is active at version 40. These checks verify the deployed routes and static assets, not search-engine indexing or end-user account/payment journeys.
+The 26 December 2026 release checks for commit `fde6daedd6ea64e4a56915d6a2fd446486875313` completed successfully for GitHub Pages deployment, browser/app validation, website quality checks, archive validation and reliability checks. The Supabase project is `ACTIVE_HEALTHY`; the `worldhub-web` Edge Function is active (current version must be read from the project before any future release claim). These checks verify the deployed routes and static assets, not search-engine indexing or end-user account/payment journeys. A follow-up database hardening migration added an index for `commerce_enquiries.listing_id`, added an explicit deny-all RLS policy for browser roles on the service-only `commerce_request_limits` table, and changed `worldhub_submit_commerce_inquiry` to use an empty `search_path`. Verification confirmed that only the server `service_role` can execute that RPC, browser roles have no table privileges on the rate-limit ledger, and the RLS policy denies direct browser access. The Supabase linter no longer reports the missing-policy or unindexed-foreign-key findings; it still reports informational unused-index candidates, which should not be dropped until real workload data supports that decision.
 
 The latest source changes add:
 - Search-engine metadata and structured organization/site/application data to the homepage.
