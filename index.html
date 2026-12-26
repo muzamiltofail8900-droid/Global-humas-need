@@ -3362,7 +3362,7 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
   if(id==="series-analysis"){
    body='<div class="wh-room-panel"><div class="wh-room-label">HISTORICAL DATA · DESCRIPTIVE STATISTICS</div><h3>'+t[1]+'</h3><p class="wh-room-muted">'+t[4]+' Paste a CSV with Date and Value columns. Values must be positive. The tool only describes the supplied observations; it does not forecast or recommend actions.</p><label style="display:grid;gap:7px;font-size:12px;font-weight:750">Dated observations CSV<textarea id="whSeriesCsv" class="wh-room-editor" style="min-height:190px" spellcheck="false" placeholder="Date,Value&#10;2026-01-01,100&#10;2026-01-02,102&#10;2026-01-03,101"></textarea></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="wh-room-btn" id="whSeriesCheck">Analyze dataset</button><button type="button" class="wh-room-btn alt" id="whSeriesExample">Load example</button></div><div class="wh-room-result" id="whSeriesResult" aria-live="polite">Paste your dated observations or load the example.</div></div>';
    bind=()=>{
-    $("whSeriesExample").onclick=()=>{$("whSeriesCsv").value="Date,Value\\n2026-01-01,100\\n2026-01-02,102\\n2026-01-03,101\\n2026-01-04,104\\n2026-01-05,103";$("whSeriesResult").textContent="Example loaded. Select Analyze dataset."};
+    $("whSeriesExample").onclick=()=>{$("whSeriesCsv").value="Date,Value\n2026-01-01,100\n2026-01-02,102\n2026-01-03,101\n2026-01-04,104\n2026-01-05,103";$("whSeriesResult").textContent="Example loaded. Select Analyze dataset."};
     $("whSeriesCheck").onclick=()=>{
      const out=$("whSeriesResult");
      try{
@@ -3380,10 +3380,10 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
       const avg=changes.length?changes.reduce((a,b)=>a+b,0)/changes.length:0,sorted=[...changes].sort((a,b)=>a-b),mid=Math.floor(sorted.length/2),median=sorted.length?(sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2):0;
       const sd=changes.length>1?Math.sqrt(changes.reduce((a,b)=>a+(b-avg)**2,0)/(changes.length-1)):0;
       const fmt=x=>x.toFixed(4)+"%";
-      let report="Valid observations: "+rows.length+"\\nIntervals analyzed: "+changes.length+"\\nIssues found: "+issues.length;
-      if(changes.length)report+="\\nMean period change: "+fmt(avg)+"\\nMedian period change: "+fmt(median)+"\\nSample standard deviation: "+fmt(sd)+"\\nLargest increase: "+fmt(Math.max(...changes))+"\\nLargest decrease: "+fmt(Math.min(...changes));
-      if(issues.length)report+="\\n\\nData issues:\\n"+issues.slice(0,12).join("\\n")+(issues.length>12?"\\n…and "+(issues.length-12)+" more.":"");
-      else report+="\\n\\nNo date/value validation issues found.";
+      let report="Valid observations: "+rows.length+"\nIntervals analyzed: "+changes.length+"\nIssues found: "+issues.length;
+      if(changes.length)report+="\nMean period change: "+fmt(avg)+"\nMedian period change: "+fmt(median)+"\nSample standard deviation: "+fmt(sd)+"\nLargest increase: "+fmt(Math.max(...changes))+"\nLargest decrease: "+fmt(Math.min(...changes));
+      if(issues.length)report+="\n\nData issues:\n"+issues.slice(0,12).join("\n")+(issues.length>12?"\n…and "+(issues.length-12)+" more.":"");
+      else report+="\n\nNo date/value validation issues found.";
       out.textContent=report;
      }catch(error){out.textContent="Could not analyze dataset: "+error.message}
     };
