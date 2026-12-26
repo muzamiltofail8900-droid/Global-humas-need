@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "worldhub-cache-v76";
+const CACHE = "worldhub-cache-v77";
 const APP_FILES = ["./", "./index.html", "./operations.html", "./workhub.html", "./enterprise.html", "./manifest.webmanifest", "./icon.svg", "./support.html", "./health.html", "./privacy.html"];
 
 self.addEventListener("install", event => {
@@ -17,6 +17,21 @@ self.addEventListener("activate", event => {
   self.clients.claim();
 });
 
+async function fetchWithRetry(request, attempts = 3) {
+  let lastError;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    try {
+      return await fetch(request.clone());
+    } catch (error) {
+      lastError = error;
+      if (attempt < attempts - 1) {
+        await new Promise(resolve => setTimeout(resolve, 250 * (attempt + 1)));
+      }
+    }
+  }
+  throw lastError || new Error("Network request failed");
+}
+
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -26,7 +41,7 @@ self.addEventListener("fetch", event => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetchWithRetry(request)
         .then(response => {
           if (response.ok && response.type === "basic") {
             const copy = response.clone();
@@ -34,7 +49,7 @@ self.addEventListener("fetch", event => {
           }
           return response;
         })
-        .catch(async () => (await caches.match(request)) || (await caches.match("./index.html")) || Response.error())
+        .catch(async () => {\n          const cached = (await caches.match(request)) || (await caches.match("./index.html"));\n          return cached || Response.error();\n        })
     );
     return;
   }
@@ -42,7 +57,7 @@ self.addEventListener("fetch", event => {
   event.respondWith(
     caches.match(request).then(cached => {
       if (cached) return cached;
-      return fetch(request).then(response => {
+      return fetchWithRetry(request).then(response => {
         if (response.ok && response.type === "basic") {
           const copy = response.clone();
           caches.open(CACHE).then(cache => cache.put(request, copy));
