@@ -57,3 +57,35 @@ jobs:
             exit 0
           fi
           supabase functions deploy worldhub-web --project-ref fhwtjzvlnusexvuqbcek --no-verify-jwt
+      - name: Smoke-test Supabase-hosted application routes
+        run: |
+          python - <<'PY'
+          import json, time
+          from urllib.request import urlopen
+          base = "https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web"
+          routes = ["/health", "/", "/operations.html", "/workhub.html", "/enterprise.html", "/health.html", "/support.html", "/privacy.html", "/manifest.webmanifest", "/sw.js", "/icon.svg", "/api/status"]
+          for route in routes:
+              last = None
+              for attempt in range(6):
+                  try:
+                      with urlopen(base + route, timeout=20) as response:
+                          body = response.read()
+                          if response.status != 200:
+                              raise RuntimeError(f"HTTP {response.status}")
+                          if route == "/health":
+                              data = json.loads(body)
+                              if data.get("service") != "WORLDHUB" or data.get("status") != "ok":
+                                  raise RuntimeError("Health payload invalid")
+                          if route == "/api/status":
+                              data = json.loads(body)
+                              if data.get("website_status") != "online":
+                                  raise RuntimeError("Website is not reported online")
+                      last = None
+                      break
+                  except Exception as error:
+                      last = error
+                      time.sleep(5)
+              if last:
+                  raise SystemExit(f"Hosted route failed: {route}: {last}")
+              print(f"PASS: {route}")
+          PY
