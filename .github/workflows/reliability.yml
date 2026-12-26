@@ -1,0 +1,57 @@
+name: WORLDHUB Reliability & Auto-Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "sw.js"
+      - "manifest.webmanifest"
+      - "health.html"
+      - "scripts/**"
+      - ".github/workflows/reliability.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worldhub-reliability
+  cancel-in-progress: true
+
+jobs:
+  validate-and-monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out WORLDHUB
+        uses: actions/checkout@v4
+      - name: Validate app files and JavaScript
+        run: node scripts/validate-site.mjs
+      - name: Monitor published WORLDHUB endpoints with retries
+        env:
+          PAGES_URL: https://muzamiltofail8900-droid.github.io/Global-humas-need/
+          HOSTED_URL: https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/
+        run: |
+          set +e
+          failed=0
+          for target in "$PAGES_URL" "$HOSTED_URL" "${HOSTED_URL}health" "${HOSTED_URL}operations.html" "${HOSTED_URL}workhub.html"; do
+            ok=0
+            for attempt in 1 2 3; do
+              code=$(curl --location --silent --show-error --output /tmp/worldhub-check --write-out "%{http_code}" --connect-timeout 10 --max-time 25 "$target" 2>/dev/null)
+              if [ "$code" -ge 200 ] 2>/dev/null && [ "$code" -lt 400 ] 2>/dev/null; then
+                echo "PASS $target HTTP $code"
+                ok=1
+                break
+              fi
+              echo "RETRY $attempt $target HTTP ${code:-no-response}"
+              sleep $((attempt * 3))
+            done
+            if [ "$ok" -ne 1 ]; then
+              echo "::error::Endpoint unavailable after 3 attempts: $target"
+              failed=1
+            fi
+          done
+          exit "$failed"
