@@ -103,17 +103,15 @@ self.addEventListener("fetch", event => {
   }
 
   // Serve cached same-origin assets immediately, then refresh them in the background.
+  const update = fetchWithRetry(request).then(response => {
+    storeResponse(request, response);
+    return response;
+  });
+  // Register background work synchronously while the fetch event is active.
+  event.waitUntil(update.then(() => {}).catch(() => {}));
   event.respondWith((async () => {
     const cached = await caches.match(request);
-    const update = fetchWithRetry(request)
-      .then(response => {
-        storeResponse(request, response);
-        return response;
-      });
-    if (cached) {
-      event.waitUntil(update.catch(() => {}));
-      return cached;
-    }
+    if (cached) return cached;
     try {
       return await update;
     } catch (_) {
