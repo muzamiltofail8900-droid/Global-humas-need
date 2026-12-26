@@ -1327,13 +1327,28 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
 <div style="margin-top:10px"><button class="btn small" id="saveCloudDraft" type="button">Save cloud draft</button></div>
 <p class="status" id="cloudStatus" aria-live="polite"></p>
 <div class="records" id="cloudRows"><div class="empty">Sign in to view your private cloud drafts.</div></div>
+<div class="panel" id="sellerEnquiriesPanel" style="margin-top:16px">
+ <h3 style="margin-top:0">Seller enquiry inbox</h3>
+ <p class="status">View buyer quote requests, reply privately and update enquiry status.</p>
+ <div class="records" id="sellerEnquiryRows"><div class="empty">Sign in to view seller enquiries.</div></div>
+</div>
 </div>
 </section>
 <section id="publicListings">
-<div class="head"><div><div class="eyebrow">WORLDHUB GLOBAL MARKETPLACE</div><h2>Products, Services &amp; Businesses</h2><p>Discover moderated offers from sellers and service providers. Contact sellers through WORLDHUB messaging; transactions are arranged independently.</p></div></div>
+<div class="head"><div><div class="eyebrow">WORLDHUB GLOBAL MARKETPLACE</div><h2>Products, Services &amp; Businesses</h2><p>Discover moderated offers, request quotes and message sellers. Secure checkout and payment processing are not enabled.</p></div></div>
 <div class="formgrid" style="margin-bottom:14px"><input class="field" id="listingSearch" type="search" maxlength="100" placeholder="Search products, services, categories or locations…" aria-label="Search public listings"><select class="field" id="listingTypeFilter" aria-label="Filter listing type"><option value="all">All listing types</option><option value="product">Products</option><option value="service">Services</option><option value="business">Businesses</option></select></div>
 <p class="status" id="listingDirectoryStatus" aria-live="polite">Loading approved marketplace listings…</p>
 <div class="grid" id="publicRows"><div class="empty">Loading public listings…</div></div>
+<div class="panel" id="quoteRequestPanel" hidden style="margin-top:14px">
+ <strong id="quoteRequestTitle">Request product or service information</strong>
+ <p class="status">Send a quote or availability request to the seller. This does not place an order or charge money.</p>
+ <textarea class="field" id="quoteRequestMessage" maxlength="1500" rows="3" placeholder="Tell the seller what you need (at least 5 characters)…" aria-label="Quote request message"></textarea>
+ <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px">
+  <button class="btn small" id="submitQuoteRequest" type="button">Send quote request</button>
+  <button class="btn secondary small" id="cancelQuoteRequest" type="button">Cancel</button>
+ </div>
+ <p class="status" id="quoteRequestStatus" aria-live="polite"></p>
+</div>
 <div class="panel" id="reportListingPanel" hidden style="margin-top:14px"><strong>Report a community listing</strong><p class="status">Explain the concern in at least 5 characters. Reports are sent to moderators for review.</p><textarea class="field" id="listingReportReason" maxlength="1000" rows="3" placeholder="Describe the concern…" aria-label="Reason for reporting listing"></textarea><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px"><button class="btn secondary small" id="cancelListingReport" type="button">Cancel</button><button class="btn small" id="submitListingReport" type="button">Submit report</button></div><p class="status" id="listingReportStatus" aria-live="polite"></p></div>
 <div style="margin-top:20px"><h3>Saved listings</h3><div class="records" id="savedRows"><div class="empty">Sign in to see your saved listings.</div></div></div>
 </section>
@@ -1839,8 +1854,70 @@ function setAuthMessage(message){$("authStatus").textContent=message}
 function showCloudRows(rows){$("cloudRows").innerHTML=rows.length?rows.map(row=>'<div class="record"><span><strong>'+escapeHTML(row.title)+'</strong> · '+escapeHTML(row.listing_type||"product")+' · '+escapeHTML(row.category)+' · '+escapeHTML([row.city,row.country].filter(Boolean).join(", "))+' '+(row.price_amount!==null&&row.price_amount!==undefined?'· '+escapeHTML(row.currency||"USD")+' '+Number(row.price_amount).toLocaleString():'')+' <small>('+escapeHTML(row.status)+')</small></span>'+(row.status==="draft"?'<button class="btn small" type="button" data-publish="'+escapeHTML(row.id)+'">Submit for review</button>':'')+'</div>').join(""):'<div class="empty">No cloud listings yet. Create your first product, service or business listing above.</div>'}
 async function loadCloudDrafts(){if(!cloudClient||!currentUser){$("cloudRows").innerHTML='<div class="empty">Sign in to view your private cloud drafts.</div>';return}const {data,error}=await cloudClient.from("listings").select("id,title,category,city,country,listing_type,price_amount,currency,status,created_at").eq("owner_id",currentUser.id).order("created_at",{ascending:false}).limit(50);if(error){$("cloudStatus").textContent="Could not load drafts: "+error.message;return}showCloudRows(data||[])}
 let publicListingCache=[];
-function renderPublicListings(){const q=($("listingSearch")?.value||"").trim().toLowerCase(),kind=$("listingTypeFilter")?.value||"all";const rows=publicListingCache.filter(row=>(kind==="all"||(row.listing_type||"product")===kind)&&(!q||[row.title,row.category,row.description,row.city,row.country].join(" ").toLowerCase().includes(q)));$("listingDirectoryStatus").textContent=rows.length+" approved listing"+(rows.length===1?"":"s")+" shown · "+publicListingCache.length+" total";$("publicRows").innerHTML=rows.length?rows.map(row=>{let websiteLink="";try{const u=new URL(row.website_url);if(u.protocol==="https:")websiteLink='<a class="btn secondary small" href="'+escapeHTML(u.href)+'" target="_blank" rel="noopener noreferrer">Visit website ↗</a>'}catch{}const price=row.price_amount!==null&&row.price_amount!==undefined?'<strong style="display:block;margin:8px 0;color:#087e8b">'+escapeHTML(row.currency||"USD")+' '+Number(row.price_amount).toLocaleString()+'</strong>':'<small style="display:block;margin:8px 0;color:#718096">Contact seller for pricing</small>';return '<article class="tile"><span class="eyebrow">'+escapeHTML((row.listing_type||"product").toUpperCase())+'</span><h3>'+escapeHTML(row.title)+'</h3><p>'+escapeHTML(row.category)+' · '+escapeHTML([row.city,row.country].filter(Boolean).join(", "))+'</p>'+price+'<p>'+escapeHTML(row.description||"")+'</p><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn small" type="button" data-contact-seller="'+escapeHTML(row.owner_id)+'">Contact seller</button><button class="btn secondary small" type="button" data-save-listing="'+escapeHTML(row.id)+'">Save</button><button class="btn secondary small" type="button" data-report-listing="'+escapeHTML(row.id)+'">Report</button>'+websiteLink+'</div></article>'}).join(""):'<div class="empty">No approved listings match this search yet. Try another keyword or category.</div>'}
+function renderPublicListings(){const q=($("listingSearch")?.value||"").trim().toLowerCase(),kind=$("listingTypeFilter")?.value||"all";const rows=publicListingCache.filter(row=>(kind==="all"||(row.listing_type||"product")===kind)&&(!q||[row.title,row.category,row.description,row.city,row.country].join(" ").toLowerCase().includes(q)));$("listingDirectoryStatus").textContent=rows.length+" approved listing"+(rows.length===1?"":"s")+" shown · "+publicListingCache.length+" total";$("publicRows").innerHTML=rows.length?rows.map(row=>{let websiteLink="";try{const u=new URL(row.website_url);if(u.protocol==="https:")websiteLink='<a class="btn secondary small" href="'+escapeHTML(u.href)+'" target="_blank" rel="noopener noreferrer">Visit website ↗</a>'}catch{}const price=row.price_amount!==null&&row.price_amount!==undefined?'<strong style="display:block;margin:8px 0;color:#087e8b">'+escapeHTML(row.currency||"USD")+' '+Number(row.price_amount).toLocaleString()+'</strong>':'<small style="display:block;margin:8px 0;color:#718096">Contact seller for pricing</small>';return '<article class="tile"><span class="eyebrow">'+escapeHTML((row.listing_type||"product").toUpperCase())+'</span><h3>'+escapeHTML(row.title)+'</h3><p>'+escapeHTML(row.category)+' · '+escapeHTML([row.city,row.country].filter(Boolean).join(", "))+'</p>'+price+'<p>'+escapeHTML(row.description||"")+'</p><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn small" type="button" data-contact-seller="'+escapeHTML(row.owner_id)+'">Contact seller</button><button class="btn small" type="button" data-request-quote="'+escapeHTML(row.id)+'">Request quote</button><button class="btn secondary small" type="button" data-save-listing="'+escapeHTML(row.id)+'">Save</button><button class="btn secondary small" type="button" data-report-listing="'+escapeHTML(row.id)+'">Report</button>'+websiteLink+'</div></article>'}).join(""):'<div class="empty">No approved listings match this search yet. Try another keyword or category.</div>'}
 async function loadPublicListings(){if(!cloudClient)return;const {data,error}=await cloudClient.from("listings").select("id,owner_id,title,category,listing_type,description,city,country,price_amount,currency,website_url").eq("status","active").order("created_at",{ascending:false}).limit(100);if(error){$("publicRows").innerHTML='<div class="empty">Public listings are temporarily unavailable.</div>';$("listingDirectoryStatus").textContent="Marketplace data could not be loaded.";return}publicListingCache=data||[];renderPublicListings()}
+
+let activeQuoteListing=null;
+function openQuoteRequest(listingId){
+ if(!currentUser){$("authStatus").textContent="Sign in to request a quote.";return}
+ const listing=publicListingCache.find(x=>x.id===listingId);
+ if(!listing)return;
+ if(listing.owner_id===currentUser.id){$("cloudStatus").textContent="You cannot request a quote from your own listing.";return}
+ activeQuoteListing=listing;
+ $("quoteRequestTitle").textContent="Request information: "+listing.title;
+ $("quoteRequestMessage").value="";
+ $("quoteRequestStatus").textContent="";
+ $("quoteRequestPanel").hidden=false;
+ $("quoteRequestMessage").focus();
+}
+async function submitQuoteRequest(){
+ if(!currentUser||!activeQuoteListing){$("quoteRequestStatus").textContent="Sign in again and select a listing.";return}
+ const message=$("quoteRequestMessage").value.trim();
+ if(message.length<5||message.length>1500){$("quoteRequestStatus").textContent="Enter a message between 5 and 1,500 characters.";return}
+ const button=$("submitQuoteRequest");button.disabled=true;
+ const {error}=await cloudClient.from("commerce_enquiries").insert({
+  listing_id:activeQuoteListing.id,buyer_id:currentUser.id,
+  seller_id:activeQuoteListing.owner_id,message
+ });
+ button.disabled=false;
+ if(error){$("quoteRequestStatus").textContent="Could not send request. Please try again.";return}
+ $("quoteRequestStatus").textContent="Quote request sent to the seller. You can follow up through private messaging.";
+ $("quoteRequestMessage").value="";
+ activeQuoteListing=null;
+ setTimeout(()=>{$("quoteRequestPanel").hidden=true},1800);
+ await loadSellerEnquiries();
+}
+async function loadSellerEnquiries(){
+ const host=$("sellerEnquiryRows");if(!host)return;
+ if(!currentUser){host.innerHTML='<div class="empty">Sign in to view seller enquiries.</div>';return}
+ const {data,error}=await cloudClient.from("commerce_enquiries")
+  .select("id,listing_id,buyer_id,message,status,created_at,listings(title)")
+  .eq("seller_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
+ if(error){host.innerHTML='<div class="empty">Seller enquiries are temporarily unavailable.</div>';return}
+ const rows=data||[];
+ host.innerHTML=rows.length?rows.map(row=>'<div class="record" style="align-items:flex-start"><span><strong>'+escapeHTML(row.listings?.title||"Marketplace listing")+'</strong> · <small>'+escapeHTML(row.status)+' · '+escapeHTML(new Date(row.created_at).toLocaleString())+'</small><br>'+escapeHTML(row.message)+'</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small" type="button" data-enquiry-reply="'+escapeHTML(row.id)+'" data-buyer-id="'+escapeHTML(row.buyer_id)+'">Reply</button>'+(row.status!=="responded"?'<button class="btn secondary small" type="button" data-enquiry-status="responded" data-enquiry-id="'+escapeHTML(row.id)+'">Mark replied</button>':'')+(row.status!=="closed"?'<button class="btn secondary small" type="button" data-enquiry-status="closed" data-enquiry-id="'+escapeHTML(row.id)+'">Close</button>':'')+'</span></div>').join(""):'<div class="empty">No buyer quote requests yet.</div>';
+}
+async function updateCommerceEnquiry(id,status){
+ if(!currentUser)return;
+ const {error}=await cloudClient.from("commerce_enquiries").update({status,updated_at:new Date().toISOString()}).eq("id",id).eq("seller_id",currentUser.id);
+ $("cloudStatus").textContent=error?"Could not update enquiry status.":"Enquiry status updated.";
+ await loadSellerEnquiries();
+}
+async function replyToCommerceEnquiry(buyerId){
+ if(!currentUser||!buyerId)return;
+ const {data,error}=await cloudClient.from("profiles").select("id,username").eq("id",buyerId).not("username","is",null).maybeSingle();
+ if(error||!data?.username){$("messageStatus").textContent="Buyer has not published a WORLDHUB username yet.";return}
+ await openPrivateChat(data.id,data.username);
+ const messageTool=document.querySelector('[data-open-tool="messaging"]');if(messageTool)messageTool.click();
+}
+$("publicRows").addEventListener("click",e=>{const b=e.target.closest("[data-request-quote]");if(b)openQuoteRequest(b.dataset.requestQuote)});
+$("submitQuoteRequest").addEventListener("click",submitQuoteRequest);
+$("cancelQuoteRequest").addEventListener("click",()=>{$("quoteRequestPanel").hidden=true;activeQuoteListing=null});
+$("sellerEnquiryRows").addEventListener("click",e=>{
+ const reply=e.target.closest("[data-enquiry-reply]");if(reply){replyToCommerceEnquiry(reply.dataset.buyerId);return}
+ const status=e.target.closest("[data-enquiry-status]");if(status)updateCommerceEnquiry(status.dataset.enquiryId,status.dataset.enquiryStatus);
+});
+
 async function loadSavedListings(){if(!cloudClient||!currentUser){$("savedRows").innerHTML='<div class="empty">Sign in to see your saved listings.</div>';return}const {data,error}=await cloudClient.from("saved_items").select("listing_id,listings(title,category,city)").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);if(error){$("savedRows").innerHTML='<div class="empty">Saved listings could not be loaded.</div>';return}const rows=data||[];$("savedRows").innerHTML=rows.length?rows.map(row=>'<div class="record"><span>'+escapeHTML(row.listings?.title||"Listing")+' · '+escapeHTML(row.listings?.category||"")+' · '+escapeHTML(row.listings?.city||"")+'</span><button class="btn secondary small" type="button" data-unsave-listing="'+escapeHTML(row.listing_id)+'">Remove</button></div>').join(""):'<div class="empty">No saved listings yet.</div>'}
 async function saveListing(id){if(!currentUser)return $("authStatus").textContent="Sign in to save listings.";const {error}=await cloudClient.from("saved_items").insert({user_id:currentUser.id,listing_id:id});$("cloudStatus").textContent=error?(error.code==="23505"?"This listing is already saved.":"Could not save listing: "+error.message):"Listing saved to your account.";await loadSavedListings()}
 async function unsaveListing(id){if(!currentUser)return;const {error}=await cloudClient.from("saved_items").delete().eq("user_id",currentUser.id).eq("listing_id",id);$("cloudStatus").textContent=error?"Could not remove saved listing: "+error.message:"Saved listing removed.";await loadSavedListings()}
@@ -1915,7 +1992,7 @@ async function moderateListing(id,status){if(!isWorldhubAdmin())return;const {er
 async function moderateReport(id,status){if(!isWorldhubAdmin())return;const {error}=await cloudClient.from("reports").update({status}).eq("id",id).eq("status","pending");$("adminStatus").textContent=error?"Update failed: "+error.message:"Report updated: "+status;await loadAdminQueue()}
 $("adminPanel").addEventListener("click",e=>{const b=e.target.closest("[data-approve],[data-reject],[data-report-review],[data-report-dismiss]");if(!b)return;if(b.dataset.approve)moderateListing(b.dataset.approve,"active");if(b.dataset.reject)moderateListing(b.dataset.reject,"rejected");if(b.dataset.reportReview)moderateReport(b.dataset.reportReview,"reviewed");if(b.dataset.reportDismiss)moderateReport(b.dataset.reportDismiss,"dismissed")});
 
-async function refreshAuth(){if(!cloudClient)return;const {data:{session}}=await cloudClient.auth.getSession();currentUser=session?.user||null;if(!currentUser){currentChatUser=null;if(privateMessagePollTimer){clearInterval(privateMessagePollTimer);privateMessagePollTimer=null;}$("messageRows").innerHTML='<div class="empty">Sign in to view private messages.</div>';$("userResults").innerHTML="";$("chatHeading").textContent="Select a person to start a chat";}updateAdminVisibility();$("signOutBtn").hidden=!currentUser;$("deleteAccountBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";await loadCloudDrafts();await loadSavedListings();await loadMyProfile()}
+async function refreshAuth(){if(!cloudClient)return;const {data:{session}}=await cloudClient.auth.getSession();currentUser=session?.user||null;if(!currentUser){currentChatUser=null;if(privateMessagePollTimer){clearInterval(privateMessagePollTimer);privateMessagePollTimer=null;}$("messageRows").innerHTML='<div class="empty">Sign in to view private messages.</div>';$("userResults").innerHTML="";$("chatHeading").textContent="Select a person to start a chat";}updateAdminVisibility();$("signOutBtn").hidden=!currentUser;$("deleteAccountBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;$("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";await loadCloudDrafts();await loadSavedListings();await loadMyProfile();await loadSellerEnquiries()}
 async function startCloud(){
  try{
   if(!window.supabase?.createClient)throw new Error("The account library did not load. Refresh the page and try again.");
