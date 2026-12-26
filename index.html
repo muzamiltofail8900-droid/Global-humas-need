@@ -2996,31 +2996,49 @@ body.tool-mode main>section.tool-active .panel,body.tool-mode main>section.tool-
 </script>
 
 
-<!-- WORLDHUB final centered workspace override 2026-12-26 -->
-<style id="worldhub-centered-workspace-final">
-/* One-column app stage: keep every opened tool in the center of the phone viewport. */
-body.tool-mode{overflow-x:hidden!important}
-body.tool-mode .wrap{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow-x:hidden!important;box-sizing:border-box!important}
-body.tool-mode #worldhubSiteHeader{display:none!important}
-body.tool-mode main{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center!important;align-items:start!important;gap:0!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0 12px!important;box-sizing:border-box!important;overflow-x:hidden!important}
-body.tool-mode main>section.tool-active{display:block!important;grid-column:1!important;justify-self:center!important;align-self:start!important;position:relative!important;inset:unset!important;float:none!important;transform:none!important;width:100%!important;max-width:1440px!important;min-width:0!important;margin:0 auto!important;padding:12px 0 28px!important;box-sizing:border-box!important;overflow-x:hidden!important}
+<!-- WORLDHUB fixed full-screen tool stage: mobile and desktop -->
+<style id="worldhub-fixed-tool-stage">
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+body.tool-mode{overflow:hidden!important}
+body.tool-mode .wrap{display:block!important;position:static!important;transform:none!important;filter:none!important;perspective:none!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important}
+body.tool-mode #worldhubSiteHeader,body.tool-mode footer{display:none!important}
+body.tool-mode main{display:block!important;position:fixed!important;inset:0!important;z-index:99999!important;width:100vw!important;height:100dvh!important;max-width:none!important;min-width:0!important;margin:0!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;box-sizing:border-box!important;background:#f7f9fc!important;transform:none!important}
+body.tool-mode main>section.tool-active{display:block!important;position:relative!important;inset:auto!important;float:none!important;clear:both!important;transform:none!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0 auto!important;padding:12px clamp(10px,2vw,24px) 28px!important;box-sizing:border-box!important;overflow:visible!important}
 body.tool-mode main>section.tool-active>*{float:none!important;transform:none!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
-body.tool-mode main>section.tool-active .workspace-back{position:relative!important;inset:unset!important;display:flex!important;width:100%!important;max-width:100%!important;margin:0 auto 14px!important;box-sizing:border-box!important}
-body.tool-mode main>section.tool-active .operations-frame-wrap{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 auto!important;overflow:hidden!important;box-sizing:border-box!important}
-body.tool-mode main>section.tool-active iframe{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 auto!important;box-sizing:border-box!important}
+body.tool-mode main>section.tool-active .workspace-back{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;display:flex!important;align-items:center!important;flex-wrap:wrap!important;width:100%!important;max-width:1100px!important;margin:0 auto 14px!important}
+body.tool-mode main>section.tool-active .workspace-back strong{min-width:0;overflow-wrap:anywhere}
+body.tool-mode main>section.tool-active .operations-frame-wrap{display:block!important;position:relative!important;width:100%!important;max-width:1100px!important;min-width:0!important;height:calc(100dvh - 100px)!important;min-height:360px!important;margin:0 auto!important;overflow:hidden!important;box-sizing:border-box!important}
+body.tool-mode main>section.tool-active iframe{display:block!important;position:relative!important;width:100%!important;height:100%!important;max-width:100%!important;min-width:0!important;margin:0 auto!important;border:0!important;box-sizing:border-box!important}
+body.tool-mode main>section.tool-active .panel,body.tool-mode main>section.tool-active .grid,body.tool-mode main>section.tool-active .head,body.tool-mode main>section.tool-active .enterprise-directory,body.tool-mode main>section.tool-active .suite-card{width:100%!important;max-width:1100px!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
 @media(max-width:820px){
- body.tool-mode main{width:100%!important;padding:0 8px!important}
- body.tool-mode main>section.tool-active{width:100%!important;max-width:100%!important;padding:10px 0 24px!important}
- body.tool-mode main>section.tool-active .operations-frame-wrap{height:calc(100dvh - 105px)!important;min-height:360px!important}
- body.tool-mode main>section.tool-active iframe{height:100%!important}
+ body.tool-mode main{width:100vw!important;padding-left:0!important;padding-right:0!important}
+ body.tool-mode main>section.tool-active{width:100%!important;max-width:none!important;padding:10px 10px 24px!important}
+ body.tool-mode main>section.tool-active .workspace-back{width:100%!important;margin-bottom:10px!important}
+ body.tool-mode main>section.tool-active .operations-frame-wrap{width:100%!important;height:calc(100dvh - 76px)!important;min-height:320px!important}
  body.tool-mode main>section.tool-active .enterprise-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
-@media(max-width:420px){
- body.tool-mode main>section.tool-active .enterprise-app-grid{grid-template-columns:minmax(0,1fr)!important}
-}
+@media(max-width:420px){body.tool-mode main>section.tool-active .enterprise-app-grid{grid-template-columns:minmax(0,1fr)!important}}
 </style>
-<script id="worldhub-centered-workspace-final-js">
-(()=>{const align=()=>{if(!document.body.classList.contains("tool-mode"))return;const stage=document.querySelector("body.tool-mode main");const active=stage&&stage.querySelector(":scope>section.tool-active");if(!stage||!active)return;stage.scrollLeft=0;active.scrollLeft=0;document.documentElement.scrollLeft=0;document.body.scrollLeft=0;};document.addEventListener("click",e=>{if(e.target.closest("[data-open-tool]"))requestAnimationFrame(()=>requestAnimationFrame(align));if(e.target.closest("[data-dashboard-back]"))window.scrollTo({top:0,left:0,behavior:"instant"});});window.addEventListener("resize",align,{passive:true});window.addEventListener("hashchange",()=>setTimeout(align,30));window.addEventListener("popstate",()=>setTimeout(align,30));new MutationObserver(align).observe(document.body,{attributes:true,attributeFilter:["class"]});})();
+<script id="worldhub-fixed-tool-stage-js">
+(()=> {
+ const apply=()=>{
+  const on=document.body.classList.contains("tool-mode");
+  document.documentElement.classList.toggle("worldhub-tool-open",on);
+  if(!on)return;
+  const main=document.querySelector("body.tool-mode main");
+  const active=main&&main.querySelector(":scope>section.tool-active");
+  if(!main||!active)return;
+  main.scrollLeft=0;active.scrollLeft=0;
+ };
+ document.addEventListener("click",e=>{
+  if(e.target.closest("[data-open-tool]")){requestAnimationFrame(()=>requestAnimationFrame(apply));setTimeout(apply,120)}
+  if(e.target.closest("[data-dashboard-back]")){setTimeout(()=>{document.documentElement.classList.remove("worldhub-tool-open");window.scrollTo({top:0,left:0,behavior:"instant"})},30)}
+ });
+ new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:["class"]});
+ window.addEventListener("resize",apply,{passive:true});
+ window.addEventListener("popstate",()=>setTimeout(apply,50));
+ apply();
+})();
 </script>
 
 </body>
