@@ -699,7 +699,7 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
 </div></details>
 <a class="nav-home" href="./partners.html">Partnerships &amp; Growth</a>
 <a class="nav-home" href="./support.html">About WORLDHUB</a>
-<details class="menu-group wh-account-menu"><summary>Account &amp; Profile Management <span class="nav-chevron">⌄</span></summary><div class="menu-panel">
+<details class="menu-group wh-account-menu"><summary>Account &amp; Security <span class="nav-chevron">⌄</span></summary><div class="menu-panel">
 <a href="#" data-open-tool="account">Sign In &amp; Profile</a><a href="#" data-open-tool="adminPanel" id="adminMenuLink" hidden>Admin panel</a><a href="./health.html">Platform Status</a><a href="./support.html">Help &amp; Support Center</a><a href="./privacy.html">Privacy</a>
 </div></details>
 </nav></header>
@@ -1366,34 +1366,33 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
  if(!dashboard)return;
  const routes={
   professionalTools:{section:"professionalTools",title:"Business Productivity Toolkit"},
-  quickTools:{section:"quickTools",title:"Quick Calculator"},
-
-  countryExplorer:{section:"countryWorkspace",title:"Global Country Profiles Explorer"},
+  quickTools:{section:"quickTools",title:"Percentage & Value Calculator"},
+  countryExplorer:{section:"countryWorkspace",title:"Global Country Profiles"},
   crypto:{section:"cryptoWorkspace",title:"Digital Asset Market Overview"},
-  unitConverter:{section:"unitWorkspace",title:"Measurement &amp; Measurement &amp; Unit Converter"},
+  unitConverter:{section:"unitWorkspace",title:"Measurement & Unit Converter"},
   operations:{section:"operationsWorkspace",title:"Operations Management"},
-  workHub:{section:"workHubWorkspace",title:"WorkHub · Productivity & Collaboration"},
-  enterpriseOS:{section:"enterpriseOSWorkspace",title:"Enterprise Management Suite · Business Management"},
+  workHub:{section:"workHubWorkspace",title:"Work Management & Collaboration"},
+  enterpriseOS:{section:"enterpriseOSWorkspace",title:"Enterprise Management Suite"},
   suiteHub:{section:"suiteHub",title:"Integrated Productivity Suites"},
-  globalSoftwareCenter:{section:"globalSoftwareCenter",title:"Global Software &amp; Services Directory"},
-  shoppingMarketplace:{section:"shoppingMarketplace",title:"WORLDHUB Shopping · Global Store Finder"},
-  competitorIntel:{section:"competitorIntel",title:"Competitive Intelligence Center Center"},
-  aiAssistant:{section:"aiAssistant",title:"WORLDHUB AI Assistant · ChatGPT"},
-  worldExcel:{section:"businessSuite",child:"worldExcel",title:"World Excel"},
-  erpWorkspace:{section:"businessSuite",child:"erpWorkspace",title:"ERP Inventory & Sales"},
-  erpAccounting:{section:"businessSuite",child:"erpAccounting",title:"General Ledger"},
-  nasaData:{section:"nasaData",title:"NASA Open Science Portal"},
-  globalData:{section:"globalData",title:"Global Data &amp; Indicators Directory"},
+  globalSoftwareCenter:{section:"globalSoftwareCenter",title:"Global Software & Services Directory"},
+  shoppingMarketplace:{section:"shoppingMarketplace",title:"Global Shopping Marketplace"},
+  competitorIntel:{section:"competitorIntel",title:"Competitive Intelligence Center"},
+  aiAssistant:{section:"aiAssistant",title:"ChatGPT AI Workspace"},
+  worldExcel:{section:"businessSuite",child:"worldExcel",title:"Spreadsheet & Data Workspace"},
+  erpWorkspace:{section:"businessSuite",child:"erpWorkspace",title:"Inventory & Sales Management"},
+  erpAccounting:{section:"businessSuite",child:"erpAccounting",title:"General Ledger & Financial Accounting"},
+  nasaData:{section:"nasaData",title:"NASA Open Science & Research Portal"},
+  globalData:{section:"globalData",title:"Global Data & Indicators Directory"},
   worldWebExplorer:{section:"worldWebExplorer",title:"Global Website Discovery"},
-  historicalData:{section:"historicalData",title:"World Bank Historical Indicators"},
-  explore:{section:"explore",title:"Explore Categories"},
-  account:{section:"account",title:"Account & Security"},
+  historicalData:{section:"historicalData",title:"World Bank Historical Indicators Explorer"},
+  explore:{section:"explore",title:"Explore Topics & Categories"},
+  account:{section:"account",title:"Account & Profile Management"},
   cloud:{section:"cloud",title:"Cloud Listing Workspace"},
   publicListings:{section:"publicListings",title:"Public Listings Directory"},
   messaging:{section:"messaging",title:"Secure Community Messaging"},
   workspace:{section:"workspace",title:"Personal Productivity Workspace"},
-  adminPanel:{section:"adminPanel",title:"Admin Moderation"}
- };
+  adminPanel:{section:"adminPanel",title:"Content Moderation Console"}
+ };;
  function showHome(updateUrl=true){
   body.classList.remove("tool-mode");body.classList.add("dashboard-mode");
   document.querySelectorAll(".tool-active,.tool-subactive").forEach(x=>x.classList.remove("tool-active","tool-subactive"));
