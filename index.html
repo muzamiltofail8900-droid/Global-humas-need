@@ -3361,7 +3361,7 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
   if(id==="ohlc-quality"){
    body='<div class="wh-room-panel"><div class="wh-room-label">MARKET DATA QUALITY · LOCAL CSV</div><h3>'+t[1]+'</h3><p class="wh-room-muted">'+t[4]+' Paste a CSV with Date, Open, High, Low and Close columns; Volume is optional. No prices are fetched and no trading conclusions are produced.</p><label style="display:grid;gap:7px;font-size:12px;font-weight:750">OHLC CSV data<textarea id="whOhlcCsv" class="wh-room-editor" style="min-height:190px" spellcheck="false" placeholder="Date,Open,High,Low,Close,Volume&#10;2026-01-01,100,108,98,105,1200"></textarea></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="wh-room-btn" id="whOhlcCheck">Check data quality</button><button type="button" class="wh-room-btn alt" id="whOhlcExample">Load example</button></div><div class="wh-room-result" id="whOhlcResult" aria-live="polite">Paste a dataset or load the example to begin.</div></div>';
    bind=()=>{
-    $("whOhlcExample").onclick=()=>{$("whOhlcCsv").value="Date,Open,High,Low,Close,Volume\\n2026-01-01,100,108,98,105,1200\\n2026-01-02,105,110,103,107,1350\\n2026-01-03,107,109,101,103,980";$("whOhlcResult").textContent="Example loaded. Select Check data quality."};
+    $("whOhlcExample").onclick=()=>{$("whOhlcCsv").value="Date,Open,High,Low,Close,Volume\n2026-01-01,100,108,98,105,1200\n2026-01-02,105,110,103,107,1350\n2026-01-03,107,109,101,103,980";$("whOhlcResult").textContent="Example loaded. Select Check data quality."};
     $("whOhlcCheck").onclick=()=>{
      const out=$("whOhlcResult");
      try{
@@ -3379,8 +3379,8 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
        if("volume" in index){const raw=String(row[parsed.headers[index.volume]]??"").trim(),v=Number(raw);if(raw&&(!Number.isFinite(v)||v<0))issues.push("Row "+line+": Volume must be a non-negative number.");}
        if(numeric&&rawDate&&Number.isFinite(date))validRows++;
       });
-      const summary="Rows checked: "+parsed.objects.length+"\\nRows with valid date and OHLC numbers: "+validRows+"\\nIssues found: "+issues.length;
-      out.textContent=summary+(issues.length?"\\n\\n"+issues.slice(0,12).join("\\n")+(issues.length>12?"\\n…and "+(issues.length-12)+" more.":""):"\\n\\nNo structural issues found in the checked fields.");
+      const summary="Rows checked: "+parsed.objects.length+"\nRows with valid date and OHLC numbers: "+validRows+"\nIssues found: "+issues.length;
+      out.textContent=summary+(issues.length?"\n\n"+issues.slice(0,12).join("\n")+(issues.length>12?"\n…and "+(issues.length-12)+" more.":""):"\n\nNo structural issues found in the checked fields.");
      }catch(error){out.textContent="Could not check this dataset: "+error.message}
     };
    };
