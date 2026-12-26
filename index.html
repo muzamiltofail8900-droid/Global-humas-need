@@ -273,6 +273,52 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 @media(max-width:820px){.wrap{padding-left:13px;padding-right:13px}.worldhub-topbar{margin:0 -13px!important;padding:9px 12px!important}.worldhub-main-nav .menu-panel{top:108px;max-height:72vh;overflow:auto}.worldhub-main-nav .wh-menu-grid{grid-template-columns:1fr 1fr;min-width:0}.hero{border-radius:18px}.worldhub-main-nav{padding-bottom:3px}}
 @media(max-width:480px){.worldhub-main-nav .wh-menu-grid{grid-template-columns:1fr}.worldhub-main-nav .menu-panel{left:8px;right:8px}.wh-welcome{gap:12px}}
 </style>
+<style id="worldhub-focused-home-search">
+/* Focused home: only navigation and the global search launcher are visible. */
+body.dashboard-mode main>#worldhubBuildNotice,
+body.dashboard-mode main>.hero,
+body.dashboard-mode main>.portal-welcome,
+body.dashboard-mode main>.section,
+body.dashboard-mode main>section:not(#homeDashboard){display:none!important}
+body.dashboard-mode main>#homeDashboard{display:block!important;padding-top:0!important;margin:0!important}
+body.dashboard-mode #homeDashboard>section:not(#whHomeLauncher){display:none!important}
+body.dashboard-mode #whHomeLauncher{display:block!important}
+body.tool-mode main>#homeDashboard{display:none!important}
+body.tool-mode main>section.tool-active{display:block!important}
+#whHomeLauncher{min-height:calc(100vh - 118px);padding:clamp(26px,5vw,70px) 12px 48px;background:radial-gradient(ellipse at 12% 0%,#dff5f1 0,transparent 38%),radial-gradient(ellipse at 92% 20%,#e8edff 0,transparent 34%),#f7f9fc}
+.wh-launcher-wrap{max-width:1020px;margin:0 auto}
+.wh-launcher-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:28px}
+.wh-launcher-kicker{font-size:10px;letter-spacing:.16em;font-weight:900;color:#087e8b}
+.wh-launcher-heading h1{margin:10px 0 8px;font-size:clamp(29px,4.8vw,48px);line-height:1.08;letter-spacing:-.055em;color:#10263c}
+.wh-launcher-heading p{margin:0;color:#65768b;font-size:15px}
+.wh-live-pill{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 12px;border:1px solid #d6e5e9;border-radius:999px;background:#fff;color:#476276;font-size:11px;font-weight:800}
+.wh-live-pill i{width:7px;height:7px;border-radius:50%;background:#16a078;box-shadow:0 0 0 4px #16a07820}
+.wh-global-search{display:flex;align-items:center;gap:13px;padding:8px 13px 8px 18px;border:1px solid #d5e0eb;border-radius:17px;background:#fff;box-shadow:0 14px 38px #1b365014;transition:border-color .18s,box-shadow .18s}
+.wh-global-search:focus-within{border-color:#0b8992;box-shadow:0 0 0 4px #0b89921a,0 14px 38px #1b365014}
+.wh-global-search>span{font-size:27px;color:#087e8b}
+.wh-global-search input{flex:1;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding:13px 0!important;color:#14283e;font-size:16px}
+.wh-global-search kbd{padding:5px 8px;border:1px solid #dce5ed;border-radius:7px;background:#f7f9fb;color:#78879a;font-size:11px}
+.wh-global-search button{width:30px;height:30px;border:0;border-radius:8px;background:#f1f5f8;color:#52657a;font-size:20px;cursor:pointer}
+.wh-search-meta{margin:14px 3px 20px;color:#748398;font-size:12px}
+.wh-search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 28px}
+.wh-search-result{display:flex;align-items:center;gap:12px;width:100%;min-width:0;padding:14px;border:1px solid #e0e8ef;border-radius:13px;background:#fff;text-align:left;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+.wh-search-result:hover{transform:translateY(-2px);border-color:#a7d4d5;box-shadow:0 9px 24px #1b365012}
+.wh-search-result .wh-result-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:11px;background:#eaf5f5;font-size:18px}
+.wh-search-result .wh-result-copy{display:grid;gap:3px;min-width:0;flex:1}
+.wh-search-result b{font-size:13px;color:#1c3046}
+.wh-search-result small{font-size:11px;color:#77869a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wh-search-result em{font-style:normal;color:#087e8b;font-size:18px}
+.wh-home-shortcuts{margin-top:34px}
+.wh-shortcut-title{margin-bottom:12px;font-size:10px;font-weight:900;letter-spacing:.14em;color:#718198}
+.wh-shortcut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.wh-shortcut-grid button{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:11px;text-align:left;padding:15px;border:1px solid #e0e8ef;border-radius:14px;background:#fff;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+.wh-shortcut-grid button:hover{transform:translateY(-2px);border-color:#a7d4d5;box-shadow:0 9px 24px #1b365012}
+.wh-shortcut-grid button>span{grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#eef4ff;font-size:19px}
+.wh-shortcut-grid b{font-size:12px;color:#20364e}
+.wh-shortcut-grid small{margin-top:3px;font-size:10px;color:#8190a2}
+@media(max-width:900px){.worldhub-topbar{position:sticky;top:0}.worldhub-main-nav{gap:4px}.wh-launcher-heading{align-items:flex-start}}
+@media(max-width:620px){#whHomeLauncher{min-height:calc(100vh - 145px);padding:30px 5px}.wh-launcher-heading{display:block}.wh-live-pill{margin-top:16px}.wh-global-search{gap:8px;padding-left:12px}.wh-global-search input{font-size:14px}.wh-global-search kbd{display:none}.wh-search-results{grid-template-columns:1fr}.wh-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wh-shortcut-grid button{padding:12px 10px;grid-template-columns:32px 1fr;column-gap:8px}.wh-shortcut-grid button>span{width:32px;height:32px}}
+</style>
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
@@ -310,6 +356,23 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px;border-radius:12px;background:#f5f8fc"><div><strong id="whPrefPreview" style="font-size:13px;color:#142238">Preview loading…</strong><p id="whPrefStatus" role="status" style="margin:4px 0 0;font-size:11px;color:#64748b">Preferences stay in this browser only.</p></div><button type="button" class="btn secondary small" id="whPrefReset">Reset preferences</button></div>
 </section>
 <section id="homeDashboard" aria-label="Main tools dashboard">
+<section id="whHomeLauncher" aria-label="WORLDHUB home and website search">
+ <div class="wh-launcher-wrap">
+  <div class="wh-launcher-heading"><div><span class="wh-launcher-kicker">YOUR WORLD · ONE WORKSPACE</span><h1>What would you like to open?</h1><p>Search all available WORLDHUB tools, workspaces and platform categories.</p></div><span class="wh-live-pill"><i></i> Workspace ready</span></div>
+  <div class="wh-global-search"><span aria-hidden="true">⌕</span><input id="whGlobalSearch" type="search" autocomplete="off" placeholder="Search tools, services, business, AI, countries…" aria-label="Search all WORLDHUB tools"><kbd> / </kbd><button type="button" id="whClearSearch" aria-label="Clear search">×</button></div>
+  <div id="whSearchMeta" class="wh-search-meta">Browse tools from the top menu, or start typing to search the whole website.</div>
+  <div id="whSearchResults" class="wh-search-results" aria-live="polite" hidden></div>
+  <div id="whHomeShortcuts" class="wh-home-shortcuts"><div class="wh-shortcut-title">QUICK ACCESS</div><div class="wh-shortcut-grid">
+   <button type="button" data-open-tool="globalSoftwareCenter"><span>🌍</span><b>Worldwide platforms</b><small>Browse global services</small></button>
+   <button type="button" data-open-tool="aiAssistant"><span>✦</span><b>AI assistant</b><small>Open AI workspace</small></button>
+   <button type="button" data-open-tool="workHub"><span>▣</span><b>WorkHub</b><small>Projects and productivity</small></button>
+   <button type="button" data-open-tool="operations"><span>▤</span><b>Business operations</b><small>Business workspace</small></button>
+   <button type="button" data-open-tool="competitorIntel"><span>◫</span><b>Competitor insights</b><small>Platform directory</small></button>
+   <button type="button" data-open-tool="account"><span>⚙</span><b>Settings &amp; device</b><small>Account preferences</small></button>
+  </div></div>
+ </div>
+</section>
+
 <section id="worldhubOverview" aria-label="WORLDHUB dashboard overview"><div class="wh-dashboard">
 <aside class="wh-sidebar"><div class="wh-side-brand">◈ WORLDHUB</div><div class="wh-side-label">Workspace</div>
 <button class="wh-side-link active" data-wh-home>▦ &nbsp; Dashboard</button><button class="wh-side-link" data-open-tool="competitorIntel">◫ &nbsp; Competitor Intelligence</button><button class="wh-side-link" data-open-tool="globalSoftwareCenter">▤ &nbsp; Software Center</button><button class="wh-side-link" data-open-tool="workHub">♧ &nbsp; WorkHub</button><div class="wh-side-label">Business tools</div><button class="wh-side-link" data-open-tool="operations">▣ &nbsp; Operations</button><button class="wh-side-link" data-open-tool="worldExcel">▦ &nbsp; World Excel</button><button class="wh-side-link" data-open-tool="erpAccounting">▧ &nbsp; General Ledger</button><button class="wh-side-link" data-open-tool="shoppingMarketplace">🛍 &nbsp; Shopping</button><div class="wh-side-label">Account</div><button class="wh-side-link" data-open-tool="account">⚙ &nbsp; Account &amp; Settings</button></aside>
@@ -2137,5 +2200,37 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
 })();
 </script>
 
+<script id="worldhub-global-search-engine">
+(()=> {
+ const input=document.getElementById("whGlobalSearch"),results=document.getElementById("whSearchResults"),meta=document.getElementById("whSearchMeta"),shortcuts=document.getElementById("whHomeShortcuts"),clear=document.getElementById("whClearSearch");
+ if(!input||!results||input.dataset.ready==="1")return;input.dataset.ready="1";
+ const normal=s=>String(s||"").normalize("NFKD").toLowerCase().replace(/[^a-z0-9\s-]/g," ").replace(/\s+/g," ").trim();
+ const icons={aiAssistant:"✦",globalSoftwareCenter:"🌍",operations:"▤",workHub:"▣",competitorIntel:"◫",worldExcel:"▦",erpWorkspace:"▧",erpAccounting:"▤",shoppingMarketplace:"🛍",account:"⚙",quickTools:"⚡",professionalTools:"✧",countryExplorer:"🌐",liveDataCenter:"◉",nasaData:"🚀",unitConverter:"⇄",cloud:"☁"};
+ function collect(){
+  const seen=new Map();
+  document.querySelectorAll("[data-open-tool]").forEach(el=>{
+   const key=el.getAttribute("data-open-tool");if(!key)return;
+   const label=(el.innerText||el.getAttribute("aria-label")||key).replace(/\s+/g," ").trim();
+   if(!seen.has(key)||label.length>seen.get(key).title.length)seen.set(key,{key,title:label,icon:icons[key]||"◈",category:el.closest(".menu-group")?.querySelector("summary")?.innerText?.trim()||"WORLDHUB tools",hay:normal(label+" "+key)});
+  });
+  const extra=[...document.querySelectorAll("#worldwideToolsMenuCategories [data-worldwide-category]")];
+  extra.forEach(el=>{const title=(el.innerText||"").trim();const key="globalSoftwareCenter";const category=el.dataset.worldwideCategory||"all";const id="category:"+normal(category);if(!seen.has(id))seen.set(id,{key,title,icon:"🌐",category:"Worldwide platform category",hay:normal(title+" "+category+" worldwide platforms")})});
+  return [...seen.values()];
+ }
+ let index=collect();
+ function openItem(item){if(!item)return;input.value="";results.hidden=true;shortcuts.hidden=false;meta.textContent="Browse tools from the top menu, or start typing to search the whole website.";const target=[...document.querySelectorAll('[data-open-tool]')].find(el=>el.dataset.openTool===item.key&&(item.title===" "||normal(el.innerText).includes(normal(item.title).slice(0,18))))||document.querySelector('[data-open-tool="'+item.key+'"]');if(target)target.click()}
+ function render(){
+  index=collect();const q=normal(input.value);results.replaceChildren();
+  if(!q){results.hidden=true;shortcuts.hidden=false;meta.textContent="Browse tools from the top menu, or start typing to search the whole website.";return}
+  const terms=q.split(" ");const matches=index.map(item=>({...item,score:terms.reduce((n,t)=>n+(item.hay.includes(t)?(item.hay.startsWith(t)?4:2):0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title)).slice(0,30);
+  shortcuts.hidden=true;results.hidden=false;meta.textContent=matches.length?matches.length+" matching tools and sections":"No matching WORLDHUB tools found. Try another keyword.";
+  if(!matches.length){const empty=document.createElement("div");empty.className="wh-search-meta";empty.textContent="Try: AI, business, ERP, Excel, shopping, countries, data, platforms.";results.append(empty);return}
+  matches.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="wh-search-result";const ico=document.createElement("span");ico.className="wh-result-icon";ico.textContent=item.icon;const copy=document.createElement("span");copy.className="wh-result-copy";const title=document.createElement("b");title.textContent=item.title;const sub=document.createElement("small");sub.textContent=item.category+" · "+item.key;copy.append(title,sub);const arrow=document.createElement("em");arrow.textContent="›";b.append(ico,copy,arrow);b.addEventListener("click",()=>openItem(item));results.append(b)});
+ }
+ input.addEventListener("input",render);clear.addEventListener("click",()=>{input.value="";render();input.focus()});
+ document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement?.tagName||"")){e.preventDefault();input.focus()}if(e.key==="Escape"&&document.activeElement===input){input.value="";render();input.blur()}});
+ document.querySelectorAll(".portal-nav .menu-group>summary").forEach(summary=>summary.addEventListener("click",()=>setTimeout(()=>{index=collect()},0)));
+})();
+</script>
 </body>
 </html>
