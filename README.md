@@ -69,9 +69,9 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 
 ## Deployment
 
-- Supabase Edge Function `worldhub-web` is active at version 39 and serves the current dashboard, Operations Center, WorkHub, Enterprise OS, Integration Review, health diagnostics, support, privacy notice, PWA manifest, icon, sitemap, robots.txt and service worker. The public `/health` and `/api/status` routes provide service diagnostics. The source builder regenerates embedded pages from the canonical repository files.
+- Supabase Edge Function `worldhub-web` is active at version 43 and serves the current dashboard, Operations Center, WorkHub, Enterprise OS, Integration Review, health diagnostics, support, privacy notice, PWA manifest, icon, sitemap, robots.txt and service worker. The public `/health` and `/api/status` routes provide service diagnostics. The source builder regenerates embedded pages from the canonical repository files.
 - The one-click System Check at `health.html` tests GitHub Pages assets and the corresponding Supabase-hosted routes.
-- The service-worker app-shell cache is currently `worldhub-cache-v97`; it includes the Integration Review page and preserves unrelated caches on the same origin.
+- The service-worker app-shell cache is currently `worldhub-cache-v105`; it includes the Integration Review page and preserves unrelated caches on the same origin.
 - The 26 Dec 2026 workspace design refresh standardizes tool title bars, card surfaces, KPI tiles, form controls, table readability and mobile overflow handling across the main dashboard, Operations Center, WorkHub and Enterprise OS. This is a presentation update; it does not create missing third-party integrations or convert local-first modules into a shared production ERP.
 - The homepage exposes the registered workspace routes through categorized navigation. The `New & Updated · Release 01` menu contains exactly ten entries. The official provider directory contains 213 outbound website links; the separate directory total of 223 includes ten WORLDHUB workspaces.
 - Latest verified homepage and Integration Review checks for commit `c36584b115504eb8a2256eaf4753e689e0cd1a78`:
