@@ -32,7 +32,7 @@ try {
   await page.evaluate(() => document.dispatchEvent(new CustomEvent("worldhub:open-platform", { detail: { url: "https://gemini.google.com/" } })));
   await page.locator("#whViewerBlocked").waitFor({ state: "visible" });
   assert.equal(await page.locator("#whViewerFrame").isVisible(), false);
-  assert.match(await page.locator("#whViewerBlockedText").textContent(), /does not permit embedded viewing/i);
+  assert.match(await page.locator("#whViewerBlockedText").textContent(), /does not allow its page to be displayed inside another website/i);
   await page.locator("#whViewerClose").click();
 
   // Verify same-tab handoff for common AI providers that block embedding.
