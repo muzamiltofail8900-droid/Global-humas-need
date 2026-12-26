@@ -23,7 +23,7 @@ let checked = 0;
 for (const [, attrs, code] of scripts) {
   if (!code.trim() || /\bsrc\s*=/.test(attrs) || /\btype\s*=\s*["'](?:module|application\/ld\+json|application\/json)["']/.test(attrs)) continue;
   try { new vm.Script(code, { filename: "index.html:inline-script-" + (++checked) }); }
-  catch (error) { errors.push("Inline JavaScript syntax error: " + error.message); }
+  catch (error) { errors.push("Inline JavaScript syntax error in script " + checked + ": " + error.stack); }
 }
 try { new vm.Script(fs.readFileSync(path.join(root, "sw.js"), "utf8"), { filename: "sw.js" }); }
 catch (error) { errors.push("Service worker syntax error: " + error.message); }
