@@ -487,6 +487,94 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
 }
 </style>
 
+
+<style id="worldhub-strong-header-refresh-dec26">
+/* Definitive two-tier masthead: prominent identity first, readable navigation directly below. */
+#worldhubSiteHeader.worldhub-topbar{
+ position:sticky!important;top:0!important;z-index:1500!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:12px!important;
+ min-height:0!important;padding:17px 30px 12px!important;margin:0 -28px!important;
+ overflow:visible!important;background:rgba(255,255,255,.985)!important;
+ border-bottom:1px solid #dbe5ef!important;
+ box-shadow:0 12px 32px rgba(20,42,70,.10)!important;
+}
+#worldhubSiteHeader>.brand{
+ display:flex!important;align-items:center!important;align-self:flex-start!important;
+ gap:15px!important;width:max-content!important;max-width:100%!important;
+ font-size:clamp(31px,3.1vw,42px)!important;font-weight:1000!important;
+ letter-spacing:.075em!important;line-height:1!important;
+}
+#worldhubSiteHeader>.brand .mark{
+ flex:0 0 66px!important;width:66px!important;height:66px!important;
+ border-radius:20px!important;font-size:36px!important;
+ background:linear-gradient(135deg,#00a6a6 0%,#2864e8 52%,#9148dc 100%)!important;
+ box-shadow:0 10px 24px rgba(49,91,214,.27)!important;
+}
+#worldhubSiteHeader>.brand>span:last-child{
+ font-size:inherit!important;font-weight:1000!important;letter-spacing:.075em!important;
+ background:linear-gradient(95deg,#087e8b 0%,#315bd6 43%,#9148dc 76%,#e15a85 100%)!important;
+ background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+#worldhubSiteHeader>.brand>span:last-child:after{
+ content:"DISCOVER  •  CONNECT  •  GROW";display:block;margin-top:7px;
+ font-size:10px;font-weight:850;letter-spacing:.24em;line-height:1.2;
+ color:#718198;-webkit-text-fill-color:#718198;
+}
+#worldhubSiteHeader .worldhub-main-nav{
+ display:flex!important;flex:1 1 auto!important;align-items:center!important;
+ justify-content:flex-start!important;flex-wrap:wrap!important;gap:8px!important;
+ width:100%!important;min-width:0!important;overflow:visible!important;
+ padding:11px 0 2px!important;border-top:1px solid #e8eef5!important;
+}
+#worldhubSiteHeader .worldhub-main-nav>a,
+#worldhubSiteHeader .worldhub-main-nav>.menu-group>summary{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:44px!important;padding:12px 17px!important;border:1px solid #e0e8f0!important;
+ border-radius:12px!important;background:#f8fafc!important;color:#293d57!important;
+ font-size:14px!important;font-weight:800!important;line-height:1.2!important;
+ letter-spacing:.01em!important;white-space:nowrap!important;
+}
+#worldhubSiteHeader .worldhub-main-nav>a:hover,
+#worldhubSiteHeader .worldhub-main-nav>.menu-group>summary:hover,
+#worldhubSiteHeader .worldhub-main-nav>.menu-group[open]>summary{
+ background:linear-gradient(110deg,#e8f6f5,#eef1ff)!important;
+ border-color:#a9d1d2!important;color:#087e8b!important;
+}
+#worldhubSiteHeader .worldhub-main-nav .menu-group{position:relative!important;flex:0 0 auto!important}
+#worldhubSiteHeader .worldhub-main-nav .menu-panel{
+ position:absolute!important;top:calc(100% + 8px)!important;left:0!important;right:auto!important;
+ z-index:1600!important;min-width:250px!important;max-width:min(350px,90vw)!important;
+ padding:9px!important;border:1px solid #dce6ef!important;border-radius:15px!important;
+ background:#fff!important;box-shadow:0 20px 44px rgba(20,42,70,.18)!important;
+}
+#worldhubSiteHeader .worldhub-main-nav .menu-panel>a{
+ display:flex!important;align-items:center!important;min-height:43px!important;
+ padding:11px 13px!important;border-radius:9px!important;font-size:13px!important;
+ font-weight:700!important;color:#344a65!important;white-space:normal!important;
+}
+#worldhubSiteHeader .worldhub-main-nav .menu-panel>a:hover{background:#edf7f7!important;color:#087e8b!important}
+#worldhubSiteHeader .worldhub-main-nav .worldhub-signin{background:linear-gradient(110deg,#087e8b,#315bd6)!important;color:#fff!important}
+@media(max-width:820px){
+ #worldhubSiteHeader.worldhub-topbar{gap:9px!important;padding:13px 15px 10px!important;margin:0 -13px!important}
+ #worldhubSiteHeader>.brand{font-size:31px!important;gap:12px!important}
+ #worldhubSiteHeader>.brand .mark{flex-basis:54px!important;width:54px!important;height:54px!important;font-size:29px!important;border-radius:16px!important}
+ #worldhubSiteHeader>.brand>span:last-child:after{font-size:9px;letter-spacing:.19em;margin-top:6px}
+ #worldhubSiteHeader .worldhub-main-nav{gap:7px!important;padding-top:9px!important}
+ #worldhubSiteHeader .worldhub-main-nav>a,
+ #worldhubSiteHeader .worldhub-main-nav>.menu-group>summary{min-height:41px!important;padding:10px 13px!important;font-size:13px!important}
+ #worldhubSiteHeader .worldhub-main-nav .menu-panel{top:calc(100% + 5px)!important;max-height:62vh!important;overflow:auto!important}
+}
+@media(max-width:440px){
+ #worldhubSiteHeader>.brand{font-size:27px!important;gap:10px!important}
+ #worldhubSiteHeader>.brand .mark{flex-basis:49px!important;width:49px!important;height:49px!important;font-size:26px!important}
+ #worldhubSiteHeader .worldhub-main-nav{gap:6px!important}
+ #worldhubSiteHeader .worldhub-main-nav>a,
+ #worldhubSiteHeader .worldhub-main-nav>.menu-group>summary{min-height:39px!important;padding:9px 11px!important;font-size:12px!important}
+}
+</style>
+
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
