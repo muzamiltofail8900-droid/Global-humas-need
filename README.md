@@ -71,10 +71,16 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 
 - Supabase Edge Function `worldhub-web` is active at version 59 and serves the current dashboard, Operations Center, WorkHub, Enterprise OS, Integration Review, health diagnostics, support, privacy notice, PWA manifest, icon, sitemap, robots.txt and service worker. The public `/health` and `/api/status` routes provide service diagnostics. The source builder regenerates embedded pages from the canonical repository files.
 - The one-click System Check at `health.html` tests GitHub Pages assets and the corresponding Supabase-hosted routes.
-- The service-worker app-shell cache is currently `worldhub-cache-v110`; it includes the Integration Review page and preserves unrelated caches on the same origin.
+- The service-worker app-shell cache is currently `worldhub-cache-v111`; it includes the Integration Review page and preserves unrelated caches on the same origin.
 - The 26 Dec 2026 workspace design refresh standardizes tool title bars, card surfaces, KPI tiles, form controls, table readability and mobile overflow handling across the main dashboard, Operations Center, WorkHub and Enterprise OS. This is a presentation update; it does not create missing third-party integrations or convert local-first modules into a shared production ERP.
 - The homepage exposes the registered workspace routes through categorized navigation. The `New & Updated · Release 01` menu contains exactly ten entries. The official provider directory contains 213 outbound website links; the separate directory total of 223 includes ten WORLDHUB workspaces.
-- Latest verified release checks for commit `c2dd3e57065a3d5e5e5219379405d2d7bc9173ac` (26 December 2026):
+- Latest fully verified release checks for commit `3070bdacb8d26eb48f5bfdd0f41c953bc066b427` (26 December 2026):
+  - [GitHub Pages deployment run 51991900016](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51991900016)
+  - [App validation run 51991899911](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51991899911)
+  - [Website quality checks run 51991899836](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51991899836)
+  - [Archive validation run 51991899861](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51991899861)
+
+- Previous hosted release checks for commit `c2dd3e57065a3d5e5e5219379405d2d7bc9173ac` (26 December 2026):
   - [Deploy WORLDHUB everywhere run 51990695309](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51990695309)
   - [App validation run 51990695292](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51990695292)
   - [Website quality checks run 51990695315](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51990695315)
@@ -89,7 +95,7 @@ See [Google Play release checklist](docs/PLAY-STORE-RELEASE-CHECKLIST.md) for th
 The active `worldhub-web` Edge Function is at:
 https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/
 
-Supabase security, performance and health checks are complete. Eight unused-index notices are informational and may be expected while tables have little activity. All current public application tables have row-level security enabled. Keep service-role and secret keys server-side; only publishable keys may be used in public clients. Configure the Supabase Auth Site URL and allowed redirect URLs for the final HTTPS domain before public sign-up.
+Supabase security, performance and health checks are complete. 13 unused-index notices are informational and may be expected while tables have little activity. All current public application tables have row-level security enabled. Keep service-role and secret keys server-side; only publishable keys may be used in public clients. Configure the Supabase Auth Site URL and allowed redirect URLs for the final HTTPS domain before public sign-up.
 
 ## Android build
 
