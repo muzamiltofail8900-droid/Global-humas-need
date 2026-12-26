@@ -1883,7 +1883,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
  [...new Set(apps.map(a=>a[1]))].forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("universalSoftwareCategory").appendChild(o)});
  function render(){const q=$("universalSoftwareSearch").value.trim().toLowerCase(),cat=$("universalSoftwareCategory").value;const rows=apps.filter(a=>(cat==="all"||a[1]===cat)&&a.slice(0,4).join(" ").toLowerCase().includes(q));root.innerHTML=rows.map(a=>'<article class="tile"><div class="emoji">🧰</div><h3>'+esc(a[0])+'</h3><p>'+esc(a[2])+'</p><p style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px">'+(a[4]?'<button class="btn small" type="button" data-worldhub-route="'+esc(a[4])+'">Open workspace</button>':'<a class="btn small" href="'+esc(a[3])+'" target="_blank" rel="noopener noreferrer">Open official platform ↗</a>')+'</p></article>').join("");$("universalSoftwareCount").textContent=rows.length+" of "+apps.length+" software destinations shown."}
  $("universalSoftwareSearch").addEventListener("input",render);$("universalSoftwareCategory").addEventListener("change",render);
- $("universalWebSearch").addEventListener("click",()=>{const q=$("universalSoftwareSearch").value.trim()||"online software applications";window.open("https://www.google.com/search?q="+encodeURIComponent(q+" software official website"),"_blank","noopener,noreferrer")});
+ $("universalWebSearch").addEventListener("click",()=>{const q=$("universalSoftwareSearch").value.trim()||"online software applications";document.dispatchEvent(new CustomEvent("worldhub:open-platform",{detail:{url:"https://www.google.com/search?q="+encodeURIComponent(q+" software official website")}}))});
 
  $("universalSoftwareClose").addEventListener("click",()=>{$("universalSoftwareFrame").src="about:blank";$("universalSoftwarePreview").hidden=true});
  root.addEventListener("click",e=>{const b=e.target.closest("[data-worldhub-route]");if(b)document.querySelector('[data-open-tool="'+b.dataset.worldhubRoute+'"]')?.click()});
@@ -2013,6 +2013,62 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
 </script>
 <script id="worldhub-regional-preferences-js">
 (()=>{const ids=["whPrefLanguage","whPrefCurrency","whPrefTimezone"],els=ids.map(id=>document.getElementById(id)),preview=document.getElementById("whPrefPreview"),status=document.getElementById("whPrefStatus"),reset=document.getElementById("whPrefReset");if(els.some(x=>!x)||!preview||!status||!reset)return;const key="worldhub_regional_preferences_v1";const defaults={language:"en",currency:"PKR",timezone:"auto"};let prefs={...defaults};try{const saved=JSON.parse(localStorage.getItem(key)||"{}");if(saved&&typeof saved==="object")prefs={...defaults,...saved}}catch{}function safeTimeZone(){return prefs.timezone==="auto"?Intl.DateTimeFormat().resolvedOptions().timeZone:prefs.timezone}function render(message){els[0].value=prefs.language;els[1].value=prefs.currency;els[2].value=prefs.timezone;const locale={en:"en-US",ur:"ur-PK",ar:"ar",fr:"fr-FR",es:"es-ES",zh:"zh-CN"}[prefs.language]||"en-US";try{const date=new Intl.DateTimeFormat(locale,{dateStyle:"full",timeStyle:"short",timeZone:safeTimeZone()}).format(new Date());const amount=new Intl.NumberFormat(locale,{style:"currency",currency:prefs.currency,maximumFractionDigits:2}).format(12345.67);preview.textContent=date+" · "+amount;status.textContent=message||("Saved locally · "+safeTimeZone()+" · "+prefs.currency+" · "+prefs.language.toUpperCase())}catch{preview.textContent="Preview unavailable for this selection.";status.textContent="Choose another supported setting."}}function save(){prefs={language:els[0].value,currency:els[1].value,timezone:els[2].value};try{localStorage.setItem(key,JSON.stringify(prefs));render("Preferences saved on this device.")}catch{render("Browser storage unavailable; preferences may not persist.")}}els.forEach(el=>el.addEventListener("change",save));reset.addEventListener("click",()=>{prefs={...defaults};try{localStorage.removeItem(key)}catch{}render("Preferences reset to defaults.")});render("Preferences loaded from this device.");})();
+</script>
+
+
+<style id="worldhub-internal-platform-viewer-style">
+#worldhub-internal-platform-viewer{position:fixed;inset:0;z-index:10000;display:none;background:#f4f7fb}
+#worldhub-internal-platform-viewer.is-open{display:flex;flex-direction:column}
+#worldhub-internal-platform-viewer .wh-viewer-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#fff;border-bottom:1px solid #dce5ef;box-shadow:0 4px 16px #17243b12}
+#worldhub-internal-platform-viewer .wh-viewer-brand{font-weight:900;color:#087e8b;margin-right:auto}
+#worldhub-internal-platform-viewer button{border:1px solid #d5e0eb;background:#fff;color:#24364d;border-radius:9px;padding:9px 12px;font-weight:750;cursor:pointer}
+#worldhub-internal-platform-viewer button.primary{background:#087e8b;color:#fff;border-color:#087e8b}
+#worldhub-internal-platform-viewer .wh-viewer-address{min-width:0;flex:1 1 240px;color:#64748b;font-size:12px;overflow-wrap:anywhere}
+#worldhub-internal-platform-viewer .wh-viewer-notice{padding:8px 14px;background:#fff8e8;color:#805b16;font-size:12px;line-height:1.5;border-bottom:1px solid #f0dfb5}
+#worldhub-internal-platform-viewer iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#fff}
+@media(max-width:540px){#worldhub-internal-platform-viewer .wh-viewer-bar{gap:6px;padding:8px}#worldhub-internal-platform-viewer button{padding:8px 9px;font-size:11px}#worldhub-internal-platform-viewer .wh-viewer-brand{width:100%}}
+</style>
+<div id="worldhub-internal-platform-viewer" role="dialog" aria-modal="true" aria-label="WORLDHUB platform viewer">
+ <div class="wh-viewer-bar">
+  <span class="wh-viewer-brand">🌍 WORLDHUB · PLATFORM VIEWER</span>
+  <span class="wh-viewer-address" id="whViewerAddress">Choose a platform</span>
+  <button type="button" id="whViewerBack">← Back</button>
+  <button type="button" id="whViewerReload">Reload</button>
+  <button type="button" class="primary" id="whViewerExternal">Open in this tab</button>
+  <button type="button" id="whViewerClose">✕ Close</button>
+ </div>
+ <div class="wh-viewer-notice">Provider websites load inside WORLDHUB when they permit embedding. Some providers block embedded viewing for security or sign-in/payment requirements; use “Open in this tab” when that happens. Provider accounts and services remain independently operated.</div>
+ <iframe id="whViewerFrame" title="External platform displayed inside WORLDHUB" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+</div>
+<script id="worldhub-internal-platform-viewer-js">
+(()=> {
+ const shell=document.getElementById("worldhub-internal-platform-viewer"),frame=document.getElementById("whViewerFrame"),address=document.getElementById("whViewerAddress");
+ if(!shell||!frame||shell.dataset.ready==="1")return;shell.dataset.ready="1";
+ let current="",history=[];
+ const safeUrl=value=>{try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u:null}catch{return null}};
+ function show(value,push=true){
+  const u=safeUrl(value);if(!u)return;
+  if(u.origin===location.origin){location.href=u.href;return}
+  if(push&&current)history.push(current);
+  current=u.href;address.textContent=u.hostname+u.pathname;
+  frame.src=current;shell.classList.add("is-open");document.body.style.overflow="hidden";
+  document.getElementById("whViewerBack").disabled=!history.length;
+ }
+ function close(){shell.classList.remove("is-open");frame.src="about:blank";document.body.style.overflow="";current="";history=[]}
+ document.addEventListener("click",event=>{
+  const link=event.target.closest&&event.target.closest("a[href]");if(!link)return;
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const u=safeUrl(link.href);if(!u||u.origin===location.origin)return;
+  if(link.hasAttribute("download"))return;
+  event.preventDefault();event.stopImmediatePropagation();show(u.href);
+ },true);
+ document.addEventListener("worldhub:open-platform",event=>{if(event.detail&&event.detail.url)show(event.detail.url)});
+ document.getElementById("whViewerClose").addEventListener("click",close);
+ document.getElementById("whViewerReload").addEventListener("click",()=>{if(current)frame.src=current});
+ document.getElementById("whViewerBack").addEventListener("click",()=>{const previous=history.pop();if(previous)show(previous,false)});
+ document.getElementById("whViewerExternal").addEventListener("click",()=>{if(current)location.assign(current)});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&shell.classList.contains("is-open"))close()});
+})();
 </script>
 
 </body>
