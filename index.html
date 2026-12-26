@@ -433,22 +433,59 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 
+
+<style id="worldhub-clean-navigation-fix">
+/* Clean, predictable site navigation: one row on desktop, wrapped rows on phones. */
+#worldhubSiteHeader.worldhub-topbar{position:sticky;top:0;z-index:1200;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:20px;min-height:72px;padding:10px 22px!important;margin:0 -22px!important;overflow:visible;background:rgba(255,255,255,.98);border-bottom:1px solid #e3eaf1;box-shadow:0 5px 20px rgba(20,42,70,.06)}
+#worldhubSiteHeader .brand{flex:0 0 auto;display:flex;align-items:center;gap:10px;white-space:nowrap}
+#worldhubSiteHeader .worldhub-main-nav{display:flex;flex:1 1 auto;align-items:center;justify-content:flex-end;gap:4px;min-width:0;overflow:visible;flex-wrap:nowrap}
+#worldhubSiteHeader .worldhub-main-nav>a,#worldhubSiteHeader .worldhub-main-nav>.menu-group>summary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#34465d;font-size:12px;font-weight:750;line-height:1.25;text-decoration:none;white-space:nowrap;cursor:pointer}
+#worldhubSiteHeader .worldhub-main-nav>a:hover,#worldhubSiteHeader .worldhub-main-nav>.menu-group>summary:hover,#worldhubSiteHeader .worldhub-main-nav>.menu-group[open]>summary{background:#edf6f6;color:#087e8b}
+#worldhubSiteHeader .menu-group{position:relative;flex:0 0 auto}
+#worldhubSiteHeader .menu-group>summary{list-style:none}
+#worldhubSiteHeader .menu-group>summary::-webkit-details-marker{display:none}
+#worldhubSiteHeader .menu-chevron,.worldhub-main-nav .nav-chevron{font-size:14px;color:#8190a3}
+#worldhubSiteHeader .menu-panel{position:absolute!important;top:calc(100% + 8px)!important;left:0!important;right:auto!important;z-index:1300!important;display:none;min-width:225px;max-width:min(330px,90vw);max-height:min(68vh,560px);overflow:auto;padding:8px!important;border:1px solid #dfe7ef!important;border-radius:13px!important;background:#fff!important;box-shadow:0 16px 38px rgba(20,42,70,.16)!important;white-space:normal}
+#worldhubSiteHeader details[open]>.menu-panel{display:block!important}
+#worldhubSiteHeader .menu-panel>a{display:flex;align-items:center;min-height:39px;padding:10px 11px;border-radius:8px;color:#3c5068;font-size:12px;font-weight:650;line-height:1.4;text-decoration:none;white-space:normal}
+#worldhubSiteHeader .menu-panel>a:hover{background:#edf6f6;color:#087e8b}
+#worldhubSiteHeader .worldhub-nav-history{display:none!important}
+@media(max-width:1050px){#worldhubSiteHeader.worldhub-topbar{gap:10px;padding-inline:14px!important}#worldhubSiteHeader .worldhub-main-nav>a,#worldhubSiteHeader .worldhub-main-nav>.menu-group>summary{padding-inline:8px;font-size:11px}}
+@media(max-width:820px){
+ #worldhubSiteHeader.worldhub-topbar{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:10px 13px!important;margin:0 -13px!important}
+ #worldhubSiteHeader .brand{align-self:flex-start}
+ #worldhubSiteHeader .worldhub-main-nav{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:4px;width:100%;max-width:100%;overflow:visible;padding:2px 0 4px}
+ #worldhubSiteHeader .worldhub-main-nav>a,#worldhubSiteHeader .worldhub-main-nav>.menu-group>summary{min-height:36px;padding:8px 10px;font-size:11px}
+ #worldhubSiteHeader .menu-group{position:relative}
+ #worldhubSiteHeader .menu-panel{position:absolute!important;top:calc(100% + 5px)!important;left:0!important;right:auto!important;min-width:min(260px,calc(100vw - 30px));max-width:calc(100vw - 30px);max-height:58vh}
+ #worldhubSiteHeader .wh-account-menu .menu-panel{left:auto!important;right:0!important}
+}
+@media(max-width:420px){#worldhubSiteHeader .worldhub-main-nav{gap:2px}#worldhubSiteHeader .worldhub-main-nav>a,#worldhubSiteHeader .worldhub-main-nav>.menu-group>summary{padding:7px 8px;font-size:10.5px}}
+</style>
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
-<header class="worldhub-topbar">
+<header class="worldhub-topbar" id="worldhubSiteHeader">
 <a class="brand" href="./" aria-label="WORLDHUB home"><span class="mark">W</span><span>WORLDHUB</span></a>
 <nav class="portal-nav worldhub-main-nav" aria-label="Main navigation">
-<a class="nav-home" href="./">Home</a><a class="nav-home" href="#" data-open-tool="explore">Explore</a>
-<details class="menu-group"><summary>Services <span class="nav-chevron">⌄</span></summary><div class="menu-panel"><a href="#" data-open-tool="shoppingMarketplace">🛍️ Shopping marketplace</a><a href="#" data-open-tool="globalSoftwareCenter">🌐 Global services hub</a><a href="#" data-open-tool="suiteHub">Unified work suites</a><a href="./enterprise.html">Enterprise OS ↗</a><a href="#" data-open-tool="operations">Business operations</a></div></details>
-<details class="menu-group worldwide-tools-menu"><summary>🌍 Worldwide Tools <span class="nav-chevron">⌄</span></summary><div class="menu-panel"><a href="#" data-open-tool="globalSoftwareCenter" data-worldwide-category="all"><strong>🌐 All Worldwide Platforms</strong> · 213</a><div class="worldwide-tools-menu-label">Browse by category</div><div id="worldwideToolsMenuCategories" class="worldwide-tools-menu-categories"></div></div></details>
-<details class="menu-group"><summary>Insights <span class="nav-chevron">⌄</span></summary><div class="menu-panel"><a href="#" data-open-tool="globalData">Global data directory</a><a href="#" data-open-tool="worldWebExplorer">WorldWeb explorer</a><a href="#" data-open-tool="nasaData">NASA data hub</a><a href="#" data-open-tool="historicalData">Historical data explorer</a><a href="#" data-open-tool="liveDataCenter">Live data center</a><a href="#" data-open-tool="competitorIntel">Competitor intelligence · 23 platforms</a></div></details>
-<details class="menu-group"><summary>Workspace <span class="nav-chevron">⌄</span></summary><div class="menu-panel"><a href="#" data-open-tool="workHub">WorkHub · Projects &amp; Team</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="erpWorkspace">ERP Inventory &amp; Sales</a><a href="#" data-open-tool="erpAccounting">General Ledger</a><a href="#" data-open-tool="professionalTools">Professional tools</a><a href="#" data-open-tool="quickTools">Quick calculator</a><a href="#" data-open-tool="countryExplorer">World countries</a><a href="#" data-open-tool="crypto">Digital asset tracker</a><a href="#" data-open-tool="unitConverter">Unit converter</a><a href="#" data-open-tool="cloud">Cloud workspace</a><a href="#" data-open-tool="messaging">Messages</a><a id="adminMenuLink" href="#" data-open-tool="adminPanel" hidden>Admin</a></div></details>
-<details class="menu-group wh-mega-group"><summary>AI &amp; Research <span class="nav-chevron">⌄</span></summary><div class="menu-panel wh-menu-grid"><a href="#" data-open-tool="aiAssistant">✦ AI Assistant</a><a href="#" data-open-tool="competitorIntel">◫ Competitor intelligence</a><a href="#" data-open-tool="globalData">▤ Global data</a><a href="#" data-open-tool="liveDataCenter">◉ Live data center</a><a href="#" data-open-tool="nasaData">🚀 NASA data hub</a><a href="#" data-open-tool="historicalData">▦ History &amp; archives</a></div></details>
-<details class="menu-group wh-mega-group"><summary>Business &amp; Money <span class="nav-chevron">⌄</span></summary><div class="menu-panel wh-menu-grid"><a href="#" data-open-tool="operations">▣ Business operations</a><a href="#" data-open-tool="erpWorkspace">▧ ERP inventory</a><a href="#" data-open-tool="erpAccounting">▤ Accounting &amp; ledger</a><a href="#" data-open-tool="shoppingMarketplace">🛍 Marketplace</a><a href="#" data-open-tool="enterpriseOS">🏢 Enterprise OS</a><a href="#" data-open-tool="publicListings">🌐 Public listings</a></div></details>
-<details class="menu-group wh-mega-group"><summary>Device &amp; Utilities <span class="nav-chevron">⌄</span></summary><div class="menu-panel wh-menu-grid"><a href="#" data-open-tool="quickTools">⚡ Quick tools</a><a href="#" data-open-tool="unitConverter">⇄ Unit converter</a><a href="#" data-open-tool="worldExcel">▦ World Excel</a><a href="#" data-open-tool="cloud">☁ Cloud workspace</a><a href="#" data-open-tool="account">⚙ Device &amp; account settings</a><a href="#" data-open-tool="messaging">✉ Messages</a></div></details>
-<details class="menu-group wh-mega-group"><summary>Discover &amp; Learn <span class="nav-chevron">⌄</span></summary><div class="menu-panel wh-menu-grid"><a href="#" data-open-tool="explore">⌕ Explore topics</a><a href="#" data-open-tool="countryExplorer">🌍 Countries</a><a href="#" data-open-tool="worldWebExplorer">◎ WorldWeb explorer</a><a href="#" data-open-tool="globalSoftwareCenter">▤ Worldwide platforms</a><a href="#" data-open-tool="workHub">♧ WorkHub</a><a href="#" data-open-tool="professionalTools">✧ Professional tools</a></div></details>
-<a class="nav-home" href="./partners.html">🤝 Partner & Earn</a><a class="nav-home" href="./support.html">About</a><a class="worldhub-signin" href="#" data-open-tool="account">Sign in <span aria-hidden="true">→</span></a><a class="nav-health" href="./health.html" title="System check" aria-label="System check">✓</a>
+<a class="nav-home" href="./">Home</a>
+<details class="menu-group"><summary>Discover <span class="nav-chevron">⌄</span></summary><div class="menu-panel">
+<a href="#" data-open-tool="explore">Explore topics</a><a href="#" data-open-tool="countryExplorer">Countries of the world</a><a href="#" data-open-tool="worldWebExplorer">WorldWeb explorer</a><a href="#" data-open-tool="globalSoftwareCenter">Worldwide platforms · 213</a><a href="#" data-open-tool="shoppingMarketplace">Shopping marketplace</a><a href="#" data-open-tool="publicListings">Public listings</a>
+</div></details>
+<details class="menu-group"><summary>Services <span class="nav-chevron">⌄</span></summary><div class="menu-panel">
+<a href="#" data-open-tool="globalSoftwareCenter">Global services hub</a><a href="#" data-open-tool="suiteHub">Unified work suites</a><a href="./enterprise.html">Enterprise OS ↗</a><a href="#" data-open-tool="cloud">Cloud workspace</a><a href="#" data-open-tool="messaging">Messages</a>
+</div></details>
+<details class="menu-group"><summary>Business <span class="nav-chevron">⌄</span></summary><div class="menu-panel">
+<a href="#" data-open-tool="operations">Business operations</a><a href="#" data-open-tool="erpWorkspace">ERP inventory &amp; sales</a><a href="#" data-open-tool="erpAccounting">Accounting &amp; general ledger</a><a href="#" data-open-tool="workHub">WorkHub · projects &amp; team</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="professionalTools">Professional tools</a><a href="#" data-open-tool="quickTools">Quick calculator</a>
+</div></details>
+<details class="menu-group"><summary>Insights &amp; AI <span class="nav-chevron">⌄</span></summary><div class="menu-panel">
+<a href="#" data-open-tool="aiAssistant">AI Assistant</a><a href="#" data-open-tool="competitorIntel">Competitor intelligence · 23 platforms</a><a href="#" data-open-tool="globalData">Global data directory</a><a href="#" data-open-tool="liveDataCenter">Live data center</a><a href="#" data-open-tool="nasaData">NASA data hub</a><a href="#" data-open-tool="historicalData">History &amp; archives</a><a href="#" data-open-tool="crypto">Digital asset tracker</a><a href="#" data-open-tool="unitConverter">Unit converter</a>
+</div></details>
+<a class="nav-home" href="./partners.html">Partner &amp; Earn</a>
+<a class="nav-home" href="./support.html">About</a>
+<details class="menu-group wh-account-menu"><summary>Account <span class="nav-chevron">⌄</span></summary><div class="menu-panel">
+<a href="#" data-open-tool="account">Sign in / My account</a><a href="#" data-open-tool="adminPanel" id="adminMenuLink" hidden>Admin panel</a><a href="./health.html">System status</a><a href="./support.html">Help &amp; support</a><a href="./privacy.html">Privacy</a>
+</div></details>
 </nav></header>
 <main>
 <div id="worldhubBuildNotice" role="status" style="margin:12px 0 8px;padding:13px 16px;border:1px solid #8fc8c6;border-radius:12px;background:#e8f7f5;color:#12434a;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><strong style="display:block;font-size:14px">WORLDHUB · Latest dashboard build · v2</strong><span style="font-size:12px">Published 26 December 2026 · Global directory expanded to 213 platforms across 40 categories, with more worldwide services and workspace shortcuts.</span></div><a href="./?refresh=20261226" style="font-size:12px;font-weight:850;color:#087e8b;text-decoration:underline">Refresh latest version ↻</a></div>
@@ -2451,6 +2488,31 @@ list.addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!
    if(event.target.closest("[data-open-tool]")||event.target.closest("[data-dashboard-back]"))setTimeout(refresh,30);
  });
  refresh();
+})();
+</script>
+
+<script id="worldhub-clean-navigation-behaviour">
+(()=> {
+ const header=document.getElementById("worldhubSiteHeader");
+ if(!header)return;
+ const nav=header.querySelector(".worldhub-main-nav");
+ const groups=[...nav.querySelectorAll("details.menu-group")];
+ // Keep one dropdown open at a time and close it after every selection.
+ groups.forEach(group=>group.addEventListener("toggle",()=>{
+   if(group.open)groups.forEach(other=>{if(other!==group)other.open=false});
+ }));
+ nav.addEventListener("click",event=>{
+   const link=event.target.closest("a");
+   if(link){groups.forEach(group=>group.open=false);return;}
+   const summary=event.target.closest("summary");
+   if(summary){const current=summary.parentElement;groups.forEach(group=>{if(group!==current)group.open=false});}
+ });
+ document.addEventListener("keydown",event=>{
+   if(event.key==="Escape"){groups.forEach(group=>group.open=false);}
+ });
+ document.addEventListener("click",event=>{
+   if(!header.contains(event.target))groups.forEach(group=>group.open=false);
+ });
 })();
 </script>
 </body>
