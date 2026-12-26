@@ -1033,7 +1033,7 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
  <div class="grid" id="homeToolGrid">
   
   
-  <button class="tile dashboard-tool" type="button" data-open-tool="tradingCenter"><span class="emoji">📈</span><h3>WORLDHUB Trading Center</h3><p>Live market charts, market education and a virtual paper-trading simulator. No real-money trades.</p></button>
+  <button class="tile dashboard-tool" type="button" data-open-tool="tradingCenter"><span class="emoji">📈</span><h3>WORLDHUB Trading Center</h3><p>Financial literacy, market-structure research, financial calculations and local data-quality tools. No live quotes or trading functions.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="enterpriseOS"><span class="emoji">🏢</span><h3>Enterprise Management Suite · 36 Modules</h3><p>36 modules: CRM, sales, accounting, AP/AR, banking, cash flow, tax, HR, fleet, documents, support, compliance and analytics.</p></button>
   
   <button class="tile dashboard-tool" type="button" data-open-tool="suiteHub"><span class="emoji">🌐</span><h3>Integrated Productivity Suites</h3><p>One gateway for business, productivity, cloud and collaboration modules.</p></button>
@@ -1111,7 +1111,7 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
  <h2>Markets, Finance &amp; Developer Workbench</h2>
  <p>A practical workspace for financial literacy, market structure research, data inspection and software development. Open a tool, work with your own data, edit source code, and save your research locally.</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-  <div class="wh-room-pill"><strong id="whRoomToolCount">28</strong>&nbsp; WORKSPACE TOOLS</div>
+  <div class="wh-room-pill"><strong id="whRoomToolCount">29</strong>&nbsp; WORKSPACE TOOLS</div>
   <div class="wh-room-pill">LOCAL DATA WORKSPACE</div>
   <div class="wh-room-pill">PYTHON &amp; JAVASCRIPT EDITORS</div>
  </div>
@@ -1127,7 +1127,7 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
  </aside>
  <div class="wh-room-main">
   <div id="whRoomHome">
-   <div class="wh-room-label">YOUR TOOL DESK</div><h3 style="margin:6px 0;font-size:22px">Choose a workspace</h3><p class="wh-room-muted">28 tools are arranged into four practical areas. Use search or the category filters to find a tool.</p>
+   <div class="wh-room-label">YOUR TOOL DESK</div><h3 style="margin:6px 0;font-size:22px">Choose a workspace</h3><p class="wh-room-muted">29 tools are arranged into four practical areas. Use search or the category filters to find a tool.</p>
    <div class="wh-room-search"><input id="whRoomSearch" type="search" placeholder="Search tools, data, concepts or code…" aria-label="Search Trading Software Room"></div>
    <div class="wh-room-grid" id="whRoomToolGrid"></div>
    <p class="wh-room-muted" style="margin-top:14px">Your saved code and research notes remain in this browser. Download important work for your own backup.</p>
@@ -3279,6 +3279,7 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
  ["weighted-average","Weighted Average Calculator","Calculate","⚖️","Calculate a weighted average from general numeric inputs.","weighted"],
  ["inflation-learning","Inflation & Purchasing Power","Calculate","🧾","Explore how an assumed inflation rate affects purchasing power over time.","inflation"],
  ["dataset-stats","Dataset Statistics","Data","📈","Summarize a list of numbers with count, mean, median, minimum and maximum.","stats"],
+ ["ohlc-quality","OHLC Dataset Quality Checker","Data","🧪","Check an educational OHLC CSV for missing fields, invalid numbers, duplicate dates and inconsistent high/low values.","ohlc"],
  ["csv-inspector","CSV Data Inspector","Data","🗂️","Paste CSV data, inspect columns and preview rows in the browser.","csv"],
  ["json-workbench","JSON Formatter & Validator","Data","{ }","Format and validate JSON records and API response samples.","json"],
  ["api-response-lab","API Response Explorer","Data","🔌","Inspect a pasted JSON response and list its keys and value types.","api"],
@@ -3357,7 +3358,34 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
   $("whRoomHome").hidden=true;$("whRoomWorkspace").hidden=false;
   root.querySelectorAll("[data-room-tool]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.roomTool===id?"page":"false")));
   let body="",bind=()=>{};
-  if(id==="percentage"){body=formTool(t[1],t[4],'<div class="wh-room-form">'+field("Original value","whA","number","100") +field("New value","whB","number","125")+'</div>'+actionButton("Calculate difference","whCalc"),"Enter values and calculate.");bind=()=>{$("whCalc").onclick=()=>{let a=Number($("whA").value),b=Number($("whB").value);$("whRoomResult").textContent=Number.isFinite(a)&&Number.isFinite(b)&&a!==0?"Difference: "+(b-a).toFixed(4)+" · Percentage change: "+(((b-a)/Math.abs(a))*100).toFixed(4)+"%":"Enter valid values; original value must not be zero."}}}
+  if(id==="ohlc-quality"){
+   body='<div class="wh-room-panel"><div class="wh-room-label">MARKET DATA QUALITY · LOCAL CSV</div><h3>'+t[1]+'</h3><p class="wh-room-muted">'+t[4]+' Paste a CSV with Date, Open, High, Low and Close columns; Volume is optional. No prices are fetched and no trading conclusions are produced.</p><label style="display:grid;gap:7px;font-size:12px;font-weight:750">OHLC CSV data<textarea id="whOhlcCsv" class="wh-room-editor" style="min-height:190px" spellcheck="false" placeholder="Date,Open,High,Low,Close,Volume&#10;2026-01-01,100,108,98,105,1200"></textarea></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+actionButton("Check data quality","whOhlcCheck")+'<button type="button" class="wh-room-btn alt" id="whOhlcExample">Load example</button></div><div class="wh-room-result" id="whOhlcResult" aria-live="polite">Paste a dataset or load the example to begin.</div></div>';
+   bind=()=>{
+    $("whOhlcExample").onclick=()=>{$("whOhlcCsv").value="Date,Open,High,Low,Close,Volume\\n2026-01-01,100,108,98,105,1200\\n2026-01-02,105,110,103,107,1350\\n2026-01-03,107,109,101,103,980";$("whOhlcResult").textContent="Example loaded. Select Check data quality."};
+    $("whOhlcCheck").onclick=()=>{
+     const out=$("whOhlcResult");
+     try{
+      const parsed=parseCsv($("whOhlcCsv").value),index=Object.fromEntries(parsed.headers.map((h,i)=>[h.trim().toLowerCase(),i]));
+      const required=["date","open","high","low","close"],missing=required.filter(k=>!(k in index));
+      if(missing.length)throw new Error("Required columns missing: "+missing.join(", ")+".");
+      const issues=[],seen=new Set();let validRows=0;
+      parsed.objects.forEach((row,i)=>{
+       const line=i+2,rawDate=String(row[parsed.headers[index.date]]??"").trim(),date=Date.parse(rawDate);
+       if(!rawDate||!Number.isFinite(date))issues.push("Row "+line+": missing or invalid date.");
+       else{const key=new Date(date).toISOString().slice(0,10);if(seen.has(key))issues.push("Row "+line+": duplicate date "+key+".");seen.add(key)}
+       const values={};let numeric=true;
+       for(const key of ["open","high","low","close"]){const raw=String(row[parsed.headers[index[key]]]??"").trim(),v=Number(raw);if(!raw||!Number.isFinite(v)||v<0){issues.push("Row "+line+": "+key+" must be a non-negative number.");numeric=false}else values[key]=v}
+       if(numeric){if(values.high<values.low)issues.push("Row "+line+": High is below Low.");if(values.high<Math.max(values.open,values.close))issues.push("Row "+line+": High is below Open or Close.");if(values.low>Math.min(values.open,values.close))issues.push("Row "+line+": Low is above Open or Close.");}
+       if("volume" in index){const raw=String(row[parsed.headers[index.volume]]??"").trim(),v=Number(raw);if(raw&&(!Number.isFinite(v)||v<0))issues.push("Row "+line+": Volume must be a non-negative number.");}
+       if(numeric&&rawDate&&Number.isFinite(date))validRows++;
+      });
+      const summary="Rows checked: "+parsed.objects.length+"\\nRows with valid date and OHLC numbers: "+validRows+"\\nIssues found: "+issues.length;
+      out.textContent=summary+(issues.length?"\\n\\n"+issues.slice(0,12).join("\\n")+(issues.length>12?"\\n…and "+(issues.length-12)+" more.":""):"\\n\\nNo structural issues found in the checked fields.");
+     }catch(error){out.textContent="Could not check this dataset: "+error.message}
+    };
+   };
+  }
+  else if(id==="percentage"){body=formTool(t[1],t[4],'<div class="wh-room-form">'+field("Original value","whA","number","100") +field("New value","whB","number","125")+'</div>'+actionButton("Calculate difference","whCalc"),"Enter values and calculate.");bind=()=>{$("whCalc").onclick=()=>{let a=Number($("whA").value),b=Number($("whB").value);$("whRoomResult").textContent=Number.isFinite(a)&&Number.isFinite(b)&&a!==0?"Difference: "+(b-a).toFixed(4)+" · Percentage change: "+(((b-a)/Math.abs(a))*100).toFixed(4)+"%":"Enter valid values; original value must not be zero."}}}
   else if(id==="basis-points"){body=formTool(t[1],t[4],'<div class="wh-room-form">'+field("Basis points","whBps","number","125")+'</div>'+actionButton("Convert","whCalc"),"100 basis points = 1 percentage point.");bind=()=>{$("whCalc").onclick=()=>{$("whRoomResult").textContent=Number.isFinite(Number($("whBps").value))?(Number($("whBps").value)+" bps = "+(Number($("whBps").value)/100).toFixed(4)+" percentage points."):"Enter a valid number."}}}
   else if(id==="currency-math"){body=formTool(t[1],t[4],'<div class="wh-room-form">'+field("Amount","whAmt","number","100") +field("Manual rate (quote per 1 base)","whRate","number","1.25")+'</div>'+actionButton("Convert using entered rate","whCalc"),"No live exchange rate is fetched. Enter a rate from a source you are studying.");bind=()=>{$("whCalc").onclick=()=>{$("whRoomResult").textContent=Number($("whAmt").value)*Number($("whRate").value)>=0?"Converted amount: "+(Number($("whAmt").value)*Number($("whRate").value)).toFixed(4):"Enter valid non-negative values."}}}
   else if(id==="market-cap-math"){body=formTool(t[1],t[4],'<div class="wh-room-form">'+field("Shares outstanding","whShares","number","1000000") +field("Sample share price","whPrice","number","25")+'</div>'+actionButton("Calculate arithmetic","whCalc"),"This is a mathematical example, not a company valuation or investment recommendation.");bind=()=>{$("whCalc").onclick=()=>{$("whRoomResult").textContent="Illustrative market capitalisation arithmetic: "+(Number($("whShares").value)*Number($("whPrice").value)).toLocaleString(undefined,{maximumFractionDigits:2})+" (currency units not specified)."}}}
