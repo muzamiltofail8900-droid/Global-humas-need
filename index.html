@@ -346,7 +346,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .ci-exec-row input{width:17px;height:17px;accent-color:#087e8b}
 @media(max-width:540px){#ciExecutionTracker .ci-exec-summary{gap:6px}#ciExecutionTracker .ci-exec-summary>div{padding:10px}.ci-exec-row{grid-template-columns:1fr}.ci-exec-row label{justify-self:start}}
 </style>
-\n</head>
+\n
+<style id="worldhub-module-catalog-style">
+#worldhub-module-grid [data-module-card]{min-height:126px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+#worldhub-module-grid [data-module-card]:hover{transform:translateY(-3px);border-color:#8dbfc3!important;box-shadow:0 12px 24px rgba(25,55,90,.09)}
+#worldhub-module-grid [data-module-card]:focus-visible{outline:3px solid #087e8b;outline-offset:3px}
+#worldhub-module-grid [data-module-card] small{display:block;font-size:11px;line-height:1.5}
+@media(max-width:820px){#worldhub-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:440px){#worldhub-module-catalog{padding:15px!important}#worldhub-module-grid [data-module-card]{min-height:112px;padding:12px!important}}
+</style>
+</head>
 <body class="dashboard-mode">
 <div class="wrap">
 <header>
@@ -404,6 +413,41 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
    <button type="button" data-open-tool="suiteHub"><span>🧩</span><strong>Unified Work Suites</strong><small>Explore connected suites</small></button>
    <button type="button" data-open-tool="professionalTools"><span>🧾</span><strong>Professional Tools</strong><small>Invoices, tasks and notes</small></button>
   </div>
+ </section>
+
+ <section id="worldhub-module-catalog" aria-labelledby="worldhub-module-heading" style="margin:18px 0 24px;padding:22px;border:1px solid #dce5ef;border-radius:20px;background:linear-gradient(145deg,#ffffff,#f4f8fc);box-shadow:0 12px 32px rgba(25,55,90,.055)">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px">
+   <div><div class="eyebrow">WORLDHUB · COMPLETE DISPLAY DIRECTORY</div><h2 id="worldhub-module-heading" style="margin:6px 0;font-size:clamp(22px,3vw,30px);color:#142238">Explore every workspace</h2><p style="margin:0;color:#62738b;font-size:13px">All major WORLDHUB modules are visible here. Select any tile to open its dedicated screen.</p></div>
+   <span style="padding:7px 11px;border-radius:999px;background:#e7f5f3;border:1px solid #b9ddd8;color:#087e8b;font-size:11px;font-weight:850">22 WORKSPACES</span>
+  </div>
+  <label for="worldhub-module-search" style="display:block;font-size:12px;font-weight:800;color:#52647c;margin-bottom:7px">Find a workspace</label>
+  <input id="worldhub-module-search" class="field" type="search" placeholder="Search ERP, AI, reports, research, community…" style="max-width:520px;margin-bottom:15px">
+  <div id="worldhub-module-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px">
+   <button type="button" data-open-tool="globalSoftwareCenter" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🌐</span><strong style="display:block;margin:7px 0 3px">Global Software Center</strong><small style="color:#62738b">Software directory &amp; services</small></button>
+   <button type="button" data-open-tool="enterpriseOS" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🏢</span><strong style="display:block;margin:7px 0 3px">Enterprise OS</strong><small style="color:#62738b">Business management suite</small></button>
+   <button type="button" data-open-tool="operations" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">⚙️</span><strong style="display:block;margin:7px 0 3px">Business Operations</strong><small style="color:#62738b">Operational workspaces</small></button>
+   <button type="button" data-open-tool="erpWorkspace" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">📦</span><strong style="display:block;margin:7px 0 3px">ERP Inventory &amp; Sales</strong><small style="color:#62738b">Stock and order registers</small></button>
+   <button type="button" data-open-tool="erpAccounting" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🧮</span><strong style="display:block;margin:7px 0 3px">General Ledger</strong><small style="color:#62738b">Journal and trial balance</small></button>
+   <button type="button" data-open-tool="worldExcel" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">📊</span><strong style="display:block;margin:7px 0 3px">World Excel</strong><small style="color:#62738b">Spreadsheet and formulas</small></button>
+   <button type="button" data-open-tool="professionalTools" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🧾</span><strong style="display:block;margin:7px 0 3px">Professional Tools</strong><small style="color:#62738b">Invoices, tasks and notes</small></button>
+   <button type="button" data-open-tool="competitorIntel" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">📡</span><strong style="display:block;margin:7px 0 3px">Competitor Intelligence</strong><small style="color:#62738b">23-platform benchmark</small></button>
+   <button type="button" data-open-tool="aiAssistant" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">✳️</span><strong style="display:block;margin:7px 0 3px">AI Assistant</strong><small style="color:#62738b">ChatGPT launch workspace</small></button>
+   <button type="button" data-open-tool="globalData" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🗂️</span><strong style="display:block;margin:7px 0 3px">Global Data Directory</strong><small style="color:#62738b">Public datasets and sources</small></button>
+   <button type="button" data-open-tool="nasaData" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🚀</span><strong style="display:block;margin:7px 0 3px">NASA Data Hub</strong><small style="color:#62738b">Space and research feeds</small></button>
+   <button type="button" data-open-tool="historicalData" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">📈</span><strong style="display:block;margin:7px 0 3px">Historical Data Explorer</strong><small style="color:#62738b">Economic data and trends</small></button>
+   <button type="button" data-open-tool="worldWebExplorer" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🧭</span><strong style="display:block;margin:7px 0 3px">WorldWeb Explorer</strong><small style="color:#62738b">Global websites directory</small></button>
+   <button type="button" data-open-tool="liveDataCenter" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🔄</span><strong style="display:block;margin:7px 0 3px">Live Data Center</strong><small style="color:#62738b">Connected public feeds</small></button>
+   <button type="button" data-open-tool="countryExplorer" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🗺️</span><strong style="display:block;margin:7px 0 3px">World Countries</strong><small style="color:#62738b">Country profiles directory</small></button>
+   <button type="button" data-open-tool="crypto" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">₿</span><strong style="display:block;margin:7px 0 3px">Digital Asset Tracker</strong><small style="color:#62738b">Public market information</small></button>
+   <button type="button" data-open-tool="unitConverter" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">📐</span><strong style="display:block;margin:7px 0 3px">Unit Converter</strong><small style="color:#62738b">Common unit conversions</small></button>
+   <button type="button" data-open-tool="suiteHub" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🧩</span><strong style="display:block;margin:7px 0 3px">Unified Work Suites</strong><small style="color:#62738b">Four organised work suites</small></button>
+   <button type="button" data-open-tool="workspace" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">📝</span><strong style="display:block;margin:7px 0 3px">Personal Workspace</strong><small style="color:#62738b">Personal notes and drafts</small></button>
+   <button type="button" data-open-tool="cloud" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">☁️</span><strong style="display:block;margin:7px 0 3px">Cloud Workspace</strong><small style="color:#62738b">Cloud workspace entry point</small></button>
+   <button type="button" data-open-tool="publicListings" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">📣</span><strong style="display:block;margin:7px 0 3px">Community Listings</strong><small style="color:#62738b">Browse community posts</small></button>
+   <button type="button" data-open-tool="messaging" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">💬</span><strong style="display:block;margin:7px 0 3px">Messages</strong><small style="color:#62738b">Private message workspace</small></button>
+   <button type="button" data-open-tool="account" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🔐</span><strong style="display:block;margin:7px 0 3px">Account &amp; Security</strong><small style="color:#62738b">Profile and account controls</small></button>
+  </div>
+  <p id="worldhub-module-count" aria-live="polite" style="margin:12px 0 0;color:#62738b;font-size:11px">Showing 22 workspaces</p>
  </section>
 
  <div class="portal-welcome"><div><div class="eyebrow">WORLDHUB · Knowledge &amp; services portal</div><h1>Explore your <em>workspace.</em></h1><p>Business tools, research resources and everyday services — organised in one place.</p></div><form class="portal-search" id="dashboardToolSearch" role="search"><input id="dashboardToolQuery" type="search" placeholder="Search tools, services and workspaces…" aria-label="Search dashboard tools"><button class="btn" type="submit">Search</button></form></div>
@@ -1755,5 +1799,9 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
  render();
 })();
 </script>
-\n</body>
+\n
+<script id="worldhub-module-catalog-js">
+(()=>{const input=document.getElementById("worldhub-module-search"),grid=document.getElementById("worldhub-module-grid"),count=document.getElementById("worldhub-module-count");if(!input||!grid||!count)return;const cards=[...grid.querySelectorAll("[data-module-card]")];function filter(){const q=input.value.trim().toLowerCase();let n=0;cards.forEach(card=>{const show=!q||card.textContent.toLowerCase().includes(q);card.hidden=!show;if(show)n++});count.textContent="Showing "+n+" of "+cards.length+" workspaces"}input.addEventListener("input",filter);filter()})();
+</script>
+</body>
 </html>
