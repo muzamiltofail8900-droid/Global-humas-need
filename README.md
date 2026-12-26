@@ -69,16 +69,16 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 
 ## Deployment
 
-- Supabase Edge Function `worldhub-web` is active at version 43 and serves the current dashboard, Operations Center, WorkHub, Enterprise OS, Integration Review, health diagnostics, support, privacy notice, PWA manifest, icon, sitemap, robots.txt and service worker. The public `/health` and `/api/status` routes provide service diagnostics. The source builder regenerates embedded pages from the canonical repository files.
+- Supabase Edge Function `worldhub-web` is active at version 59 and serves the current dashboard, Operations Center, WorkHub, Enterprise OS, Integration Review, health diagnostics, support, privacy notice, PWA manifest, icon, sitemap, robots.txt and service worker. The public `/health` and `/api/status` routes provide service diagnostics. The source builder regenerates embedded pages from the canonical repository files.
 - The one-click System Check at `health.html` tests GitHub Pages assets and the corresponding Supabase-hosted routes.
-- The service-worker app-shell cache is currently `worldhub-cache-v105`; it includes the Integration Review page and preserves unrelated caches on the same origin.
+- The service-worker app-shell cache is currently `worldhub-cache-v110`; it includes the Integration Review page and preserves unrelated caches on the same origin.
 - The 26 Dec 2026 workspace design refresh standardizes tool title bars, card surfaces, KPI tiles, form controls, table readability and mobile overflow handling across the main dashboard, Operations Center, WorkHub and Enterprise OS. This is a presentation update; it does not create missing third-party integrations or convert local-first modules into a shared production ERP.
 - The homepage exposes the registered workspace routes through categorized navigation. The `New & Updated · Release 01` menu contains exactly ten entries. The official provider directory contains 213 outbound website links; the separate directory total of 223 includes ten WORLDHUB workspaces.
-- Latest verified homepage and Integration Review checks for commit `c36584b115504eb8a2256eaf4753e689e0cd1a78`:
-  - [Website deployment run 51952594623](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51952594623)
-  - [App validation run 51952594556](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51952594556)
-  - [Website quality checks run 51952594614](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51952594614)
-  - [ZIP archive validation run 51952594639](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51952594639)
+- Latest verified release checks for commit `c2dd3e57065a3d5e5e5219379405d2d7bc9173ac` (26 December 2026):
+  - [Deploy WORLDHUB everywhere run 51990695309](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51990695309)
+  - [App validation run 51990695292](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51990695292)
+  - [Website quality checks run 51990695315](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51990695315)
+  - [Archive validation run 51990695336](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51990695336)
 
 These successful CI runs verify only the steps that actually ran. They do not replace physical-device testing, dedicated test-account testing, production signing, privacy-policy approval or Google Play review. Supabase project health and security/performance checks currently report no issues; the active Edge Function version is verified separately.
 
