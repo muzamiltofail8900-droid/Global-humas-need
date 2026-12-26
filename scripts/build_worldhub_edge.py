@@ -23,6 +23,7 @@ pages = {
     "/support.html": "support.html",
     "/privacy.html": "privacy.html",
     "/partners.html": "partners.html",
+    "/integrations.html": "integrations.html",
 }
 page_content = {route: (ROOT / filename).read_text(encoding="utf-8") for route, filename in pages.items()}
 asset_types = {
