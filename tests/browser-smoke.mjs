@@ -21,6 +21,10 @@ try {
   assert.equal(await page.locator("body").evaluate(el => el.classList.contains("dashboard-mode")), true);
 
   assert.equal(await page.locator("#whHomeLauncher").isVisible(), true, "Home should show the focused launcher");
+  assert.match(html, /id="worldhub-workspace-data-design-v1"/, "Tool workspaces include the unified data presentation system");
+  assert.match(html, /\.tool-active \.table-wrap[\s\S]*?overflow:auto/, "Workspace tables remain usable on compact screens");
+  assert.match(html, /\.workspace-back strong/, "Workspace title bar receives the upgraded layout");
+
   assert.equal(await page.locator("#whHomeShortcuts").count(), 0, "Home quick-access cards must be removed");
   assert.equal(await page.locator("#worldhubOverview").isVisible(), false, "Dashboard overview must not appear on home");
   assert.equal(await page.locator("#globalLaunchCenter").isVisible(), false, "Global launch directory must not appear on home");
@@ -85,6 +89,8 @@ try {
     }, route);
     assert.ok(state.dashboardHidden, `${route.key}: dashboard should be hidden while a workspace is open`);
     assert.ok(state.panelVisible && state.active, `${route.key}: workspace panel is not visible/active`);
+    assert.equal(await page.locator("#" + route.section + " > .workspace-back").count(), 1, `${route.key}: workspace has a consistent title and dashboard return bar`);
+
     assert.ok(state.childVisible, `${route.key}: nested workspace is not visible/active`);
   }
 
