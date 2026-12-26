@@ -34,7 +34,7 @@ WORLDHUB has a functioning discovery dashboard, an email/password account founda
 
 The repository has GitHub Actions checks for browser routes, JavaScript syntax, HTML/PWA assets, archive integrity, reliability endpoints and publishing. A successful workflow verifies only the steps that it actually ran; it does not prove a provider integration, financial transaction, user journey or app-store release unless that exact flow was tested.
 
-The 26 December 2026 release checks for commit `c36584b115504eb8a2256eaf4753e689e0cd1a78` completed successfully for GitHub Pages deployment, browser/app validation, website quality checks and archive validation. Supabase project checks report no current security, performance or health issues; the `worldhub-web` Edge Function is active at version 39. These checks verify the deployed routes and static assets, not search-engine indexing or end-user account/payment journeys.
+The 26 December 2026 release checks for commit `c36584b115504eb8a2256eaf4753e689e0cd1a78` completed successfully for GitHub Pages deployment, browser/app validation, website quality checks and archive validation. Supabase project checks report no current security, performance or health issues; the `worldhub-web` Edge Function is active at version 40. These checks verify the deployed routes and static assets, not search-engine indexing or end-user account/payment journeys.
 
 The latest source changes add:
 - Search-engine metadata and structured organization/site/application data to the homepage.
