@@ -45,7 +45,7 @@ jobs:
                   attrs = dict(attrs)
                   if "id" in attrs:
                       self.ids.append(attrs["id"])
-                  if tag == "script" and not attrs.get("src"):
+                  if tag == "script" and not attrs.get("src") and attrs.get("type", "text/javascript").lower() not in ("application/ld+json", "application/json"):
                       self.in_script = True
                       self.current_script = []
               def handle_endtag(self, tag):
