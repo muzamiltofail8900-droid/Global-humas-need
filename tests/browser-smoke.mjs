@@ -20,6 +20,14 @@ try {
   await page.locator("#homeDashboard").waitFor({ state: "visible" });
   assert.equal(await page.locator("body").evaluate(el => el.classList.contains("dashboard-mode")), true);
 
+  // External provider cards must stay inside the WORLDHUB viewer, not spawn a tab.
+  const providerLink = page.locator('a[href="https://www.google.com/"]').first();
+  await providerLink.click();
+  await page.locator("#worldhub-internal-platform-viewer.is-open").waitFor({ state: "visible" });
+  assert.match(await page.locator("#whViewerFrame").getAttribute("src"), /^https:\\/\\/www\\.google\\.com\\//);
+  assert.equal(page.context().pages().length, 1, "Opening a provider must not create a new browser tab");
+  await page.locator("#whViewerClose").click();
+
   for (const route of routes) {
     await page.goto(base + "/?routecheck=" + encodeURIComponent(route.key) + "#tool=" + encodeURIComponent(route.key), { waitUntil: "domcontentloaded" });
     try {
