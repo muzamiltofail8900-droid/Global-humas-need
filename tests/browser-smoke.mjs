@@ -8,6 +8,14 @@ assert.ok(registry, "Workspace route registry exists");
 const routes = [...registry.matchAll(/^\s*([A-Za-z0-9_]+):\{section:"([^"]+)"(?:,child:"([^"]+)")?/gm)]
   .map(([, key, section, child]) => ({ key, section, child: child || null }));
 assert.ok(routes.length >= 25, `Expected at least 25 workspace routes; found ${routes.length}`);
+for (const id of ["cloudListingType","cloudCountry","cloudPrice","cloudCurrency","cloudWebsite","listingSearch","listingTypeFilter","listingDirectoryStatus"]) {
+  assert.match(html, new RegExp('id="' + id + '"'), `Marketplace control exists: ${id}`);
+}
+assert.match(html, /function renderPublicListings\(\)/, "Public marketplace search and type filters are implemented");
+assert.match(html, /function contactMarketplaceSeller\(ownerId\)/, "Buyers can open seller messaging from a listing");
+assert.match(html, /status:"pending_review"/, "Seller submissions enter moderator review rather than going public immediately");
+assert.match(html, /u\.protocol!=="https:"/, "Seller website links must use HTTPS");
+
 
 const base = (process.env.WORLDHUB_BASE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 const browser = await chromium.launch({ headless: true });
@@ -127,6 +135,20 @@ try {
     assert.equal(await page.locator("#" + route.section + " > .workspace-back").count(), 1, `${route.key}: workspace has a consistent title and dashboard return bar`);
 
     assert.ok(state.childVisible, `${route.key}: nested workspace is not visible/active`);
+  }
+
+  await page.goto(base + "/?marketplacecheck=1#tool=publicListings", { waitUntil: "domcontentloaded" });
+  await page.locator("#publicListings").waitFor({ state: "visible" });
+  await page.waitForFunction(() => document.querySelector("#listingDirectoryStatus")?.textContent.includes("total"));
+  assert.equal(await page.locator("#listingSearch").isVisible(), true, "Marketplace search is visible");
+  assert.equal(await page.locator("#listingTypeFilter").isVisible(), true, "Marketplace category filter is visible");
+  await page.locator("#listingSearch").fill("worldhub-no-match-check");
+  await page.waitForFunction(() => document.querySelector("#listingDirectoryStatus")?.textContent.includes("shown"));
+  assert.match(await page.locator("#listingDirectoryStatus").textContent(), /^0 approved listings shown/, "Marketplace search filters the public directory");
+  await page.goto(base + "/?sellerformcheck=1#tool=cloud", { waitUntil: "domcontentloaded" });
+  await page.locator("#cloud").waitFor({ state: "visible" });
+  for (const id of ["cloudTitle","cloudCategory","cloudListingType","cloudCity","cloudCountry","cloudPrice","cloudCurrency","cloudWebsite","cloudDescription"]) {
+    assert.equal(await page.locator("#" + id).count(), 1, `Seller form includes ${id}`);
   }
 
   await page.goto(base + "/?toolcheck=tradingCenter#tool=tradingCenter", { waitUntil: "domcontentloaded" });
