@@ -2831,6 +2831,27 @@ body.tool-mode main>section.tool-active iframe{max-width:100%}
    const id="provider:"+normal(title+" "+host);
    if(title&&!seen.has(id))seen.set(id,{key:"provider",title,icon:"↗",category:"Official provider · "+host,hay:normal(title+" "+description+" "+host),element:el});
   });
+  // Always index the complete workspace registry, even when dashboard cards are
+  // intentionally hidden on the clean home screen or not yet rendered.
+  const routeCatalog={
+   professionalTools:"Business Productivity Toolkit",quickTools:"Percentage & Value Calculator",
+   countryExplorer:"Global Country Profiles",crypto:"Digital Asset Market Overview",
+   tradingCenter:"Trading Center · Market Research & Developer Studio",unitConverter:"Measurement & Unit Converter",
+   operations:"Operations Management",workHub:"Work Management & Collaboration",
+   enterpriseOS:"Enterprise Management Suite",suiteHub:"Integrated Productivity Suites",
+   globalSoftwareCenter:"Global Software & Services Directory",shoppingMarketplace:"Global Shopping Marketplace",
+   competitorIntel:"Competitor Intelligence Center",aiAssistant:"ChatGPT AI Workspace",
+   worldExcel:"Spreadsheet & Data Workspace",erpWorkspace:"Inventory & Sales Management",
+   erpAccounting:"General Ledger & Financial Accounting",nasaData:"NASA Open Science & Research Portal",
+   globalData:"Global Data & Indicators Directory",worldWebExplorer:"Global Website Discovery",
+   historicalData:"World Bank Historical Indicators Explorer",explore:"Explore Topics & Categories",
+   account:"Account & Profile Management",cloud:"Cloud Listing Workspace",
+   publicListings:"Public Listings Directory",messaging:"Secure Community Messaging",
+   workspace:"Personal Productivity Workspace",adminPanel:"Content Moderation Console"
+  };
+  Object.entries(routeCatalog).forEach(([key,title])=>{
+   if(!seen.has(key))seen.set(key,{key,title,icon:icons[key]||"◈",category:"WORLDHUB workspace",hay:normal(title+" "+key)});
+  });
   return [...seen.values()];
  }
  let index=collect();
