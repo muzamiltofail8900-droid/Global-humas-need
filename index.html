@@ -1102,7 +1102,7 @@ body.tool-mode main>#homeDashboard{display:none!important}
  function showHome(updateUrl=true){
   body.classList.remove("tool-mode");body.classList.add("dashboard-mode");
   document.querySelectorAll(".tool-active,.tool-subactive").forEach(x=>x.classList.remove("tool-active","tool-subactive"));
-  if(updateUrl)history.replaceState({worldhub:"home"},"",location.pathname+location.search);
+  if(updateUrl&&history.state?.worldhub!=="home")history.pushState({worldhub:"home"},"",location.pathname+location.search);
   window.scrollTo({top:0,behavior:"smooth"});
  }
  function openTool(key,updateUrl=true){
