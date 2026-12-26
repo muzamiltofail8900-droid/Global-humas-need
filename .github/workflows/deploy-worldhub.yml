@@ -40,7 +40,7 @@ jobs:
           from pathlib import Path
           source=Path("supabase/functions/worldhub-web/index.ts").read_text()
           html=Path("index.html").read_text()
-          for marker in ("All your tools, one click away","worldhub-dashboard-first-screen","worldhub-launcher"):
+          for marker in ("All your tools, one click away","worldhub-dashboard-first-screen","worldhub-launcher",'id="globalPlatforms"',"worldhub-global-platform-directory","Global Platform Directory"):
               if marker not in html or marker not in source:
                   raise SystemExit("Embedded website is stale or missing: "+marker)
           print("PASS: current dashboard is embedded in deployment source.")
