@@ -22,12 +22,15 @@ pages = {
     "/health.html": "health.html",
     "/support.html": "support.html",
     "/privacy.html": "privacy.html",
+    "/partners.html": "partners.html",
 }
 page_content = {route: (ROOT / filename).read_text(encoding="utf-8") for route, filename in pages.items()}
 asset_types = {
     "manifest.webmanifest": ("application/manifest+json; charset=utf-8", "public, max-age=3600"),
     "icon.svg": ("image/svg+xml; charset=utf-8", "public, max-age=86400"),
     "sw.js": ("application/javascript; charset=utf-8", "no-cache"),
+    "sitemap.xml": ("application/xml; charset=utf-8", "public, max-age=3600"),
+    "robots.txt": ("text/plain; charset=utf-8", "public, max-age=3600"),
 }
 assets = {
     "/" + filename: {
