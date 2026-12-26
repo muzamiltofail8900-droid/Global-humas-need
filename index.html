@@ -3,6 +3,7 @@
 <head>
   <!-- WORLDHUB Pages deployment retry marker -->
 <meta charset="utf-8">
+<meta name="worldhub-release-786-20261226" content="trading-research-workbench-v2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#087e8b">
 <meta name="description" content="Discover global business software, learning, careers, travel, research and productivity tools in one WORLDHUB digital workspace.">
@@ -1099,7 +1100,7 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
     <button type="button" data-wh-chart="FX:EURUSD" aria-pressed="false">Forex · EUR/USD</button>
     <button type="button" data-wh-chart="BINANCE:BTCUSDT" aria-pressed="false">Crypto · BTC/USDT</button>
     <button type="button" data-wh-chart="OANDA:XAUUSD" aria-pressed="false">Gold · XAU/USD</button>
-    <button type="button" data-wh-chart="SP:SPX" aria-pressed="false">Index · S&amp;P 500</button>
+    <button type="button" data-wh-chart="SP:SPX" aria-pressed="false">Index · S&amp;P 500</button><button type="button" data-wh-chart="NASDAQ:MSFT" aria-pressed="false">Stock · MSFT</button><button type="button" data-wh-chart="NASDAQ:NVDA" aria-pressed="false">Stock · NVDA</button><button type="button" data-wh-chart="NYSE:KO" aria-pressed="false">Stock · KO</button><button type="button" data-wh-chart="FX:GBPUSD" aria-pressed="false">Forex · GBP/USD</button><button type="button" data-wh-chart="OANDA:USDJPY" aria-pressed="false">Forex · USD/JPY</button><button type="button" data-wh-chart="BINANCE:ETHUSDT" aria-pressed="false">Crypto · ETH/USDT</button><button type="button" data-wh-chart="OANDA:WTIUSD" aria-pressed="false">Oil · WTI</button><button type="button" data-wh-chart="COMEX:SI1!" aria-pressed="false">Silver · Futures</button><button type="button" data-wh-chart="NASDAQ:QQQ" aria-pressed="false">ETF · QQQ</button>
    </div>
    <iframe id="whTradingChart" class="wh-trade-chart" title="Public market chart from TradingView" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ%3AAAPL&amp;interval=D&amp;hidesidetoolbar=1&amp;symboledit=1&amp;saveimage=0&amp;toolbarbg=F1F3F6&amp;theme=light&amp;style=1&amp;timezone=Etc%2FUTC&amp;withdateranges=1&amp;hideideas=1&amp;locale=en"></iframe>
    <p class="wh-trade-muted" style="margin-top:8px">For market calendars and official information, use the links below. This chart is for observation, not an order-entry terminal.</p>
@@ -1154,6 +1155,27 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
     <div class="wh-trade-market"><strong>Execution</strong><span>Local simulation only</span></div>
    </div>
    <p class="wh-trade-disclaimer"><strong>Backtest limitations:</strong> The built-in test uses generated sample prices, not historical exchange data. It ignores fees, spreads, taxes, slippage and liquidity. Past or simulated results do not predict future outcomes. The editor is a code workspace and download tool; arbitrary user code is not executed in this page.</p>
+  </article>
+
+  <article class="wh-trade-panel" id="whTradingResearchPanel" style="grid-column:span 12">
+   <h3>Market Research Desk · Watchlist &amp; Journal</h3>
+   <p class="wh-trade-muted">Keep a local research watchlist and journal. These are your notes only: no automatic quotes, recommendations, orders or account activity are generated here.</p>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end">
+    <label class="wh-trade-label">Instrument
+     <select id="whResearchSymbol" class="wh-trade-field">
+      <option>NASDAQ:AAPL</option><option>NASDAQ:MSFT</option><option>NASDAQ:NVDA</option><option>NYSE:KO</option><option>NASDAQ:QQQ</option><option>AMEX:SPY</option><option>FX:EURUSD</option><option>FX:GBPUSD</option><option>OANDA:USDJPY</option><option>OANDA:XAUUSD</option><option>OANDA:WTIUSD</option><option>COMEX:SI1!</option><option>BINANCE:BTCUSDT</option><option>BINANCE:ETHUSDT</option><option>SP:SPX</option><option>NASDAQ:NDX</option>
+     </select>
+    </label>
+    <label class="wh-trade-label">Research note<input id="whResearchNote" class="wh-trade-field" maxlength="180" placeholder="What are you studying?"></label>
+    <button type="button" class="wh-trade-btn" id="whResearchAdd">Add to watchlist</button>
+   </div>
+   <div style="overflow:auto;margin-top:12px"><table class="wh-trade-table"><thead><tr><th>Symbol</th><th>Research note</th><th>Saved</th><th>Action</th></tr></thead><tbody id="whResearchRows"><tr><td colspan="4">Your local watchlist is empty.</td></tr></tbody></table></div>
+   <div class="wh-trade-divider" style="height:1px;background:#e6edf2;margin:18px 0"></div>
+   <h3>Research Journal</h3>
+   <label class="wh-trade-label">Research entry<textarea id="whResearchEntry" class="wh-trade-field" maxlength="1200" rows="3" placeholder="Write what you learned about market structure, data quality, or a coding experiment."></textarea></label>
+   <button type="button" class="wh-trade-btn" id="whResearchSaveEntry">Save journal entry</button>
+   <div id="whResearchJournal" style="margin-top:12px" aria-live="polite"><p class="wh-trade-muted">No journal entries saved on this device.</p></div>
+   <p class="wh-trade-muted" style="margin-top:10px">Saved only in this browser's local storage. Clearing browser data removes these notes. This workspace does not publish, sync or send your information to a server.</p>
   </article>
   <article class="wh-trade-panel" style="grid-column:span 12">
    <h3>Learn before you practise</h3><p class="wh-trade-muted">Short learning paths and trusted public education resources. These links are educational; they are not endorsements of a broker or a trading strategy.</p>
@@ -3348,6 +3370,24 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
   const pctText=(pct>=0?"+":"")+pct.toFixed(2)+"%";
   out.innerHTML='<div class="wh-trade-market"><strong>Final sample value</strong><span>'+money(finalValue)+'</span></div><div class="wh-trade-market"><strong>Sample return</strong><span>'+pctText+'</span></div><div class="wh-trade-market"><strong>Closed/open actions</strong><span>'+orders+' simulated signals</span></div><div class="wh-trade-market"><strong>Data source</strong><span>240 generated synthetic prices · not live or historical data</span></div>';
  });
+})();
+</script>
+
+<script id="worldhub-trading-research-js">
+(()=> {
+ const root=document.getElementById("whTradingResearchPanel");if(!root||root.dataset.ready==="1")return;root.dataset.ready="1";
+ const watchKey="worldhub-research-watchlist-v1",journalKey="worldhub-research-journal-v1", $=id=>document.getElementById(id);
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const read=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return Array.isArray(v)?v:f}catch{return f}};
+ let watch=read(watchKey,[]),journal=read(journalKey,[]);
+ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+ function renderWatch(){const el=$("whResearchRows");el.innerHTML=watch.length?watch.map((r,i)=>'<tr><td><strong>'+esc(r.symbol)+'</strong></td><td>'+esc(r.note||"—")+'</td><td>'+esc(r.saved)+'</td><td><button type="button" class="wh-trade-btn secondary" data-watch-remove="'+i+'">Remove</button></td></tr>').join(""):'<tr><td colspan="4">Your local watchlist is empty.</td></tr>'}
+ function renderJournal(){const el=$("whResearchJournal");el.innerHTML=journal.length?journal.map((r,i)=>'<article style="padding:11px 0;border-bottom:1px solid #e6edf2"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+esc(r.date)+'</strong><button type="button" class="wh-trade-btn secondary" data-journal-remove="'+i+'">Delete</button></div><p style="margin:6px 0 0;white-space:pre-wrap;font-size:12px;color:#42556c">'+esc(r.text)+'</p></article>').join(""):'<p class="wh-trade-muted">No journal entries saved on this device.</p>'}
+ $("whResearchAdd").addEventListener("click",()=>{const symbol=$("whResearchSymbol").value,note=$("whResearchNote").value.trim();if(watch.some(r=>r.symbol===symbol)){const row=watch.find(r=>r.symbol===symbol);row.note=note;row.saved=new Date().toLocaleString()}else watch.unshift({symbol,note,saved:new Date().toLocaleString()});watch=watch.slice(0,60);if(save(watchKey,watch)){renderWatch();$("whResearchNote").value=""}});
+ $("whResearchRows").addEventListener("click",e=>{const b=e.target.closest("[data-watch-remove]");if(!b)return;watch.splice(Number(b.dataset.watchRemove),1);save(watchKey,watch);renderWatch()});
+ $("whResearchSaveEntry").addEventListener("click",()=>{const text=$("whResearchEntry").value.trim();if(!text)return;journal.unshift({text,date:new Date().toLocaleString()});journal=journal.slice(0,100);if(save(journalKey,journal)){renderJournal();$("whResearchEntry").value=""}});
+ $("whResearchJournal").addEventListener("click",e=>{const b=e.target.closest("[data-journal-remove]");if(!b)return;journal.splice(Number(b.dataset.journalRemove),1);save(journalKey,journal);renderJournal()});
+ renderWatch();renderJournal();
 })();
 </script>
 </body>
