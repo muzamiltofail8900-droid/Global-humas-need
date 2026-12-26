@@ -135,7 +135,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#whRoomResult")?.textContent.includes("25.0000%"));
   await page.locator("#whRoomBack").click();
   await page.locator('#whRoomToolGrid [data-room-tool="csv-to-json"]').click();
-  await page.locator("#whCsv").fill("name,value\\nalpha,12\\nbeta,18");
+  await page.locator("#whCsv").fill("name,value\nalpha,12\nbeta,18");
   await page.locator("#whCalc").click();
   await page.waitForFunction(() => document.querySelector("#whRoomResult")?.textContent.includes('"alpha"'));
   await page.locator("#whRoomBack").click();
