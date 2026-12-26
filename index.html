@@ -456,9 +456,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
    </div>
    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px">
     <div style="padding:12px;border-radius:11px;background:#fff;border:1px solid #e4ebf1"><span style="display:block;color:#6b7c91;font-size:10px;font-weight:800;text-transform:uppercase">Website</span><strong id="worldhub-site-status" style="display:block;margin-top:4px;color:#52647c;font-size:13px">Checking…</strong></div>
-    <div style="padding:12px;border-radius:11px;background:#fff;border:1px solid #e4ebf1"><span style="display:block;color:#6b7c91;font-size:10px;font-weight:800;text-transform:uppercase">Backend gateway</span><strong id="worldhub-api-status" style="display:block;margin-top:4px;color:#52647c;font-size:13px">Checking…</strong></div>
+    <div style="padding:12px;border-radius:11px;background:#fff;border:1px solid #e4ebf1"><span style="display:block;color:#6b7c91;font-size:10px;font-weight:800;text-transform:uppercase">Status API</span><strong id="worldhub-api-status" style="display:block;margin-top:4px;color:#52647c;font-size:13px">Checking…</strong></div>
    </div>
    <p id="worldhub-status-checked" aria-live="polite" style="margin:10px 0 0;color:#8190a2;font-size:10px">Status has not yet been checked.</p>
+   <div style="margin-top:14px;padding-top:14px;border-top:1px solid #e0e8ef">
+    <strong style="display:block;color:#142238;font-size:13px">WORLDHUB launch readiness</strong>
+    <p style="margin:5px 0 10px;color:#62738b;font-size:11px">Current build status — implemented tools are separated from services that need external setup.</p>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+     <div style="padding:12px;border:1px solid #cce7dc;border-radius:11px;background:#f3fbf7">
+      <strong style="display:block;color:#087e55;font-size:11px;margin-bottom:7px">Available in this build</strong>
+      <ul style="margin:0;padding-left:17px;color:#365c50;font-size:11px;line-height:1.65">
+       <li>Responsive website and PWA shell</li><li>Dashboard, tools and shopping search directory</li><li>Supabase sign-in and account controls</li><li>Community listings, moderation and messaging</li><li>NASA and World Bank data modules</li><li>Starter ERP and browser workspaces</li>
+      </ul>
+     </div>
+     <div style="padding:12px;border:1px solid #f0dfbf;border-radius:11px;background:#fffaf1">
+      <strong style="display:block;color:#9a6413;font-size:11px;margin-bottom:7px">Still needs external setup</strong>
+      <ul style="margin:0;padding-left:17px;color:#72572c;font-size:11px;line-height:1.65">
+       <li>AI provider and secure server key</li><li>Third-party OAuth and API approvals</li><li>Payment merchant account and payout setup</li><li>Production Android signing and store review</li><li>Multi-user ERP sync and end-to-end testing</li>
+      </ul>
+     </div>
+    </div>
+    <p style="margin:9px 0 0;color:#62738b;font-size:10px">No live payments, affiliate income or external integrations are claimed until configured and verified.</p>
+   </div>
   </div>
   <style>@media(max-width:440px){#worldhub-live-service-status>div:nth-child(2){grid-template-columns:1fr!important}}</style>
  </section>
@@ -1867,7 +1886,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
 </script>
 
 <script id="worldhub-live-service-status-js">
-(()=>{const endpoint="https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/api/status";const button=document.getElementById("worldhub-status-refresh"),site=document.getElementById("worldhub-site-status"),api=document.getElementById("worldhub-api-status"),stamp=document.getElementById("worldhub-status-checked");if(!button||!site||!api||!stamp)return;async function check(){button.disabled=true;button.textContent="Checking…";site.textContent="Checking…";api.textContent="Checking…";try{const response=await fetch(endpoint,{method:"GET",cache:"no-store"});const data=await response.json();const online=response.ok&&data.website_status==="online";site.textContent=online?"Online":"Unavailable";site.style.color=online?"#087e55":"#b45309";api.textContent="Connected · HTTP "+response.status;api.style.color="#087e55";stamp.textContent="Last checked: "+new Date(data.checked_at||Date.now()).toLocaleString()}catch(error){site.textContent="Not confirmed";site.style.color="#b45309";api.textContent="Connection failed";api.style.color="#b45309";stamp.textContent="Could not reach the status endpoint. Please retry."}finally{button.disabled=false;button.textContent="Check again"}}button.addEventListener("click",check);check()})();
+(()=>{const endpoint="https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/api/status";const button=document.getElementById("worldhub-status-refresh"),site=document.getElementById("worldhub-site-status"),api=document.getElementById("worldhub-api-status"),stamp=document.getElementById("worldhub-status-checked");if(!button||!site||!api||!stamp)return;async function check(){button.disabled=true;button.textContent="Checking…";site.textContent="Checking…";api.textContent="Checking…";try{const response=await fetch(endpoint,{method:"GET",cache:"no-store"});const data=await response.json();const online=response.ok&&data.service==="WORLDHUB"&&data.website_status==="online";const degraded=data.website_status==="degraded";site.textContent=online?"Online":degraded?"Degraded":"Unavailable";site.style.color=online?"#087e55":"#b45309";api.textContent=response.ok?"Healthy · HTTP "+response.status:"Error · HTTP "+response.status;api.style.color=response.ok?"#087e55":"#b45309";stamp.textContent="Last checked: "+new Date(data.checked_at||Date.now()).toLocaleString()}catch(error){site.textContent="Not confirmed";site.style.color="#b45309";api.textContent="Connection failed";api.style.color="#b45309";stamp.textContent="Could not reach the status endpoint. Please retry."}finally{button.disabled=false;button.textContent="Check again"}}button.addEventListener("click",check);check()})();
 </script>
 </body>
 </html>
