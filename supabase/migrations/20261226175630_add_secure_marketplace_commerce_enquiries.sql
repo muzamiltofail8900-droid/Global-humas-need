@@ -7,8 +7,8 @@ create table if not exists public.commerce_enquiries (
   listing_id uuid not null references public.listings(id) on delete cascade,
   buyer_id uuid not null references auth.users(id) on delete cascade,
   seller_id uuid not null references auth.users(id) on delete cascade,
-  message text not null check (char_length(message) between 5 and 1500),
-  status text not null default 'open' check (status in ('open','responded','closed')),
+  message text not null check (char_length(btrim(message)) between 5 and 1500),
+  status text not null default 'new' check (status in ('new','responded','closed')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint commerce_enquiries_distinct_parties check (buyer_id <> seller_id)
