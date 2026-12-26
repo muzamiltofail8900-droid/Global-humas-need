@@ -37,7 +37,7 @@ try {
   assert.equal(page.context().pages().length, 1, "Provider search result must not create a new tab");
   await page.locator("#whViewerClose").click();
   await page.locator("#whGlobalSearch").fill("");
-  await page.locator('#whHomeShortcuts [data-open-tool="globalSoftwareCenter"]').click();
+  await page.locator('.portal-nav [data-open-tool="globalSoftwareCenter"]').first().click();
   await page.locator("#globalSoftwareCenter").waitFor({ state: "visible" });
 
   // External provider cards must stay inside the WORLDHUB viewer, not spawn a tab.
