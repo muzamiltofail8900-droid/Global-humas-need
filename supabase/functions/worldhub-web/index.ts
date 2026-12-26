@@ -38,7 +38,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { "Allow": "GET, HEAD, OPTIONS" } });
   const head = req.method === "HEAD";
   const common = { ...cors, "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" };
-  if (route === "/health" || route === "/health/") return json({ service: "WORLDHUB", status: "ok", hosted_app: true, version: 25, checked_at: new Date().toISOString() }, 200, origin);
+  if (route === "/health" || route === "/health/") return json({ service: "WORLDHUB", status: "ok", hosted_app: true, version: 26, checked_at: new Date().toISOString() }, 200, origin);
   if (route === "/api/status" || route === "/api/status/") {
     try {
       const response = await fetch(SITE, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(8000) });
