@@ -129,9 +129,9 @@ jobs:
           if unknown:
               raise SystemExit("Navigation buttons point to unknown workspace keys: " + ", ".join(unknown))
           required = [
-              'body.tool-mode main>section#homeDashboard{display:block!important',
-              'body.tool-mode #homeDashboard>section.tool-active{display:block!important',
-              'main.querySelector("#homeDashboard > section.tool-active")'
+              'body.tool-mode main>section#homeDashboard{display:none!important',
+              'body.tool-mode main>section.tool-active{display:block!important',
+              'main.querySelector(":scope>section.tool-active")'
           ]
           for rule in required:
               if rule not in html:
