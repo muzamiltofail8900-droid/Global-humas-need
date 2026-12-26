@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 from pathlib import Path
 
 source = Path("index.html").read_text(encoding="utf-8")
-match = re.search(r"const apps=\\[([\\s\\S]*?)\\n \\];", source)
+match = re.search(r"const apps=\[([\s\S]*?)\n \];", source)
 if not match:
     raise SystemExit("FAIL: could not locate the Global Services Hub catalogue.")
 try:
@@ -41,6 +41,6 @@ if len(rows) < 200:
 if len(categories) < 35:
     errors.append(f"catalogue covers only {len(categories)} categories (minimum 35)")
 if errors:
-    print("\\n".join("FAIL: " + error for error in errors))
+    print("\n".join("FAIL: " + error for error in errors))
     sys.exit(1)
 print(f"PASS: {len(rows)} services across {len(categories)} categories; fields complete, HTTPS links, no category duplicates.")
