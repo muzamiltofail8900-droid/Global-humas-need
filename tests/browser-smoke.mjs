@@ -143,6 +143,15 @@ try {
   await page.locator("#whCalc").click();
   await page.waitForFunction(() => document.querySelector("#whRoomResult")?.textContent.includes('"alpha"'));
   await page.locator("#whRoomBack").click();
+  await page.locator('#whRoomToolGrid [data-room-tool="csv-to-json"]').click();
+  await page.locator("#whCsv").fill('name,description,value\nalpha,"hello, world",12\nbeta,"two ""quoted"" lines\ncontinued",18');
+  await page.locator("#whCalc").click();
+  await page.waitForFunction(() => document.querySelector("#whRoomResult")?.textContent.includes("hello, world"));
+  assert.ok((await page.locator("#whRoomResult").textContent()).includes('two \\"quoted\\" lines\\ncontinued'), "CSV converter preserves escaped quotes and newlines in quoted cells");
+  await page.locator("#whCsv").fill("name,value\nalpha");
+  await page.locator("#whCalc").click();
+  await page.waitForFunction(() => document.querySelector("#whRoomResult")?.textContent.includes("Row 2 has 1 fields"));
+  await page.locator("#whRoomBack").click();
   await page.locator('#whRoomToolGrid [data-room-tool="web-studio"]').click();
   await page.locator("#whWebRun").click();
   await page.frameLocator("#whWebPreview").getByText("Hello, WORLDHUB!").waitFor();
