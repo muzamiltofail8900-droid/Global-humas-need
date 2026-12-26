@@ -35,6 +35,16 @@ try {
   assert.match(await page.locator("#whViewerBlockedText").textContent(), /does not permit embedded viewing/i);
   await page.locator("#whViewerClose").click();
 
+  // Verify same-tab handoff for common AI providers that block embedding.
+  for (const host of ["chatgpt.com", "claude.ai", "copilot.microsoft.com", "perplexity.ai"]) {
+    await page.evaluate(host => document.dispatchEvent(new CustomEvent("worldhub:open-platform", { detail: { url: "https://" + host + "/" } })), host);
+    await page.locator("#whViewerBlocked").waitFor({ state: "visible" });
+    assert.ok((await page.locator("#whViewerBlockedText").textContent()).includes(host));
+    await page.locator("#whViewerClose").click();
+  }
+  assert.doesNotMatch(html, /window\\.open\\s*\\(/);
+  assert.match(await page.locator(".wh-viewer-notice").textContent(), /If a page is blank/);
+
   for (const route of routes) {
     await page.goto(base + "/?routecheck=" + encodeURIComponent(route.key) + "#tool=" + encodeURIComponent(route.key), { waitUntil: "domcontentloaded" });
     try {
