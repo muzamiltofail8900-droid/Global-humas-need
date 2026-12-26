@@ -28,6 +28,13 @@ try {
   assert.equal(page.context().pages().length, 1, "Opening a provider must not create a new browser tab");
   await page.locator("#whViewerClose").click();
 
+  // Gemini explicitly blocks iframe embedding: show the secure same-tab handoff.
+  await page.evaluate(() => document.dispatchEvent(new CustomEvent("worldhub:open-platform", { detail: { url: "https://gemini.google.com/" } })));
+  await page.locator("#whViewerBlocked").waitFor({ state: "visible" });
+  assert.equal(await page.locator("#whViewerFrame").isVisible(), false);
+  assert.match(await page.locator("#whViewerBlockedText").textContent(), /does not allow Gemini to be embedded/i);
+  await page.locator("#whViewerClose").click();
+
   for (const route of routes) {
     await page.goto(base + "/?routecheck=" + encodeURIComponent(route.key) + "#tool=" + encodeURIComponent(route.key), { waitUntil: "domcontentloaded" });
     try {
