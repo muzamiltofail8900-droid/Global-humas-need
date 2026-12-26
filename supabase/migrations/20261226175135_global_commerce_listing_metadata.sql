@@ -19,7 +19,5 @@ alter table public.listings
   add constraint listings_website_https_check
     check (website_url is null or website_url ~* '^https://');
 
-create index if not exists listings_public_catalog_idx
-  on public.listings (status, created_at desc);
 create index if not exists listings_category_idx
   on public.listings (category);
