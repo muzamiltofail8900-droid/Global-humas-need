@@ -448,6 +448,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
    <button type="button" data-open-tool="account" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🔐</span><strong style="display:block;margin:7px 0 3px">Account &amp; Security</strong><small style="color:#62738b">Profile and account controls</small></button>
   </div>
   <p id="worldhub-module-count" aria-live="polite" style="margin:12px 0 0;color:#62738b;font-size:11px">Showing 23 workspaces</p>
+  <div id="worldhub-live-service-status" style="margin-top:18px;padding:16px;border:1px solid #dce5ef;border-radius:15px;background:#f8fbfd">
+   <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div><strong style="display:block;color:#142238;font-size:14px">WORLDHUB service status</strong><span style="color:#62738b;font-size:11px">Live check of the public website and backend gateway</span></div>
+    <button id="worldhub-status-refresh" type="button" style="border:1px solid #b9cbd8;border-radius:9px;padding:8px 12px;background:#fff;color:#17445b;font-weight:800;cursor:pointer">Check now</button>
+   </div>
+   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px">
+    <div style="padding:12px;border-radius:11px;background:#fff;border:1px solid #e4ebf1"><span style="display:block;color:#6b7c91;font-size:10px;font-weight:800;text-transform:uppercase">Website</span><strong id="worldhub-site-status" style="display:block;margin-top:4px;color:#52647c;font-size:13px">Checking…</strong></div>
+    <div style="padding:12px;border-radius:11px;background:#fff;border:1px solid #e4ebf1"><span style="display:block;color:#6b7c91;font-size:10px;font-weight:800;text-transform:uppercase">Backend gateway</span><strong id="worldhub-api-status" style="display:block;margin-top:4px;color:#52647c;font-size:13px">Checking…</strong></div>
+   </div>
+   <p id="worldhub-status-checked" aria-live="polite" style="margin:10px 0 0;color:#8190a2;font-size:10px">Status has not yet been checked.</p>
+  </div>
+  <style>@media(max-width:440px){#worldhub-live-service-status>div:nth-child(2){grid-template-columns:1fr!important}}</style>
  </section>
 
  <div class="portal-welcome"><div><div class="eyebrow">WORLDHUB · Knowledge &amp; services portal</div><h1>Explore your <em>workspace.</em></h1><p>Business tools, research resources and everyday services — organised in one place.</p></div><form class="portal-search" id="dashboardToolSearch" role="search"><input id="dashboardToolQuery" type="search" placeholder="Search tools, services and workspaces…" aria-label="Search dashboard tools"><button class="btn" type="submit">Search</button></form></div>
@@ -1802,6 +1814,10 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
 \n
 <script id="worldhub-module-catalog-js">
 (()=>{const input=document.getElementById("worldhub-module-search"),grid=document.getElementById("worldhub-module-grid"),count=document.getElementById("worldhub-module-count");if(!input||!grid||!count)return;const cards=[...grid.querySelectorAll("[data-module-card]")];function filter(){const q=input.value.trim().toLowerCase();let n=0;cards.forEach(card=>{const show=!q||card.textContent.toLowerCase().includes(q);card.hidden=!show;if(show)n++});count.textContent="Showing "+n+" of "+cards.length+" workspaces"}input.addEventListener("input",filter);filter()})();
+</script>
+
+<script id="worldhub-live-service-status-js">
+(()=>{const endpoint="https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/api/status";const button=document.getElementById("worldhub-status-refresh"),site=document.getElementById("worldhub-site-status"),api=document.getElementById("worldhub-api-status"),stamp=document.getElementById("worldhub-status-checked");if(!button||!site||!api||!stamp)return;async function check(){button.disabled=true;button.textContent="Checking…";site.textContent="Checking…";api.textContent="Checking…";try{const response=await fetch(endpoint,{method:"GET",cache:"no-store"});const data=await response.json();const online=response.ok&&data.website_status==="online";site.textContent=online?"Online":"Unavailable";site.style.color=online?"#087e55":"#b45309";api.textContent="Connected · HTTP "+response.status;api.style.color="#087e55";stamp.textContent="Last checked: "+new Date(data.checked_at||Date.now()).toLocaleString()}catch(error){site.textContent="Not confirmed";site.style.color="#b45309";api.textContent="Connection failed";api.style.color="#b45309";stamp.textContent="Could not reach the status endpoint. Please retry."}finally{button.disabled=false;button.textContent="Check again"}}button.addEventListener("click",check);check()})();
 </script>
 </body>
 </html>
