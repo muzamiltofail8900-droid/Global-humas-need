@@ -22,10 +22,10 @@ function json(data: unknown, status: number, origin: string | null): Response {
 }
 Deno.serve(async (req: Request) => {
   const url = new URL(req.url);
-  const markerAt = url.pathname.indexOf(FUNCTION_PATH);
-  if (markerAt < 0) return new Response("Not found", { status: 404 });
-  const suffix = url.pathname.slice(markerAt + FUNCTION_PATH.length);
-  if (!suffix) return Response.redirect(new URL(FUNCTION_PATH + "/", req.url), 308);
+  const markerAt = url.pathname.lastIndexOf("/worldhub-web");
+  const suffix = markerAt >= 0
+    ? url.pathname.slice(markerAt + "/worldhub-web".length)
+    : url.pathname;
   const route = suffix || "/";
   if (route.includes("..")) return new Response("Not found", { status: 404 });
   const origin = req.headers.get("Origin");
@@ -38,7 +38,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { "Allow": "GET, HEAD, OPTIONS" } });
   const head = req.method === "HEAD";
   const common = { ...cors, "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" };
-  if (route === "/health" || route === "/health/") return json({ service: "WORLDHUB", status: "ok", hosted_app: true, version: 27, checked_at: new Date().toISOString() }, 200, origin);
+  if (route === "/health" || route === "/health/") return json({ service: "WORLDHUB", status: "ok", hosted_app: true, version: 28, checked_at: new Date().toISOString() }, 200, origin);
   if (route === "/api/status" || route === "/api/status/") {
     try {
       const response = await fetch(SITE, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(8000) });
