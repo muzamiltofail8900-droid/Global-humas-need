@@ -9,6 +9,7 @@ on:
       - "sw.js"
       - "icon.svg"
       - "README.md"
+      - "tests/**"
       - "support.html"
       - "supabase/migrations/**"
       - ".github/workflows/**"
@@ -137,6 +138,18 @@ jobs:
                   raise SystemExit("Workspace visibility/deep-link recovery rule missing: " + rule)
           print(f"PASS: {len(keys)} workspace routes, {len(links)} navigation references, all target IDs and visibility recovery rules")
           PY
+      - name: Browser-test every workspace route on desktop and mobile
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/worldhub-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          WORLDHUB_BASE_URL=http://127.0.0.1:4173 node tests/browser-smoke.mjs
       - name: Check JavaScript syntax
         run: |
           python - <<'PY'
