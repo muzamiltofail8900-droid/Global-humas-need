@@ -10,7 +10,7 @@ This is a configuration review based on the recorded Supabase review and current
 - Six exposed public tables had row-level security enabled: `data_sources`, `listings`, `messages`, `profiles`, `reports` and `saved_items`.
 - Admin moderation uses the trusted `app_metadata.role = admin` JWT claim rather than user-editable profile metadata.
 - The five user-data tables had no user-generated rows at the recorded review; dedicated-account end-to-end tests therefore remain essential.
-- Eight unused-index notices were informational at that review. Do not remove indexes without representative workload evidence.
+- 13 unused-index notices were informational at that review. Do not remove indexes without representative workload evidence.
 
 ## Current application facts
 
