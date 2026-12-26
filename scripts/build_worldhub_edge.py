@@ -2,21 +2,47 @@
 """Build the WORLDHUB Edge Function from canonical repository files."""
 from pathlib import Path
 import json
+
 ROOT = Path(__file__).resolve().parents[1]
 target = ROOT / "supabase/functions/worldhub-web/index.ts"
 source = target.read_text(encoding="utf-8")
-assets = {"page":"index.html", "manifest":"manifest.webmanifest", "icon":"icon.svg", "serviceWorker":"sw.js"}
-for name, filename in assets.items():
-    marker = f"const {name} = "
-    start = source.find(marker)
-    if start < 0:
-        raise SystemExit(f"Missing embedded asset constant: {name}")
-    end = source.find("\nconst ", start + len(marker))
-    if end < 0:
-        end = source.find("\nDeno.serve(", start + len(marker))
-    if end < 0:
-        raise SystemExit(f"Could not locate end of embedded asset: {name}")
-    value = (ROOT / filename).read_text(encoding="utf-8")
-    source = source[:start] + marker + json.dumps(value, ensure_ascii=False) + ";" + source[end:]
+start_marker = "// BEGIN GENERATED WORLDHUB CONTENT"
+end_marker = "// END GENERATED WORLDHUB CONTENT"
+start = source.find(start_marker)
+end = source.find(end_marker)
+if start < 0 or end < start:
+    raise SystemExit("Generated-content markers are missing from the Edge Function template.")
+
+pages = {
+    "/": "index.html",
+    "/index.html": "index.html",
+    "/operations.html": "operations.html",
+    "/workhub.html": "workhub.html",
+    "/enterprise.html": "enterprise.html",
+    "/health.html": "health.html",
+    "/support.html": "support.html",
+    "/privacy.html": "privacy.html",
+}
+page_content = {route: (ROOT / filename).read_text(encoding="utf-8") for route, filename in pages.items()}
+asset_types = {
+    "manifest.webmanifest": ("application/manifest+json; charset=utf-8", "public, max-age=3600"),
+    "icon.svg": ("image/svg+xml; charset=utf-8", "public, max-age=86400"),
+    "sw.js": ("application/javascript; charset=utf-8", "no-cache"),
+}
+assets = {
+    "/" + filename: {
+        "body": (ROOT / filename).read_text(encoding="utf-8"),
+        "type": content_type,
+        "cache": cache_control,
+    }
+    for filename, (content_type, cache_control) in asset_types.items()
+}
+generated = (
+    start_marker + "\\n"
+    + "const PAGE_CONTENT: Record<string, string> = " + json.dumps(page_content, ensure_ascii=False) + ";\\n"
+    + "const ASSETS: Record<string, { body: string; type: string; cache: string }> = " + json.dumps(assets, ensure_ascii=False) + ";\\n"
+    + end_marker
+)
+source = source[:start] + generated + source[end + len(end_marker):]
 target.write_text(source, encoding="utf-8")
-print("Built WORLDHUB function from current website files.")
+print(f"Built WORLDHUB Edge Function: {len(page_content)} pages and {len(assets)} assets.")
