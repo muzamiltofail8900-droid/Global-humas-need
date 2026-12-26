@@ -12,7 +12,10 @@ for (const id of ["cloudListingType","cloudCountry","cloudPrice","cloudCurrency"
   assert.match(html, new RegExp('id="' + id + '"'), `Marketplace control exists: ${id}`);
 }
 assert.match(html, /function renderPublicListings\(\)/, "Public marketplace search and type filters are implemented");
-assert.match(html, /function contactMarketplaceSeller\(ownerId\)/, "Buyers can open seller messaging from a listing");
+assert.match(html, /function contactMarketplaceSeller\(ownerId(?:,\s*listingId)?\)/, "Buyers can open seller messaging from a listing");
+assert.match(html, /data-request-quote=/, "Buyers can request a quote from a marketplace listing");
+assert.match(html, /id="sellerEnquiryRows"/, "Sellers have a private enquiry inbox");
+assert.match(html, /commerce_enquiries/, "Marketplace quote requests use the secured enquiry API");
 assert.match(html, /status:"pending_review"/, "Seller submissions enter moderator review rather than going public immediately");
 assert.match(html, /u\.protocol!=="https:"/, "Seller website links must use HTTPS");
 
