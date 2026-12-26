@@ -24,7 +24,7 @@ try {
   const providerLink = page.locator('a[href="https://www.google.com/"]').first();
   await providerLink.click();
   await page.locator("#worldhub-internal-platform-viewer.is-open").waitFor({ state: "visible" });
-  assert.match(await page.locator("#whViewerFrame").getAttribute("src"), /^https:\\/\\/www\\.google\\.com\\//);
+  assert.ok((await page.locator("#whViewerFrame").getAttribute("src")).startsWith("https://www.google.com/"));
   assert.equal(page.context().pages().length, 1, "Opening a provider must not create a new browser tab");
   await page.locator("#whViewerClose").click();
 
