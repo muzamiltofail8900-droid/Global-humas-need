@@ -2908,5 +2908,69 @@ body.tool-mode main>section:not(.tool-active){display:none!important}
 })();
 </script>
 
+
+<!-- WORLDHUB centered mobile tool viewport -->
+<style id="worldhub-centered-tools-v1">
+html,body{width:100%;max-width:100%;overflow-x:clip!important}
+body.tool-mode{width:100%;overflow-x:clip!important}
+body.tool-mode main{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 auto!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important;overflow-x:clip!important}
+body.tool-mode main>section.tool-active{
+ display:block!important;position:relative!important;inset-inline:auto!important;float:none!important;
+ transform:none!important;clear:both!important;
+ width:min(100%,1440px)!important;max-width:1440px!important;min-width:0!important;
+ margin-left:auto!important;margin-right:auto!important;
+ box-sizing:border-box!important;overflow-x:clip!important;
+}
+body.tool-mode main>section.tool-active>*{max-width:100%!important;min-width:0!important;box-sizing:border-box}
+body.tool-mode main>section.tool-active .operations-frame-wrap,
+body.tool-mode main>section.tool-active .panel,
+body.tool-mode main>section.tool-active .enterprise-directory,
+body.tool-mode main>section.tool-active .suite-card,
+body.tool-mode main>section.tool-active .head,
+body.tool-mode main>section.tool-active .grid{width:100%;max-width:100%;min-width:0;margin-left:auto;margin-right:auto;box-sizing:border-box}
+body.tool-mode main>section.tool-active .operations-frame-wrap{overflow:hidden}
+body.tool-mode main>section.tool-active iframe{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 auto!important;border:0;box-sizing:border-box}
+body.tool-mode main>section.tool-active .workspace-back{width:100%;max-width:100%;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+@media(max-width:820px){
+ body.tool-mode main{padding:0 10px!important}
+ body.tool-mode main>section.tool-active{width:100%!important;max-width:100%!important;margin:0 auto!important;padding:12px 0 28px!important}
+ body.tool-mode main>section.tool-active>*{width:100%;max-width:100%;margin-left:auto;margin-right:auto}
+ body.tool-mode main>section.tool-active .workspace-back{position:relative!important;top:auto!important;left:auto!important;right:auto!important;flex-wrap:wrap}
+ body.tool-mode main>section.tool-active .operations-frame-wrap{width:100%!important;height:calc(100dvh - 150px)!important;min-height:420px!important;margin:0 auto!important}
+ body.tool-mode main>section.tool-active iframe{width:100%!important;height:100%!important}
+ body.tool-mode main>section.tool-active .enterprise-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:420px){
+ body.tool-mode main{padding:0 8px!important}
+ body.tool-mode main>section.tool-active .enterprise-app-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
+<script id="worldhub-centered-tools-js-v1">
+(()=> {
+ const center=()=>{
+  if(!document.body.classList.contains("tool-mode"))return;
+  const active=document.querySelector("main>section.tool-active");
+  if(!active)return;
+  document.documentElement.scrollLeft=0;document.body.scrollLeft=0;
+  active.scrollLeft=0;
+  active.style.setProperty("margin-left","auto","important");
+  active.style.setProperty("margin-right","auto","important");
+  active.querySelectorAll(".operations-frame-wrap,iframe").forEach(el=>{
+   el.scrollLeft=0;
+   el.style.setProperty("max-width","100%","important");
+  });
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+ };
+ document.addEventListener("click",e=>{
+  if(e.target.closest("[data-open-tool]"))setTimeout(center,30);
+  if(e.target.closest("[data-dashboard-back]"))setTimeout(()=>window.scrollTo({top:0,left:0,behavior:"instant"}),30);
+ });
+ window.addEventListener("hashchange",()=>setTimeout(center,60));
+ window.addEventListener("popstate",()=>setTimeout(center,60));
+ window.addEventListener("resize",center,{passive:true});
+ setTimeout(center,0);
+})();
+</script>
+
 </body>
 </html>
