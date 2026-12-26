@@ -10,7 +10,7 @@ for (const file of required) if (!fs.existsSync(path.join(root, file))) errors.p
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const refs = [...html.matchAll(/\b(?:src|href)\s*=\s*["']([^"'#]+)["']/gi)].map(match => match[1]);
 for (const ref of refs) {
-  if (/^(?:https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(ref)) continue;
+  if (/^(?:https?:|mailto:|tel:|data:|javascript:|about:|\/\/)/i.test(ref)) continue;
   const clean = decodeURIComponent(ref.split(/[?#]/)[0]);
   if (!clean || clean.startsWith("#")) continue;
   const target = path.resolve(root, clean.replace(/^\.\//, ""));
