@@ -1896,6 +1896,8 @@ async function submitQuoteRequest(){
  if(!currentUser||!activeQuoteListing){$("quoteRequestStatus").textContent="Sign in again and select a listing.";return}
  const message=$("quoteRequestMessage").value.trim();
  if(message.length<5||message.length>1500){$("quoteRequestStatus").textContent="Enter a message between 5 and 1,500 characters.";return}
+ const {data:buyerProfile,error:buyerProfileError}=await cloudClient.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();
+ if(buyerProfileError||!buyerProfile?.username){$("quoteRequestStatus").textContent="Set a public WORLDHUB username in Account & Profile before sending an enquiry so the seller can reply.";return}
  const button=$("submitQuoteRequest");button.disabled=true;
  const {error}=await cloudClient.from("commerce_enquiries").insert({
   listing_id:activeQuoteListing.id,buyer_id:currentUser.id,
@@ -2028,7 +2030,7 @@ async function startCloud(){
    $("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;
    $("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";
    Promise.resolve().then(async()=>{
-    try{await updateAdminVisibility();await loadCloudDrafts();await loadSavedListings();await loadMyProfile()}
+    try{await updateAdminVisibility();await loadCloudDrafts();await loadSellerEnquiries();await loadSavedListings();await loadMyProfile()}
     catch(error){setAuthMessage("Account data is temporarily unavailable: "+error.message)}
    });
   });
