@@ -111,7 +111,7 @@ jobs:
                           body = response.read()
                           if path == "/" and (b'id="globalSoftwareCenter"' not in body or b"Global Software &amp; Services Directory" not in body or b"universalSoftwareSearch" not in body or b'rel="canonical"' not in body or b'application/ld+json' not in body or b"worldhub-final-layout-20261226" not in body or b"worldhub-final-layout-guard-20261226" not in body or b"worldhub-centered-tools-v1" not in body):
                               raise RuntimeError("Global Services Hub or core SEO metadata is missing from the published dashboard")
-                          if path == "/sw.js" and b'CACHE_PREFIX + "v96"' not in body:
+                          if path == "/sw.js" and b'CACHE_PREFIX + "v97"' not in body:
                               raise RuntimeError("Published service worker cache version is stale")
                           if path == "/sitemap.xml" and (b"<urlset" not in body or b"partners.html" not in body or b"integrations.html" not in body):
                               raise RuntimeError("XML sitemap is missing or incomplete")
