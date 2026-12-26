@@ -52,7 +52,10 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 
 ## Deployment
 
-The deployment workflow is `.github/workflows/deploy-pages.yml`. It checks inline app JavaScript and service-worker JavaScript before publishing. The PWA manifest theme is aligned with the current light interface, and the service-worker cache is versioned to `worldhub-shell-v45` so existing installs refresh the updated shell. The service worker only removes older WORLDHUB caches, preserving unrelated caches on the same origin. Latest successful checks:
+- Supabase Edge Function `worldhub-web` is active at version 27 and serves the current dashboard, Operations Center, WorkHub, Enterprise OS, health diagnostics, support, privacy notice, PWA manifest, icon and service worker. The public `/health` and `/api/status` routes provide service diagnostics. The source builder regenerates embedded pages from the canonical repository files.
+- The one-click System Check at `health.html` tests GitHub Pages assets and the corresponding Supabase-hosted routes.
+
+The deployment workflow is `.github/workflows/deploy-pages.yml`. It checks inline app JavaScript and service-worker JavaScript before publishing. The PWA manifest theme is aligned with the current light interface, and the service-worker cache is versioned to `worldhub-cache-v48` so existing installs refresh the updated shell. The service worker only removes older WORLDHUB caches, preserving unrelated caches on the same origin. Latest successful checks:
 - [Website deployment run 51548882211](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882211)
 - [Website quality checks run 51548882182](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882182)
 - [App validation run 51548882105](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882105)
