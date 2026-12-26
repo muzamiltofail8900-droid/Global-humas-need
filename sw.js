@@ -6,7 +6,7 @@
  * Third-party navigation and API requests are never intercepted or bypassed.
  */
 const CACHE_PREFIX = "worldhub-cache-";
-const CACHE_NAME = CACHE_PREFIX + "v98";
+const CACHE_NAME = CACHE_PREFIX + "v99";
 const APP_SHELL = [
   "./",
   "./index.html",
