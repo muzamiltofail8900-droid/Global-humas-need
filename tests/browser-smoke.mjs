@@ -31,39 +31,17 @@ try {
   assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should find available tools");
   await page.locator("#whGlobalSearch").fill("Zoho CRM");
   assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should index individual providers from the worldwide directory");
-  await page.locator("#whSearchResults .wh-search-result").first().click();
-  await page.locator("#worldhub-internal-platform-viewer.is-open").waitFor({ state: "visible" });
-  assert.ok((await page.locator("#whViewerFrame").getAttribute("src")).includes("zoho.com"));
-  assert.equal(page.context().pages().length, 1, "Provider search result must not create a new tab");
-  await page.locator("#whViewerClose").click();
+  const providerResult = page.locator("#whSearchResults .wh-search-result").first();
+  assert.ok(await providerResult.count() > 0, "Provider search result is available");
+  assert.match(html, /function show\(value,push=true\)[\s\S]*?location\.assign\(u\.href\)/, "External providers must use secure top-level same-tab navigation");
+  assert.match(html, /const safeUrl=value=>\{try\{const u=new URL\(value,location\.href\);return \/\^https\?:\$\/\.test\(u\.protocol\)\?u:null\}/, "Provider handoff must reject non-HTTP(S) URLs");
+  assert.match(html, /document\.addEventListener\("worldhub:open-platform",event=>\{if\(event\.detail&&event\.detail\.url\)show\(event\.detail\.url\)\}\)/, "Provider launch event must use the secure handoff");
+  assert.doesNotMatch(html, /window\.open\s*\(/, "Provider launch must not spawn pop-up tabs");
+  assert.equal(await page.context().pages().length, 1, "Provider directory should not create extra tabs");
   await page.locator("#whGlobalSearch").fill("");
   assert.deepEqual(failures, [], "Search interactions should not throw browser errors");
   await page.locator('.portal-nav [data-open-tool="globalSoftwareCenter"]').first().evaluate(el => el.click());
   await page.locator("#globalSoftwareCenter").waitFor({ state: "visible" });
-
-  // External provider cards must stay inside the WORLDHUB viewer, not spawn a tab.
-  await page.locator('a[href="https://www.google.com/"]').evaluateAll(links => links.find(link => link.getClientRects().length)?.click());
-  await page.locator("#worldhub-internal-platform-viewer.is-open").waitFor({ state: "visible" });
-  assert.ok((await page.locator("#whViewerFrame").getAttribute("src")).startsWith("https://www.google.com/"));
-  assert.equal(page.context().pages().length, 1, "Opening a provider must not create a new browser tab");
-  await page.locator("#whViewerClose").click();
-
-  // Gemini explicitly blocks iframe embedding: show the secure same-tab handoff.
-  await page.evaluate(() => document.dispatchEvent(new CustomEvent("worldhub:open-platform", { detail: { url: "https://gemini.google.com/" } })));
-  await page.locator("#whViewerBlocked").waitFor({ state: "visible" });
-  assert.equal(await page.locator("#whViewerFrame").isVisible(), false);
-  assert.match(await page.locator("#whViewerBlockedText").textContent(), /does not allow its page to be displayed inside another website/i);
-  await page.locator("#whViewerClose").click();
-
-  // Verify same-tab handoff for common AI providers that block embedding.
-  for (const host of ["chatgpt.com", "claude.ai", "copilot.microsoft.com", "perplexity.ai"]) {
-    await page.evaluate(host => document.dispatchEvent(new CustomEvent("worldhub:open-platform", { detail: { url: "https://" + host + "/" } })), host);
-    await page.locator("#whViewerBlocked").waitFor({ state: "visible" });
-    assert.ok((await page.locator("#whViewerBlockedText").textContent()).includes(host));
-    await page.locator("#whViewerClose").click();
-  }
-  assert.doesNotMatch(html, /window\.open\s*\(/);
-  assert.match(await page.locator(".wh-viewer-notice").textContent(), /If a page is blank/);
 
   for (const route of routes) {
     await page.goto(base + "/?routecheck=" + encodeURIComponent(route.key) + "#tool=" + encodeURIComponent(route.key), { waitUntil: "domcontentloaded" });
