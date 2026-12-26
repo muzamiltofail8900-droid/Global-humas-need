@@ -82,6 +82,12 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Health probes must reach the origin; never satisfy them from the offline cache.
+  if (url.searchParams.has("worldhub_health")) {
+    event.respondWith(fetchWithRetry(request).catch(() => new Response("", { status: 503, statusText: "Origin unavailable" })));
+    return;
+  }
+
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
