@@ -24,6 +24,13 @@ try {
   assert.equal(await page.locator(".hero").isVisible(), false, "Home should not show scattered landing sections");
   await page.locator("#whGlobalSearch").fill("competitor");
   assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should find available tools");
+  await page.locator("#whGlobalSearch").fill("Zoho CRM");
+  assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should index individual providers from the worldwide directory");
+  await page.locator("#whSearchResults .wh-search-result").first().click();
+  await page.locator("#worldhub-internal-platform-viewer.is-open").waitFor({ state: "visible" });
+  assert.ok((await page.locator("#whViewerFrame").getAttribute("src")).includes("zoho.com"));
+  assert.equal(page.context().pages().length, 1, "Provider search result must not create a new tab");
+  await page.locator("#whViewerClose").click();
   await page.locator("#whGlobalSearch").fill("");
   await page.locator('#whHomeShortcuts [data-open-tool="globalSoftwareCenter"]').click();
   await page.locator("#globalSoftwareCenter").waitFor({ state: "visible" });
