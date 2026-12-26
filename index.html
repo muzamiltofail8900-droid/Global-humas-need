@@ -2038,7 +2038,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
   <button type="button" class="primary" id="whViewerExternal">Open in this tab</button>
   <button type="button" id="whViewerClose">✕ Close</button>
  </div>
- <div class="wh-viewer-notice">WORLDHUB keeps compatible providers inside this window. Some providers, including Gemini, prohibit embedding in other websites. For those services, use the secure same-tab handoff below; WORLDHUB does not bypass provider security.</div>
+ <div class="wh-viewer-notice">WORLDHUB opens compatible providers here. Some providers block embedded pages, sign-in or cookies. If a page is blank, stuck or shows an access error, select “Open in this tab” to continue on the provider’s official site in this same tab. WORLDHUB never bypasses provider security.</div>
  <iframe id="whViewerFrame" title="External platform displayed inside WORLDHUB" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
  <section id="whViewerBlocked" hidden style="flex:1;display:none;align-items:center;justify-content:center;padding:28px;background:#f4f7fb;text-align:center">
   <div style="max-width:560px;background:white;border:1px solid #dce5ef;border-radius:18px;padding:28px;box-shadow:0 12px 36px #17243b12">
@@ -2061,7 +2061,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
   document.getElementById("whViewerBlockedText").textContent=u.hostname+" does not permit embedded viewing inside WORLDHUB. For secure sign-in and full compatibility, continue to the provider's official website in this same browser tab. Use your browser Back button to return to WORLDHUB.";
   status.textContent="Provider requires direct access";
  }
- frame.addEventListener("load",()=>{clearTimeout(loadTimer);if(current&&status)status.textContent="Page response received";});
+ frame.addEventListener("load",()=>{if(current&&status)status.textContent="Provider response received · if blank, use Open in this tab";clearTimeout(loadTimer);loadTimer=setTimeout(()=>{if(current&&shell.classList.contains("is-open")&&status)status.textContent="If the page is blank or blocked, use Open in this tab";},5000);});
  const safeUrl=value=>{try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u:null}catch{return null}};
  function show(value,push=true){
   const u=safeUrl(value);if(!u)return;
