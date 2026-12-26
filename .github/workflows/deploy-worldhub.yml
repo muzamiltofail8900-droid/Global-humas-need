@@ -12,6 +12,7 @@ on:
       - "icon.svg"
       - "privacy.html"
       - "partners.html"
+      - "integrations.html"
       - "sitemap.xml"
       - "robots.txt"
       - "support.html"
@@ -70,7 +71,7 @@ jobs:
           import json, time
           from urllib.request import urlopen
           base = "https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web"
-          routes = ["/health", "/", "/operations.html", "/workhub.html", "/enterprise.html", "/health.html", "/support.html", "/privacy.html", "/partners.html", "/sitemap.xml", "/robots.txt", "/manifest.webmanifest", "/sw.js", "/icon.svg", "/api/status"]
+          routes = ["/health", "/", "/operations.html", "/workhub.html", "/enterprise.html", "/health.html", "/support.html", "/privacy.html", "/partners.html", "/integrations.html", "/sitemap.xml", "/robots.txt", "/manifest.webmanifest", "/sw.js", "/icon.svg", "/api/status"]
           for route in routes:
               last = None
               for attempt in range(6):
