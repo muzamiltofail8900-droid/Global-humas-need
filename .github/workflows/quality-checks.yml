@@ -151,6 +151,8 @@ jobs:
           test -s privacy.html
           test -s support.html
           test -s health.html
+          test -s scripts/build_worldhub_edge.py
+          python -m py_compile scripts/build_worldhub_edge.py
           test -s manifest.webmanifest
           test -s sw.js
           test -s icon.svg
