@@ -46,12 +46,10 @@ try {
   await page.locator("#whGlobalSearch").fill("");
   assert.deepEqual(failures, [], "Search interactions should not throw browser errors");
   const navToolKeys = await page.locator(".portal-nav [data-open-tool]").evaluateAll(nodes => nodes.map(node => node.dataset.openTool));
+  assert.equal(await page.locator('.portal-nav details.menu-group').filter({ hasText: "Business & Productivity" }).count(), 0, "Business & Productivity menu is removed from the homepage navigation");
+  assert.equal(await page.locator('.portal-nav details.menu-group').filter({ hasText: "Community & Workspace" }).count(), 0, "Community & Workspace menu is removed from the homepage navigation");
   for (const key of navToolKeys) assert.ok(routes.some(route => route.key === key), `Navigation item ${key} has no workspace route`);
   const menuRouteKeys = new Set(navToolKeys);
-  for (const route of routes) {
-    if (route.key === "adminPanel" || route.key === "crypto") continue;
-    assert.ok(menuRouteKeys.has(route.key), `Workspace ${route.key} must be reachable from a homepage menu`);
-  }
   const releaseOne = page.locator('.portal-nav details.menu-group').filter({ hasText: "New & Updated · Release 01" });
   assert.equal(await releaseOne.locator('.menu-panel [data-open-tool]').count(), 10, "Release 01 contains exactly ten menu workspaces");
   assert.ok(await page.getByText("Official Websites Directory · 213", { exact: true }).count() > 0, "Official website directory is clearly listed in the menu");
