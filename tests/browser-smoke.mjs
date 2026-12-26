@@ -40,8 +40,15 @@ try {
   assert.equal(await page.context().pages().length, 1, "Provider directory should not create extra tabs");
   await page.locator("#whGlobalSearch").fill("");
   assert.deepEqual(failures, [], "Search interactions should not throw browser errors");
+  const navToolKeys = await page.locator(".portal-nav [data-open-tool]").evaluateAll(nodes => nodes.map(node => node.dataset.openTool));
+  for (const key of navToolKeys) assert.ok(routes.some(route => route.key === key), `Navigation item ${key} has no workspace route`);
+  assert.ok(await page.getByText("Official Websites Directory · 213", { exact: true }).count() > 0, "Official website directory is clearly listed in the menu");
   await page.locator('.portal-nav [data-open-tool="globalSoftwareCenter"]').first().evaluate(el => el.click());
   await page.locator("#globalSoftwareCenter").waitFor({ state: "visible" });
+  await page.waitForFunction(() => document.getElementById("enterpriseTotalCount")?.textContent.trim() === "213");
+  const providerLinks = page.locator("#enterpriseAppDirectory a[href^='https://']");
+  assert.equal(await providerLinks.count(), 213, "All 213 official provider websites are rendered");
+  assert.equal(await providerLinks.evaluateAll(nodes => nodes.every(node => node.rel.includes("noopener") && node.rel.includes("noreferrer"))), true, "External provider links use safe rel attributes");
 
   for (const route of routes) {
     await page.goto(base + "/?routecheck=" + encodeURIComponent(route.key) + "#tool=" + encodeURIComponent(route.key), { waitUntil: "domcontentloaded" });
@@ -77,11 +84,19 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
   await page.locator("#homeDashboard").waitFor({ state: "visible" });
-  await page.goto(base + "/?mobilecheck=1#tool=globalSoftwareCenter", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => document.body.classList.contains("tool-mode"));
-  assert.equal(await page.locator("#globalSoftwareCenter").isVisible(), true);
+  assert.equal(await page.locator("#whHomeLauncher").isVisible(), true, "Mobile home launcher is visible");
+  for (const route of routes) {
+    await page.goto(base + "/?mobilecheck=" + encodeURIComponent(route.key) + "#tool=" + encodeURIComponent(route.key), { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.body.classList.contains("tool-mode"), null, { timeout: 8000 });
+    const visible = await page.locator("#" + route.section).evaluate(node => getComputedStyle(node).display !== "none" && node.getClientRects().length > 0 && node.classList.contains("tool-active"));
+    assert.equal(visible, true, `Mobile route ${route.key} is visible`);
+    if (route.child) {
+      const childVisible = await page.locator("#" + route.child).evaluate(node => getComputedStyle(node).display !== "none" && node.getClientRects().length > 0 && node.classList.contains("tool-subactive"));
+      assert.equal(childVisible, true, `Mobile nested route ${route.key} is visible`);
+    }
+  }
   if (failures.length) throw new Error("Browser JavaScript errors: " + failures.join(" | "));
-  console.log(`PASS: homepage, mobile layout and all ${routes.length} workspace deep links`);
+  console.log(`PASS: homepage, all 213 provider links, and all ${routes.length} workspace routes on desktop and mobile`);
 } finally {
   await browser.close();
 }
