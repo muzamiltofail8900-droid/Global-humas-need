@@ -2027,9 +2027,14 @@ async function startCloud(){
   cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
   setAuthMessage("Account service connected.");
   await loadDatabaseCatalog();
-  cloudClient.auth.onAuthStateChange((_event,session)=>{
+  cloudClient.auth.onAuthStateChange((event,session)=>{
    currentUser=session?.user||null;
-   $("signOutBtn").hidden=!currentUser;$("deleteAccountBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;
+   if(event==="PASSWORD_RECOVERY"){
+    $("passwordRecoveryPanel").hidden=false;
+    setAuthMessage("Password reset verified. Enter your new password below.");
+    $("newAccountPassword").focus();
+   }
+   $("signOutBtn").hidden=!currentUser;$("deleteAccountBtn").hidden=!currentUser;$("signInBtn").hidden=!!currentUser;$("signUpBtn").hidden=!!currentUser;$("forgotPasswordBtn").hidden=!!currentUser;
    $("authName").disabled=!!currentUser;$("authEmail").disabled=!!currentUser;$("authPassword").disabled=!!currentUser;
    $("authUser").textContent=currentUser?"Signed in as "+(currentUser.email||"account"):"You are not signed in.";
    Promise.resolve().then(async()=>{
