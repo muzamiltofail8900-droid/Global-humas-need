@@ -103,7 +103,9 @@ jobs:
                       with urlopen(base + path, timeout=20) as response:
                           if response.status != 200:
                               raise RuntimeError(f"{path}: HTTP {response.status}")
-                          response.read(128)
+                          body = response.read()
+                          if path == "/" and (b'id="globalPlatforms"' not in body or b"Global Platform Directory" not in body or b"globalPlatformSearch" not in body):
+                              raise RuntimeError("Global Platform Directory is missing from the published dashboard")
                       last = None
                       break
                   except Exception as error:
