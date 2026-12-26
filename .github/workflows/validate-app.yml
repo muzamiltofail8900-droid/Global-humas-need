@@ -112,11 +112,11 @@ jobs:
           import re
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
-          match = re.search(r"const routes=\\{([\\s\\S]*?)\\n \\};", html)
+          match = re.search(r"const routes=\{([\s\S]*?)\n \};", html)
           if not match:
               raise SystemExit("Workspace route registry not found")
-          keys = set(re.findall(r"^\\s*([A-Za-z0-9_]+):\\{", match.group(1), re.M))
-          ids = set(re.findall(r'\\bid="([^"]+)"', html))
+          keys = set(re.findall(r"^\s*([A-Za-z0-9_]+):\{", match.group(1), re.M))
+          ids = set(re.findall(r'\bid="([^"]+)"', html))
           routes = re.findall(r'section:"([^"]+)"(?:,child:"([^"]+)")?', match.group(1))
           missing = sorted({name for section, child in routes for name in (section, child) if name and name not in ids})
           if missing:
