@@ -145,6 +145,9 @@ try {
   await page.locator("#whSeriesCsv").fill("Date,Value\n2026-01-01,100\n2026-01-01,105\n2026-01-03,-4");
   await page.locator("#whSeriesCheck").click();
   await page.waitForFunction(() => document.querySelector("#whSeriesResult")?.textContent.includes("duplicate date") && document.querySelector("#whSeriesResult")?.textContent.includes("positive number"));
+  await page.locator("#whSeriesCsv").fill("Date,Value\\n2026-02-31,100\\n2026-03-01,105");
+  await page.locator("#whSeriesCheck").click();
+  await page.waitForFunction(() => document.querySelector("#whSeriesResult")?.textContent.includes("invalid ISO date"));
   await page.locator("#whRoomBack").click();
   await page.locator('#whRoomToolGrid [data-room-tool="ohlc-quality"]').click();
   await page.locator("#whOhlcExample").click();
