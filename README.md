@@ -62,12 +62,13 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 - Supabase Edge Function `worldhub-web` is active at version 28 and serves the current dashboard, Operations Center, WorkHub, Enterprise OS, health diagnostics, support, privacy notice, PWA manifest, icon and service worker. The public `/health` and `/api/status` routes provide service diagnostics. The source builder regenerates embedded pages from the canonical repository files.
 - The one-click System Check at `health.html` tests GitHub Pages assets and the corresponding Supabase-hosted routes.
 
-The deployment workflow is `.github/workflows/deploy-pages.yml`. It checks inline app JavaScript and service-worker JavaScript before publishing. The PWA manifest theme is aligned with the current light interface, and the service-worker cache is versioned to `worldhub-cache-v48` so existing installs refresh the updated shell. The service worker only removes older WORLDHUB caches, preserving unrelated caches on the same origin. Latest successful checks:
-- [Website deployment run 51548882211](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882211)
-- [Website quality checks run 51548882182](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882182)
-- [App validation run 51548882105](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882105)
-- [ZIP archive validation run 51548882120](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51548882120)
-- [Android APK/AAB build run 51539080549](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51539080549)
+The deployment workflow is `.github/workflows/deploy-pages.yml`. It checks inline app JavaScript and service-worker JavaScript before publishing. The PWA manifest theme is aligned with the current light interface, and the service-worker cache is versioned to `worldhub-cache-v48` so existing installs refresh the updated shell. The service worker only removes older WORLDHUB caches, preserving unrelated caches on the same origin. The current app-shell cache is `worldhub-cache-v89`. The homepage currently exposes the 27 registered workspace routes through categorized navigation (excluding the protected admin route and the crypto route), with `New & Updated · Release 01` containing exactly ten entries. The official provider directory contains 213 outbound website links; the separate directory total of 223 includes ten WORLDHUB workspaces. Latest successful checks for the 26 Dec 2026 homepage release:
+- [Website deployment run 51946860584](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51946860584)
+- [Supabase deployment and route smoke tests run 51946860679](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51946860679)
+- [Website quality checks run 51946860634](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51946860634)
+- [App validation run 51946860602](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51946860602)
+- [ZIP archive validation run 51946860642](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51946860642)
+- [Reliability and auto-check run 51946860589](https://github.com/muzamiltofail8900-droid/Global-humas-need/actions/runs/51946860589)
 
 These successful CI runs verify the recorded build/deployment tasks only. They do not replace physical-device testing, dedicated test-account testing, production signing, privacy-policy approval or Google Play review.
 
