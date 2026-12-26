@@ -25,12 +25,11 @@ try {
   await page.locator("#whGlobalSearch").fill("competitor");
   assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should find available tools");
   await page.locator("#whGlobalSearch").fill("");
-  await page.locator('[data-open-tool="globalSoftwareCenter"]').first().click();
+  await page.locator('#whHomeShortcuts [data-open-tool="globalSoftwareCenter"]').click();
   await page.locator("#globalSoftwareCenter").waitFor({ state: "visible" });
 
   // External provider cards must stay inside the WORLDHUB viewer, not spawn a tab.
-  const providerLink = page.locator('a[href="https://www.google.com/"]').first();
-  await providerLink.click();
+  await page.locator('a[href="https://www.google.com/"]').evaluateAll(links => links.find(link => link.getClientRects().length)?.click());
   await page.locator("#worldhub-internal-platform-viewer.is-open").waitFor({ state: "visible" });
   assert.ok((await page.locator("#whViewerFrame").getAttribute("src")).startsWith("https://www.google.com/"));
   assert.equal(page.context().pages().length, 1, "Opening a provider must not create a new browser tab");
