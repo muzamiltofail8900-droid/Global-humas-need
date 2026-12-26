@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { chromium } from "playwright";
+
+const html = readFileSync("index.html", "utf8");
+const registry = html.match(/const routes=\{([\s\S]*?)\n \};/)?.[1];
+assert.ok(registry, "Workspace route registry exists");
+const routes = [...registry.matchAll(/^\s*([A-Za-z0-9_]+):\{section:"([^"]+)"(?:,child:"([^"]+)")?/gm)]
+  .map(([, key, section, child]) => ({ key, section, child: child || null }));
+assert.ok(routes.length >= 25, `Expected at least 25 workspace routes; found ${routes.length}`);
+
+const base = (process.env.WORLDHUB_BASE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+const failures = [];
+page.on("pageerror", error => failures.push(error.message));
+
+try {
+  await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+  await page.locator("#homeDashboard").waitFor({ state: "visible" });
+  assert.equal(await page.locator("body").evaluate(el => el.classList.contains("dashboard-mode")), true);
+
+  for (const route of routes) {
+    await page.goto(base + "/#tool=" + encodeURIComponent(route.key), { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.body.classList.contains("tool-mode"), null, { timeout: 8000 });
+    const state = await page.evaluate(({ section, child }) => {
+      const dashboard = document.getElementById("homeDashboard");
+      const panel = document.getElementById(section);
+      const nested = child ? document.getElementById(child) : null;
+      const visible = node => !!node && getComputedStyle(node).display !== "none" && node.getClientRects().length > 0;
+      return {
+        dashboardVisible: visible(dashboard),
+        panelVisible: visible(panel),
+        active: panel?.classList.contains("tool-active") || false,
+        childVisible: child ? visible(nested) && nested.classList.contains("tool-subactive") : true
+      };
+    }, route);
+    assert.ok(state.dashboardVisible, `${route.key}: dashboard container hidden`);
+    assert.ok(state.panelVisible && state.active, `${route.key}: workspace panel is not visible/active`);
+    assert.ok(state.childVisible, `${route.key}: nested workspace is not visible/active`);
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+  await page.locator("#homeDashboard").waitFor({ state: "visible" });
+  await page.goto(base + "/#tool=globalSoftwareCenter", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.classList.contains("tool-mode"));
+  assert.equal(await page.locator("#globalSoftwareCenter").isVisible(), true);
+  if (failures.length) throw new Error("Browser JavaScript errors: " + failures.join(" | "));
+  console.log(`PASS: homepage, mobile layout and all ${routes.length} workspace deep links`);
+} finally {
+  await browser.close();
+}
