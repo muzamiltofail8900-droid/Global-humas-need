@@ -743,6 +743,7 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
 <a class="brand" href="./" aria-label="WORLDHUB home"><span class="mark">W</span><span>WORLDHUB</span></a>
 <nav class="portal-nav worldhub-main-nav" aria-label="Main navigation">
 <a class="nav-home" href="./">Home</a>
+<a class="nav-home wh-trading-nav" href="#tool=tradingCenter" data-open-tool="tradingCenter">📊 Trading Center</a>
 <details class="menu-group"><summary>Discover &amp; Explore <span class="nav-chevron">⌄</span></summary><div class="menu-panel">
 <a href="#" data-open-tool="explore">Topic &amp; Category Explorer</a><a href="#" data-open-tool="worldWebExplorer">Global Website Discovery</a><a href="#" data-open-tool="globalSoftwareCenter">Official Websites Directory · 213</a><a href="#" data-open-tool="shoppingMarketplace">Global Shopping Marketplace</a>
 </div></details>
@@ -797,7 +798,7 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
 
 <section id="worldhubOverview" aria-label="WORLDHUB dashboard overview"><div class="wh-dashboard">
 <aside class="wh-sidebar"><div class="wh-side-brand">◈ WORLDHUB</div><div class="wh-side-label">Workspace</div>
-<button class="wh-side-link active" data-wh-home>▦ &nbsp; Dashboard</button><button class="wh-side-link" data-open-tool="competitorIntel">◫ &nbsp; Competitive Intelligence Center</button><button class="wh-side-link" data-open-tool="globalSoftwareCenter">▤ &nbsp; Software Center</button><div class="wh-side-label">Business tools</div><button class="wh-side-link" data-open-tool="shoppingMarketplace">🛍 &nbsp; Shopping</button><div class="wh-side-label">Account</div><button class="wh-side-link" data-open-tool="account">⚙ &nbsp; Account &amp; Settings</button></aside>
+<button class="wh-side-link active" data-wh-home>▦ &nbsp; Dashboard</button><button class="wh-side-link" data-open-tool="competitorIntel">◫ &nbsp; Competitive Intelligence Center</button><button class="wh-side-link" data-open-tool="globalSoftwareCenter">▤ &nbsp; Software Center</button><div class="wh-side-label">Markets &amp; learning</div><button class="wh-side-link" data-open-tool="tradingCenter">📈 &nbsp; Trading Center</button><div class="wh-side-label">Business tools</div><button class="wh-side-link" data-open-tool="shoppingMarketplace">🛍 &nbsp; Shopping</button><div class="wh-side-label">Account</div><button class="wh-side-link" data-open-tool="account">⚙ &nbsp; Account &amp; Settings</button></aside>
 <div class="wh-main"><div class="wh-topline"><input id="whDashboardSearch" type="search" placeholder="⌕  Search dashboard, tools, workspaces…" aria-label="Search dashboard tools"><div class="wh-user-pill">● &nbsp; WORLDHUB Member</div></div>
 <div class="wh-welcome"><div><div class="eyebrow">YOUR GLOBAL WORKSPACE</div><h2>Welcome to WORLDHUB</h2><p>Your tools, business workspaces and global discovery in one dashboard.</p></div><button class="btn small" data-open-tool="globalSoftwareCenter">Explore tools ↗</button></div>
 <div class="wh-kpis"><div class="wh-kpi"><span>Tool destinations</span><strong>27</strong><small>Available in-app routes and sub-tools</small></div><div class="wh-kpi"><span>Competitor platforms</span><strong>23</strong><small>Benchmark directory</small></div><div class="wh-kpi"><span>Worldwide platforms</span><strong id="whSoftwareCount">213</strong><small>Global and regional services</small></div><div class="wh-kpi"><span>Shopping destinations</span><strong>7</strong><small>Store search links</small></div></div>
@@ -1007,6 +1008,7 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
  <div class="grid" id="homeToolGrid">
   
   
+  <button class="tile dashboard-tool" type="button" data-open-tool="tradingCenter"><span class="emoji">📈</span><h3>WORLDHUB Trading Center</h3><p>Live market charts, market education and a virtual paper-trading simulator. No real-money trades.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="enterpriseOS"><span class="emoji">🏢</span><h3>Enterprise Management Suite · 36 Modules</h3><p>36 modules: CRM, sales, accounting, AP/AR, banking, cash flow, tax, HR, fleet, documents, support, compliance and analytics.</p></button>
   
   <button class="tile dashboard-tool" type="button" data-open-tool="suiteHub"><span class="emoji">🌐</span><h3>Integrated Productivity Suites</h3><p>One gateway for business, productivity, cloud and collaboration modules.</p></button>
@@ -1030,6 +1032,113 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
   <button class="tile dashboard-tool" type="button" data-open-tool="countryExplorer"><span class="emoji">🗺️</span><h3>Global Country Profiles</h3><p>Search country profiles, capitals and population.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="crypto"><span class="emoji">₿</span><h3>Digital Asset Market Overview</h3><p>Public market prices; informational only.</p></button>
   <button class="tile dashboard-tool" type="button" data-open-tool="unitConverter"><span class="emoji">📐</span><h3>Measurement &amp; Unit Converter</h3><p>Convert common length, weight, temperature and volume units.</p></button>
+ </div>
+</section>
+
+
+<section id="worldhub-trading-center" aria-label="WORLDHUB Trading Center" style="padding:22px 0 42px">
+ <style>
+ #worldhub-trading-center{color:#17243b}
+ #worldhub-trading-center .wh-trade-hero{padding:clamp(18px,3vw,30px);border-radius:22px;background:linear-gradient(125deg,#102b46,#135d68 70%,#1d7380);color:#fff}
+ #worldhub-trading-center .wh-trade-hero h2{margin:7px 0;font-size:clamp(27px,4vw,40px);letter-spacing:-.03em}
+ #worldhub-trading-center .wh-trade-hero p{max-width:760px;color:#d9e8f0;line-height:1.65}
+ #worldhub-trading-center .wh-trade-pill{display:inline-flex;padding:7px 10px;border:1px solid #ffffff40;border-radius:999px;color:#eaf8f7;font-size:10px;font-weight:850;letter-spacing:.08em}
+ #worldhub-trading-center .wh-trade-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px;margin-top:14px}
+ #worldhub-trading-center .wh-trade-panel{min-width:0;padding:17px;border:1px solid #dce6ee;border-radius:16px;background:#fff;box-shadow:0 8px 24px #152c4509}
+ #worldhub-trading-center .wh-trade-panel h3{margin:0 0 7px;font-size:16px;color:#17243b}
+ #worldhub-trading-center .wh-trade-muted{color:#64758b;font-size:12px;line-height:1.6}
+ #worldhub-trading-center .wh-trade-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:17px}
+ #worldhub-trading-center .wh-trade-kpi{padding:12px;border:1px solid #ffffff28;border-radius:12px;background:#ffffff12}
+ #worldhub-trading-center .wh-trade-kpi small{display:block;color:#cfe1e8;font-size:10px}
+ #worldhub-trading-center .wh-trade-kpi strong{display:block;margin-top:4px;font-size:19px;color:#fff}
+ #worldhub-trading-center .wh-trade-btn{border:0;border-radius:10px;padding:10px 13px;background:#087e8b;color:#fff;font-weight:800;cursor:pointer}
+ #worldhub-trading-center .wh-trade-btn.secondary{background:#edf4f7;color:#28445a;border:1px solid #dce6ee}
+ #worldhub-trading-center .wh-trade-field{width:100%;min-width:0;min-height:42px;margin-top:5px;padding:9px 10px;border:1px solid #d8e2eb;border-radius:9px;background:#fff;color:#17243b;box-sizing:border-box}
+ #worldhub-trading-center .wh-trade-label{display:block;margin:10px 0;color:#42556c;font-size:11px;font-weight:800}
+ #worldhub-trading-center .wh-trade-table{width:100%;border-collapse:collapse;font-size:12px}
+ #worldhub-trading-center .wh-trade-table th,#worldhub-trading-center .wh-trade-table td{padding:9px 7px;border-bottom:1px solid #e9eef3;text-align:left;vertical-align:top}
+ #worldhub-trading-center .wh-trade-table th{color:#708197;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+ #worldhub-trading-center .wh-trade-market-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:12px}
+ #worldhub-trading-center .wh-trade-market{padding:12px;border:1px solid #e1e9f0;border-radius:12px;background:#f9fbfd}
+ #worldhub-trading-center .wh-trade-market strong{display:block;font-size:13px}
+ #worldhub-trading-center .wh-trade-market span{display:block;margin-top:4px;color:#6a7c91;font-size:11px;line-height:1.5}
+ #worldhub-trading-center .wh-trade-disclaimer{margin-top:14px;padding:13px 15px;border:1px solid #e8d7a9;border-radius:12px;background:#fff9e9;color:#70551c;font-size:11px;line-height:1.65}
+ #worldhub-trading-center .wh-trade-chart{width:100%;height:440px;border:0;border-radius:12px;background:#f3f6fa}
+ #worldhub-trading-center .wh-trade-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+ #worldhub-trading-center .wh-trade-tabs button{border:1px solid #dce6ee;border-radius:9px;padding:8px 10px;background:#fff;color:#42556c;font-size:11px;font-weight:800;cursor:pointer}
+ #worldhub-trading-center .wh-trade-tabs button[aria-pressed="true"]{border-color:#087e8b;background:#eaf6f5;color:#087e8b}
+ @media(max-width:700px){#worldhub-trading-center .wh-trade-grid{grid-template-columns:1fr}#worldhub-trading-center .wh-trade-grid>.wh-trade-panel{grid-column:1!important}#worldhub-trading-center .wh-trade-kpis{grid-template-columns:1fr 1fr}#worldhub-trading-center .wh-trade-chart{height:360px}#worldhub-trading-center .wh-trade-table{font-size:10px}}
+ </style>
+ <div class="wh-trade-hero">
+  <span class="wh-trade-pill">WORLDHUB · MARKETS &amp; FINANCIAL LEARNING</span>
+  <h2>Trading &amp; Market Learning Center</h2>
+  <p>Explore global markets, follow public charts, learn how different instruments work and practise with virtual funds in a simulated environment.</p>
+  <div class="wh-trade-kpis">
+   <div class="wh-trade-kpi"><small>Market coverage</small><strong>6 market types</strong></div>
+   <div class="wh-trade-kpi"><small>Practice account</small><strong>100,000 virtual USD</strong></div>
+   <div class="wh-trade-kpi"><small>Real-money execution</small><strong>Not enabled</strong></div>
+  </div>
+ </div>
+ <div class="wh-trade-disclaimer"><strong>Important:</strong> WORLDHUB currently provides market information, learning and paper trading only. The practice account uses virtual funds and sample prices entered by the learner; it cannot place real orders, connect to a broker, deposit or withdraw money, or generate real earnings. Public chart data may be delayed and is supplied by TradingView and its data providers. Trading involves risk; no profit is guaranteed.</div>
+ <div class="wh-trade-grid">
+  <article class="wh-trade-panel" style="grid-column:span 12">
+   <h3>Global market types</h3><p class="wh-trade-muted">Learn the main markets and the differences between them. Instruments with leverage or complex contracts can carry substantial risk.</p>
+   <div class="wh-trade-market-list">
+    <div class="wh-trade-market"><strong>📈 Stocks / Equities</strong><span>Shares in publicly listed companies; prices can rise or fall.</span></div>
+    <div class="wh-trade-market"><strong>💱 Forex</strong><span>Currency pairs such as EUR/USD; prices respond to rates and economic news.</span></div>
+    <div class="wh-trade-market"><strong>₿ Digital assets</strong><span>Crypto assets are highly volatile and may have limited protections.</span></div>
+    <div class="wh-trade-market"><strong>🪙 Commodities</strong><span>Markets linked to gold, silver, energy and agricultural goods.</span></div>
+    <div class="wh-trade-market"><strong>🌐 Indices</strong><span>Benchmarks that track groups of securities, not a single company.</span></div>
+    <div class="wh-trade-market"><strong>📚 ETFs &amp; Bonds</strong><span>Funds and debt securities with different structures and risks.</span></div>
+   </div>
+  </article>
+  <article class="wh-trade-panel" style="grid-column:span 8">
+   <h3>Public market charts</h3><p class="wh-trade-muted">Charts are embedded from TradingView. Availability, exchange permissions and quote delays depend on the provider.</p>
+   <div class="wh-trade-tabs" role="group" aria-label="Choose chart market">
+    <button type="button" data-wh-chart="NASDAQ:AAPL" aria-pressed="true">Stocks · AAPL</button>
+    <button type="button" data-wh-chart="FX:EURUSD" aria-pressed="false">Forex · EUR/USD</button>
+    <button type="button" data-wh-chart="BINANCE:BTCUSDT" aria-pressed="false">Crypto · BTC/USDT</button>
+    <button type="button" data-wh-chart="OANDA:XAUUSD" aria-pressed="false">Gold · XAU/USD</button>
+    <button type="button" data-wh-chart="SP:SPX" aria-pressed="false">Index · S&amp;P 500</button>
+   </div>
+   <iframe id="whTradingChart" class="wh-trade-chart" title="Public market chart from TradingView" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://s.tradingview.com/widgetembed/?symbol=NASDAQ%3AAAPL&amp;interval=D&amp;hidesidetoolbar=1&amp;symboledit=1&amp;saveimage=0&amp;toolbarbg=F1F3F6&amp;theme=light&amp;style=1&amp;timezone=Etc%2FUTC&amp;withdateranges=1&amp;hideideas=1&amp;locale=en"></iframe>
+   <p class="wh-trade-muted" style="margin-top:8px">For market calendars and official information, use the links below. This chart is for observation, not an order-entry terminal.</p>
+  </article>
+  <article class="wh-trade-panel" style="grid-column:span 4">
+   <h3>Paper Trading Simulator</h3><p class="wh-trade-muted">Practise order concepts using virtual funds. Every trade is local to this browser and is not sent to a market.</p>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0">
+    <div style="padding:10px;border-radius:10px;background:#eff7f7"><small class="wh-trade-muted">Virtual cash</small><strong id="whPaperCash" style="display:block;font-size:17px">$100,000.00</strong></div>
+    <div style="padding:10px;border-radius:10px;background:#f3f5fb"><small class="wh-trade-muted">Portfolio value</small><strong id="whPaperValue" style="display:block;font-size:17px">$100,000.00</strong></div>
+   </div>
+   <form id="whPaperForm">
+    <label class="wh-trade-label">Practice instrument<select class="wh-trade-field" id="whPaperSymbol"><option value="AAPL">AAPL · Stock (sample)</option><option value="EURUSD">EUR/USD · Forex (sample)</option><option value="BTCUSD">BTC/USD · Digital asset (sample)</option><option value="XAUUSD">XAU/USD · Gold (sample)</option><option value="SPX">S&amp;P 500 · Index (sample)</option><option value="ETF">Broad-market ETF (sample)</option></select></label>
+    <label class="wh-trade-label">Sample reference price (USD)<input class="wh-trade-field" id="whPaperPrice" type="number" min="0.000001" step="any" value="100" required></label>
+    <label class="wh-trade-label">Quantity (units)<input class="wh-trade-field" id="whPaperQty" type="number" min="0.000001" step="any" value="1" required></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px"><button class="wh-trade-btn" type="button" id="whPaperBuy">Simulate buy</button><button class="wh-trade-btn secondary" type="button" id="whPaperSell">Simulate sell</button></div>
+   </form>
+   <p id="whPaperStatus" role="status" aria-live="polite" class="wh-trade-muted" style="margin-top:10px">Ready for a virtual practice trade. Prices are examples, not live quotes.</p>
+   <button class="wh-trade-btn secondary" type="button" id="whPaperReset" style="margin-top:8px;width:100%">Reset practice account</button>
+  </article>
+  <article class="wh-trade-panel" style="grid-column:span 6">
+   <h3>Practice positions</h3><p class="wh-trade-muted">Positions are valued at your latest entered sample reference price.</p>
+   <div style="overflow:auto"><table class="wh-trade-table"><thead><tr><th>Instrument</th><th>Units</th><th>Sample price</th><th>Value</th></tr></thead><tbody id="whPaperPositions"><tr><td colspan="4">No practice positions yet.</td></tr></tbody></table></div>
+  </article>
+  <article class="wh-trade-panel" style="grid-column:span 6">
+   <h3>Practice activity</h3><p class="wh-trade-muted">A local record of simulated buys and sells.</p>
+   <div style="overflow:auto;max-height:260px"><table class="wh-trade-table"><thead><tr><th>Time</th><th>Action</th><th>Instrument</th><th>Units</th></tr></thead><tbody id="whPaperHistory"><tr><td colspan="4">No practice activity yet.</td></tr></tbody></table></div>
+  </article>
+  <article class="wh-trade-panel" style="grid-column:span 12">
+   <h3>Learn before you practise</h3><p class="wh-trade-muted">Short learning paths and trusted public education resources. These links are educational; they are not endorsements of a broker or a trading strategy.</p>
+   <div class="wh-trade-market-list">
+    <a class="wh-trade-market" href="https://www.investor.gov/introduction-investing" target="_blank" rel="noopener noreferrer"><strong>Investor.gov</strong><span>Basics of investing, risk and investor protection.</span></a>
+    <a class="wh-trade-market" href="https://www.finra.org/investors" target="_blank" rel="noopener noreferrer"><strong>FINRA for Investors</strong><span>Understand products, fees, fraud warnings and risk.</span></a>
+    <a class="wh-trade-market" href="https://www.cmegroup.com/education.html" target="_blank" rel="noopener noreferrer"><strong>CME Education</strong><span>Learn about futures markets and market mechanics.</span></a>
+    <a class="wh-trade-market" href="https://www.nasdaq.com/education" target="_blank" rel="noopener noreferrer"><strong>Nasdaq Education</strong><span>Stock-market concepts and financial literacy.</span></a>
+    <a class="wh-trade-market" href="https://www.tradingview.com/markets/" target="_blank" rel="noopener noreferrer"><strong>TradingView Markets</strong><span>Explore public charts and market categories.</span></a>
+    <a class="wh-trade-market" href="https://www.sec.gov/investor" target="_blank" rel="noopener noreferrer"><strong>SEC Investor Resources</strong><span>Public guidance on markets and avoiding investment fraud.</span></a>
+   </div>
+   <div class="wh-trade-disclaimer"><strong>Risk note:</strong> Forex, crypto, derivatives, margin and short selling can create rapid losses. The simulator does not predict future prices or show that a strategy will work with real money. Check the laws, age requirements and regulated providers in your country with a responsible adult before any financial decisions.</div>
+  </article>
  </div>
 </section>
 
@@ -1436,6 +1545,7 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
   quickTools:{section:"quickTools",title:"Percentage & Value Calculator"},
   countryExplorer:{section:"countryWorkspace",title:"Global Country Profiles"},
   crypto:{section:"cryptoWorkspace",title:"Digital Asset Market Overview"},
+  tradingCenter:{section:"worldhub-trading-center",title:"WORLDHUB Trading & Market Learning Center"},
   unitConverter:{section:"unitWorkspace",title:"Measurement & Unit Converter"},
   operations:{section:"operationsWorkspace",title:"Operations Management"},
   workHub:{section:"workHubWorkspace",title:"Work Management & Collaboration"},
@@ -3126,5 +3236,52 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
 })();
 </script>
 
+
+<script id="worldhub-paper-trading-js">
+(()=> {
+ const root=document.getElementById("worldhub-trading-center");if(!root||root.dataset.paperReady==="1")return;root.dataset.paperReady="1";
+ const key="worldhub-paper-trading-v1",start=100000;
+ const $=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(Number(n)||0);
+ let state={cash:start,positions:{},history:[]};
+ try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved&&Number.isFinite(saved.cash)&&saved.positions&&Array.isArray(saved.history))state=saved}catch{}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};
+ const total=()=>state.cash+Object.values(state.positions).reduce((v,p)=>v+p.qty*p.price,0);
+ const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function render(){
+  $("whPaperCash").textContent=fmt(state.cash);$("whPaperValue").textContent=fmt(total());
+  const pos=Object.entries(state.positions).filter(([,p])=>p.qty>1e-9);
+  $("whPaperPositions").innerHTML=pos.length?pos.map(([sym,p])=>"<tr><td><strong>"+safe(sym)+"</strong></td><td>"+p.qty.toFixed(6).replace(/0+$/,"").replace(/\.$/,"")+"</td><td>"+fmt(p.price)+"</td><td>"+fmt(p.qty*p.price)+"</td></tr>").join(""):'<tr><td colspan="4">No practice positions yet.</td></tr>';
+  $("whPaperHistory").innerHTML=state.history.length?state.history.slice(0,30).map(t=>"<tr><td>"+safe(t.time)+"</td><td>"+safe(t.side)+"</td><td>"+safe(t.symbol)+"</td><td>"+t.qty+"</td></tr>").join(""):'<tr><td colspan="4">No practice activity yet.</td></tr>';
+ }
+ function trade(side){
+  const symbol=$("whPaperSymbol").value,price=Number($("whPaperPrice").value),qty=Number($("whPaperQty").value),cost=price*qty;
+  const status=$("whPaperStatus");
+  if(!Number.isFinite(price)||price<=0||!Number.isFinite(qty)||qty<=0){status.textContent="Enter a valid positive sample price and quantity.";return}
+  const p=state.positions[symbol]||{qty:0,price};
+  if(side==="BUY"){
+   if(cost>state.cash+1e-8){status.textContent="Not enough virtual cash for this practice order.";return}
+   const newQty=p.qty+qty;p.price=((p.qty*p.price)+(qty*price))/newQty;p.qty=newQty;state.cash-=cost;
+  }else{
+   if(qty>p.qty+1e-8){status.textContent="You cannot simulate selling more units than you hold.";return}
+   p.qty-=qty;state.cash+=cost;
+   if(p.qty<1e-9)delete state.positions[symbol];else state.positions[symbol]=p;
+  }
+  if(side==="BUY")state.positions[symbol]=p;
+  state.history.unshift({time:new Date().toLocaleString(),side,symbol,qty:Number(qty.toFixed(6)),price});
+  state.history=state.history.slice(0,100);save();render();
+  status.textContent=side==="BUY"?"Virtual buy recorded. No real order was placed.":"Virtual sell recorded. No real order was placed.";
+ }
+ $("whPaperBuy").addEventListener("click",()=>trade("BUY"));
+ $("whPaperSell").addEventListener("click",()=>trade("SELL"));
+ $("whPaperReset").addEventListener("click",()=>{if(!window.confirm("Reset the virtual practice account and erase its local practice history?"))return;state={cash:start,positions:{},history:[]};save();render();$("whPaperStatus").textContent="Practice account reset to 100,000 virtual USD."});
+ const chart=$("whTradingChart");
+ root.querySelectorAll("[data-wh-chart]").forEach(btn=>btn.addEventListener("click",()=>{
+  root.querySelectorAll("[data-wh-chart]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+  const symbol=btn.dataset.whChart;
+  chart.src="https://s.tradingview.com/widgetembed/?symbol="+encodeURIComponent(symbol)+"&interval=D&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=F1F3F6&theme=light&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en";
+ }));
+ render();
+})();
+</script>
 </body>
 </html>
