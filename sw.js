@@ -6,7 +6,7 @@
  * Third-party navigation and API requests are never intercepted or bypassed.
  */
 const CACHE_PREFIX = "worldhub-cache-";
-const CACHE_NAME = CACHE_PREFIX + "v110";
+const CACHE_NAME = CACHE_PREFIX + "v111";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -16,7 +16,11 @@ const APP_SHELL = [
   "./support.html",
   "./privacy.html",
   "./partners.html",
-  "./integrations.html"
+  "./integrations.html",
+  "./operations.html",
+  "./workhub.html",
+  "./enterprise.html",
+  "./payment-sandbox.html"
 ];
 
 self.addEventListener("install", event => {
