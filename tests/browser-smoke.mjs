@@ -11,7 +11,8 @@ assert.ok(routes.length >= 25, `Expected at least 25 workspace routes; found ${r
 
 const base = (process.env.WORLDHUB_BASE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+const context = await browser.newContext({ viewport: { width: 1365, height: 900 }, serviceWorkers: "block" });
+const page = await context.newPage();
 const failures = [];
 page.on("pageerror", error => failures.push(error.message));
 
