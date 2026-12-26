@@ -1854,5 +1854,26 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
 
 
 
+
+<script id="worldhub-visibility-recovery">
+(()=> {
+ const recover=()=>{
+  const body=document.body,main=document.querySelector("main"),home=document.getElementById("homeDashboard"),hero=document.querySelector("main>.hero");
+  if(!main||!home)return;
+  const hash=location.hash.match(/^#tool=([^&]+)$/);
+  const active=main.querySelector(":scope>section.tool-active");
+  if(hash&&active)return;
+  body.classList.remove("tool-mode");
+  body.classList.add("dashboard-mode");
+  main.querySelectorAll(".tool-active,.tool-subactive").forEach(node=>node.classList.remove("tool-active","tool-subactive"));
+  home.style.removeProperty("display");home.style.visibility="visible";
+  if(hero){hero.style.removeProperty("display");hero.style.visibility="visible"}
+  const notice=document.getElementById("worldhubBuildNotice");if(notice)notice.hidden=false;
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",recover,{once:true});else recover();
+ window.addEventListener("pageshow",recover);
+ window.addEventListener("hashchange",()=>setTimeout(recover,80));
+})();
+</script>
 </body>
 </html>
