@@ -22,7 +22,18 @@ try {
 
   for (const route of routes) {
     await page.goto(base + "/?routecheck=" + encodeURIComponent(route.key) + "#tool=" + encodeURIComponent(route.key), { waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() => document.body.classList.contains("tool-mode"), null, { timeout: 8000 });
+    try {
+      await page.waitForFunction(() => document.body.classList.contains("tool-mode"), null, { timeout: 8000 });
+    } catch (error) {
+      const state = await page.evaluate(() => ({
+        hash: location.hash,
+        bodyClass: document.body.className,
+        dashboard: getComputedStyle(document.getElementById("homeDashboard")).display,
+        activePanels: [...document.querySelectorAll("#homeDashboard > section.tool-active")].map(node => node.id),
+        routerPresent: [...document.scripts].some(node => node.textContent.includes("const routes="))
+      }));
+      throw new Error(`Route ${route.key} failed to activate: ${JSON.stringify(state)}; page errors: ${failures.join(" | ")}; ${error.message}`);
+    }
     const state = await page.evaluate(({ section, child }) => {
       const dashboard = document.getElementById("homeDashboard");
       const panel = document.getElementById(section);
