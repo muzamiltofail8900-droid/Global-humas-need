@@ -8,12 +8,12 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 - Supabase-hosted fallback: https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/
 - Latest GitHub Pages deployment status is tracked in the repository Actions page; see the latest successful deployment run for the current commit.
 
-## Global Platform Directory
+## Global Services Hub
 
-- The dashboard includes a searchable catalogue of 100+ international platforms across AI, cloud, software, commerce, payments, education, research, social media, communications, travel, careers and productivity.
-- Each directory entry links to the provider's public website and developer documentation where publicly available; entries can be filtered by category and saved to a browser-local watchlist.
-- The directory is a discovery and integration-planning feature. A listing does not mean WORLDHUB has a live account connection, partnership, API entitlement or permission to reproduce a provider's proprietary product/source code.
-- Production connectors must be implemented one provider at a time using official APIs/OAuth, user consent, secure server-side secrets, provider terms/rate limits and end-to-end tests. No third-party credentials are collected by the directory.
+- The main dashboard provides one workspace for people worldwide to discover and open online services, business software, learning resources, cloud tools, communications and WORLDHUB's own workspaces.
+- Search the available service catalogue by name or category, open official provider websites, and use WORLDHUB modules in the same dashboard.
+- External provider websites remain operated by their owners. Some providers block embedded views or require their own sign-in, subscriptions, regional availability or age requirements.
+- A directory entry or outbound link is not a live integration. Account connections require each provider's official API/OAuth approval, user consent, secure server-side credentials, applicable terms and testing. WORLDHUB does not copy proprietary software or bypass provider access controls.
 
 ## Open and install
 
