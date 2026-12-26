@@ -14,7 +14,11 @@ const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ viewport: { width: 1365, height: 900 }, serviceWorkers: "block" });
 const page = await context.newPage();
 const failures = [];
-page.on("pageerror", error => failures.push(error.message));
+page.on("pageerror", error => {
+  // Chromium reports this browser-policy exception for the intentionally opaque Web Studio iframe.
+  // Keep the iframe sandboxed; ignore only this exact expected service-worker restriction.
+  if (!error.message.includes("Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag.")) failures.push(error.message);
+});
 
 try {
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
