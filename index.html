@@ -2038,27 +2038,44 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
   <button type="button" class="primary" id="whViewerExternal">Open in this tab</button>
   <button type="button" id="whViewerClose">✕ Close</button>
  </div>
- <div class="wh-viewer-notice">Provider websites load inside WORLDHUB when they permit embedding. Some providers block embedded viewing for security or sign-in/payment requirements; use “Open in this tab” when that happens. Provider accounts and services remain independently operated.</div>
+ <div class="wh-viewer-notice">WORLDHUB keeps compatible providers inside this window. Some providers, including Gemini, prohibit embedding in other websites. For those services, use the secure same-tab handoff below; WORLDHUB does not bypass provider security.</div>
  <iframe id="whViewerFrame" title="External platform displayed inside WORLDHUB" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+ <section id="whViewerBlocked" hidden style="flex:1;display:none;align-items:center;justify-content:center;padding:28px;background:#f4f7fb;text-align:center">
+  <div style="max-width:560px;background:white;border:1px solid #dce5ef;border-radius:18px;padding:28px;box-shadow:0 12px 36px #17243b12">
+   <div style="font-size:42px;margin-bottom:10px">🔒</div><h2 id="whViewerBlockedTitle" style="margin:0 0 10px;color:#12334b">This provider blocks embedded viewing</h2>
+   <p id="whViewerBlockedText" style="color:#53657a;line-height:1.6">The provider's security settings prevent its website from being displayed inside WORLDHUB. Use the secure handoff to continue in this browser tab.</p>
+   <button type="button" id="whViewerContinue" class="primary" style="background:#087e8b;color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer">Continue to provider in this tab</button>
+  </div>
+ </section>
 </div>
 <script id="worldhub-internal-platform-viewer-js">
 (()=> {
  const shell=document.getElementById("worldhub-internal-platform-viewer"),frame=document.getElementById("whViewerFrame"),address=document.getElementById("whViewerAddress");
  if(!shell||!frame||shell.dataset.ready==="1")return;shell.dataset.ready="1";
- let current="",history=[],loadTimer=0;const status=document.getElementById("whViewerStatus");
- frame.addEventListener("load",()=>{clearTimeout(loadTimer);if(current&&status)status.textContent="Viewer response received · if blank, open in this tab";});
+ let current="",history=[],loadTimer=0;const status=document.getElementById("whViewerStatus"),blocked=document.getElementById("whViewerBlocked"),continueBtn=document.getElementById("whViewerContinue");
+ const blockedHosts=["gemini.google.com"];
+ function isBlockedHost(u){return blockedHosts.some(host=>u.hostname===host||u.hostname.endsWith("."+host))}
+ function renderBlocked(u){
+  frame.style.display="none";blocked.hidden=false;blocked.style.display="flex";
+  document.getElementById("whViewerBlockedTitle").textContent="Gemini requires direct browser access";
+  document.getElementById("whViewerBlockedText").textContent="Google does not allow Gemini to be embedded inside WORLDHUB. To keep your sign-in secure, continue to the official Gemini website in this same browser tab. Use your browser Back button to return to WORLDHUB.";
+  status.textContent="Provider blocks embedded viewing";
+ }
+ frame.addEventListener("load",()=>{clearTimeout(loadTimer);if(current&&status)status.textContent="Page response received";});
  const safeUrl=value=>{try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u:null}catch{return null}};
  function show(value,push=true){
   const u=safeUrl(value);if(!u)return;
   if(u.origin===location.origin){location.href=u.href;return}
   if(push&&current)history.push(current);
   current=u.href;address.textContent=u.hostname+u.pathname;
-  if(status)status.textContent="Loading…";clearTimeout(loadTimer);frame.src=current;
+  clearTimeout(loadTimer);blocked.hidden=true;blocked.style.display="none";frame.style.display="block";
+  if(isBlockedHost(u)){renderBlocked(u);return}
+  if(status)status.textContent="Loading…";frame.src=current;
   loadTimer=setTimeout(()=>{if(status&&shell.classList.contains("is-open"))status.textContent="Still loading? Use Open in this tab";},8000);
   shell.classList.add("is-open");document.body.style.overflow="hidden";
   document.getElementById("whViewerBack").disabled=!history.length;
  }
- function close(){clearTimeout(loadTimer);shell.classList.remove("is-open");frame.src="about:blank";document.body.style.overflow="";current="";history=[];if(status)status.textContent="Ready"}
+ function close(){clearTimeout(loadTimer);shell.classList.remove("is-open");frame.src="about:blank";frame.style.display="block";blocked.hidden=true;blocked.style.display="none";document.body.style.overflow="";current="";history=[];if(status)status.textContent="Ready"}
  document.addEventListener("click",event=>{
   const link=event.target.closest&&event.target.closest("a[href]");if(!link)return;
   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
@@ -2067,6 +2084,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
   event.preventDefault();event.stopImmediatePropagation();show(u.href);
  },true);
  document.addEventListener("worldhub:open-platform",event=>{if(event.detail&&event.detail.url)show(event.detail.url)});
+ continueBtn.addEventListener("click",()=>{if(current)location.assign(current)});
  document.getElementById("whViewerClose").addEventListener("click",close);
  document.getElementById("whViewerReload").addEventListener("click",()=>{if(current){if(status)status.textContent="Reloading…";clearTimeout(loadTimer);frame.src=current;loadTimer=setTimeout(()=>{if(status&&shell.classList.contains("is-open"))status.textContent="Still loading? Use Open in this tab";},8000)}});
  document.getElementById("whViewerBack").addEventListener("click",()=>{const previous=history.pop();if(previous)show(previous,false)});
