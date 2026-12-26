@@ -2594,7 +2594,7 @@ body.tool-mode main>section.tool-active iframe{max-width:100%}
 (()=> {
  const input=document.getElementById("whGlobalSearch"),results=document.getElementById("whSearchResults"),meta=document.getElementById("whSearchMeta"),shortcuts=document.getElementById("whHomeShortcuts"),clear=document.getElementById("whClearSearch");
  if(!input||!results||input.dataset.ready==="1")return;input.dataset.ready="1";
- const normal=s=>String(s||"").normalize("NFKD").toLowerCase().replace(/[^a-z0-9\s-]/g," ").replace(/\s+/g," ").trim();
+ const normal=s=>String(s||"").normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}\p{M}\s-]/gu," ").replace(/\s+/g," ").trim();
  const icons={aiAssistant:"✦",globalSoftwareCenter:"🌍",operations:"▤",workHub:"▣",competitorIntel:"◫",worldExcel:"▦",erpWorkspace:"▧",erpAccounting:"▤",shoppingMarketplace:"🛍",account:"⚙",quickTools:"⚡",professionalTools:"✧",countryExplorer:"🌐",nasaData:"🚀",unitConverter:"⇄",cloud:"☁"};
  function collect(){
   const seen=new Map();
