@@ -12,6 +12,7 @@ on:
       - "icon.svg"
       - "privacy.html"
       - "support.html"
+      - "health.html"
       - "supabase/**"
       - "scripts/**"
       - ".github/workflows/deploy-worldhub.yml"
