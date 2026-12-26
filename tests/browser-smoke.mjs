@@ -98,15 +98,27 @@ try {
       const panel = document.getElementById(section);
       const nested = child ? document.getElementById(child) : null;
       const visible = node => !!node && getComputedStyle(node).display !== "none" && node.getClientRects().length > 0;
+      const main = document.querySelector("main");
+      const mainBox = main?.getBoundingClientRect();
+      const panelBox = panel?.getBoundingClientRect();
       return {
         dashboardHidden: !visible(dashboard),
         panelVisible: visible(panel),
         active: panel?.classList.contains("tool-active") || false,
-        childVisible: child ? visible(nested) && nested.classList.contains("tool-subactive") : true
+        childVisible: child ? visible(nested) && nested.classList.contains("tool-subactive") : true,
+        mainMountedOnBody: main?.parentElement === document.body,
+        mainLeft: mainBox?.left,
+        mainWidth: mainBox?.width,
+        viewportWidth: document.documentElement.clientWidth,
+        panelLeft: panelBox?.left,
+        panelRight: panelBox?.right
       };
     }, route);
     assert.ok(state.dashboardHidden, `${route.key}: dashboard should be hidden while a workspace is open`);
     assert.ok(state.panelVisible && state.active, `${route.key}: workspace panel is not visible/active`);
+    assert.equal(state.mainMountedOnBody, true, `${route.key}: workspace main must be detached from the dashboard wrapper`);
+    assert.ok(Math.abs(state.mainLeft) <= 1 && state.mainWidth >= state.viewportWidth - 1, `${route.key}: workspace main must fill the viewport from the left edge`);
+    assert.ok(state.panelLeft >= -1 && state.panelRight <= state.viewportWidth + 1, `${route.key}: workspace panel must remain inside the viewport`);
     assert.equal(await page.locator("#" + route.section + " > .workspace-back").count(), 1, `${route.key}: workspace has a consistent title and dashboard return bar`);
 
     assert.ok(state.childVisible, `${route.key}: nested workspace is not visible/active`);
@@ -119,15 +131,34 @@ try {
   for (const route of routes) {
     await page.goto(base + "/?mobilecheck=" + encodeURIComponent(route.key) + "#tool=" + encodeURIComponent(route.key), { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.classList.contains("tool-mode"), null, { timeout: 8000 });
-    const visible = await page.locator("#" + route.section).evaluate(node => getComputedStyle(node).display !== "none" && node.getClientRects().length > 0 && node.classList.contains("tool-active"));
-    assert.equal(visible, true, `Mobile route ${route.key} is visible`);
+    const mobileLayout = await page.locator("#" + route.section).evaluate(node => {
+      const main = document.querySelector("main");
+      const mainBox = main.getBoundingClientRect();
+      const panelBox = node.getBoundingClientRect();
+      return {
+        visible: getComputedStyle(node).display !== "none" && node.getClientRects().length > 0 && node.classList.contains("tool-active"),
+        mainMountedOnBody: main.parentElement === document.body,
+        mainLeft: mainBox.left,
+        mainWidth: mainBox.width,
+        viewportWidth: document.documentElement.clientWidth,
+        panelLeft: panelBox.left,
+        panelRight: panelBox.right
+      };
+    });
+    assert.equal(mobileLayout.visible, true, `Mobile route ${route.key} is visible`);
+    assert.equal(mobileLayout.mainMountedOnBody, true, `Mobile route ${route.key} main is detached from the dashboard wrapper`);
+    assert.ok(Math.abs(mobileLayout.mainLeft) <= 1 && mobileLayout.mainWidth >= mobileLayout.viewportWidth - 1, `Mobile route ${route.key} main fills the viewport`);
+    assert.ok(mobileLayout.panelLeft >= -1 && mobileLayout.panelRight <= mobileLayout.viewportWidth + 1, `Mobile route ${route.key} panel is centered within the viewport`);
     if (route.child) {
       const childVisible = await page.locator("#" + route.child).evaluate(node => getComputedStyle(node).display !== "none" && node.getClientRects().length > 0 && node.classList.contains("tool-subactive"));
       assert.equal(childVisible, true, `Mobile nested route ${route.key} is visible`);
     }
   }
+  await page.locator("#" + routes.at(-1).section + " > .workspace-back [data-dashboard-back]").click();
+  await page.waitForFunction(() => document.body.classList.contains("dashboard-mode"));
+  assert.equal(await page.locator("main").evaluate(node => node.parentElement.classList.contains("wrap")), true, "Dashboard return restores main to its original position");
   if (failures.length) throw new Error("Browser JavaScript errors: " + failures.join(" | "));
-  console.log(`PASS: homepage, all 213 provider links, and all ${routes.length} workspace routes on desktop and mobile`);
+  console.log("PASS: homepage, provider links, all workspace routes, full-width stage and dashboard restoration on desktop and mobile");
 } finally {
   await browser.close();
 }
