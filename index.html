@@ -3359,6 +3359,7 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
   $("whRoomHome").hidden=true;$("whRoomWorkspace").hidden=false;
   root.querySelectorAll("[data-room-tool]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.roomTool===id?"page":"false")));
   let body="",bind=()=>{};
+  const parseIsoDay=raw=>{const match=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(raw);if(!match)return null;const year=Number(match[1]),month=Number(match[2]),day=Number(match[3]),stamp=Date.UTC(year,month-1,day);return new Date(stamp).toISOString().slice(0,10)===raw?stamp:null};
   if(id==="series-analysis"){
    body='<div class="wh-room-panel"><div class="wh-room-label">HISTORICAL DATA · DESCRIPTIVE STATISTICS</div><h3>'+t[1]+'</h3><p class="wh-room-muted">'+t[4]+' Paste a CSV with Date and Value columns. Values must be positive. The tool only describes the supplied observations; it does not forecast or recommend actions.</p><label style="display:grid;gap:7px;font-size:12px;font-weight:750">Dated observations CSV<textarea id="whSeriesCsv" class="wh-room-editor" style="min-height:190px" spellcheck="false" placeholder="Date,Value&#10;2026-01-01,100&#10;2026-01-02,102&#10;2026-01-03,101"></textarea></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="wh-room-btn" id="whSeriesCheck">Analyze dataset</button><button type="button" class="wh-room-btn alt" id="whSeriesExample">Load example</button></div><div class="wh-room-result" id="whSeriesResult" aria-live="polite">Paste your dated observations or load the example.</div></div>';
    bind=()=>{
@@ -3370,8 +3371,8 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
       const missing=["date","value"].filter(k=>!(k in idx));if(missing.length)throw new Error("Required columns missing: "+missing.join(", "));
       const rows=[],seen=new Set(),issues=[];
       parsed.objects.forEach((row,i)=>{
-       const line=i+2,raw=String(row[parsed.headers[idx.date]]??"").trim(),stamp=Date.parse(raw),v=Number(String(row[parsed.headers[idx.value]]??"").trim());
-       if(!raw||!Number.isFinite(stamp)){issues.push("Row "+line+": invalid date.");return}
+       const line=i+2,raw=String(row[parsed.headers[idx.date]]??"").trim(),stamp=parseIsoDay(raw),v=Number(String(row[parsed.headers[idx.value]]??"").trim());
+       if(stamp===null){issues.push("Row "+line+": invalid ISO date (use YYYY-MM-DD).");return}
        if(!Number.isFinite(v)||v<=0){issues.push("Row "+line+": Value must be a positive number.");return}
        const day=new Date(stamp).toISOString().slice(0,10);if(seen.has(day)){issues.push("Row "+line+": duplicate date "+day+".");return}seen.add(day);rows.push({day,stamp,value:v});
       });
@@ -3401,14 +3402,14 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
       if(missing.length)throw new Error("Required columns missing: "+missing.join(", ")+".");
       const issues=[],seen=new Set();let validRows=0;
       parsed.objects.forEach((row,i)=>{
-       const line=i+2,rawDate=String(row[parsed.headers[index.date]]??"").trim(),date=Date.parse(rawDate);
-       if(!rawDate||!Number.isFinite(date))issues.push("Row "+line+": missing or invalid date.");
+       const line=i+2,rawDate=String(row[parsed.headers[index.date]]??"").trim(),date=parseIsoDay(rawDate);
+       if(date===null)issues.push("Row "+line+": invalid ISO date (use YYYY-MM-DD).");
        else{const key=new Date(date).toISOString().slice(0,10);if(seen.has(key))issues.push("Row "+line+": duplicate date "+key+".");seen.add(key)}
        const values={};let numeric=true;
        for(const key of ["open","high","low","close"]){const raw=String(row[parsed.headers[index[key]]]??"").trim(),v=Number(raw);if(!raw||!Number.isFinite(v)||v<0){issues.push("Row "+line+": "+key+" must be a non-negative number.");numeric=false}else values[key]=v}
        if(numeric){if(values.high<values.low)issues.push("Row "+line+": High is below Low.");if(values.high<Math.max(values.open,values.close))issues.push("Row "+line+": High is below Open or Close.");if(values.low>Math.min(values.open,values.close))issues.push("Row "+line+": Low is above Open or Close.");}
        if("volume" in index){const raw=String(row[parsed.headers[index.volume]]??"").trim(),v=Number(raw);if(raw&&(!Number.isFinite(v)||v<0))issues.push("Row "+line+": Volume must be a non-negative number.");}
-       if(numeric&&rawDate&&Number.isFinite(date))validRows++;
+       if(numeric&&date!==null)validRows++;
       });
       const summary="Rows checked: "+parsed.objects.length+"\nRows with valid date and OHLC numbers: "+validRows+"\nIssues found: "+issues.length;
       out.textContent=summary+(issues.length?"\n\n"+issues.slice(0,12).join("\n")+(issues.length>12?"\n…and "+(issues.length-12)+" more.":""):"\n\nNo structural issues found in the checked fields.");
