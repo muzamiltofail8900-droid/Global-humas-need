@@ -363,6 +363,76 @@ body.tool-mode main>#homeDashboard{display:none!important}
 @media(max-width:820px){.worldhub-topbar{padding:10px 12px!important}.worldhub-topbar .brand{font-size:19px!important}.worldhub-main-nav .menu-panel{top:112px!important;left:10px!important;right:10px!important;max-height:65vh!important;overflow:auto!important}.worldhub-nav-history{margin-left:2px}}
 @media(max-width:440px){.worldhub-main-nav>a,.worldhub-main-nav>.menu-group>summary{font-size:11px!important;padding:9px 10px!important}.worldhub-main-nav .menu-panel{top:105px!important}}
 </style>
+
+<style id="worldhub-premium-home-refresh">
+:root{--wh-ink:#10243b;--wh-muted:#64758b;--wh-teal:#087e8b;--wh-blue:#315bd6;--wh-border:#dfe8f1;--wh-glass:rgba(255,255,255,.94)}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent 34%),radial-gradient(ellipse at 92% 9%,rgba(49,91,214,.08),transparent 30%),#f4f7fb;color:var(--wh-ink)}
+.wrap{width:min(1480px,calc(100% - 48px))}
+.worldhub-topbar{position:sticky;top:0;z-index:1000;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;min-height:unset;padding:14px 22px!important;margin:0 -24px!important;background:rgba(255,255,255,.92);border:1px solid rgba(222,232,242,.9);border-top:0;border-radius:0 0 20px 20px;box-shadow:0 12px 35px rgba(19,43,72,.09);backdrop-filter:blur(20px)}
+.worldhub-topbar .brand{font-size:16px;letter-spacing:.14em;color:#12263d}
+.worldhub-topbar .mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#087e8b 0%,#176eaa 48%,#315bd6 100%);box-shadow:0 8px 20px rgba(8,126,139,.25)}
+.worldhub-main-nav{display:flex;flex:1 1 900px;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:5px}
+.worldhub-main-nav>a,.worldhub-main-nav>.menu-group>summary{padding:10px 12px;border:1px solid transparent;border-radius:11px;color:#40536c;font-size:12px;font-weight:750;letter-spacing:.005em;transition:all .18s ease}
+.worldhub-main-nav>a:hover,.worldhub-main-nav>.menu-group>summary:hover,.worldhub-main-nav>.menu-group[open]>summary{background:#edf7f7;border-color:#d7eceb;color:#087e8b}
+.worldhub-main-nav>.menu-group[open]>summary{box-shadow:inset 0 0 0 1px rgba(8,126,139,.08)}
+.worldhub-main-nav .nav-chevron{margin-left:2px;font-size:13px;color:#8b9aab}
+.worldhub-main-nav .menu-panel{top:calc(100% + 9px);min-width:260px;padding:10px;border:1px solid #dfe8f1;border-radius:17px;background:rgba(255,255,255,.985);box-shadow:0 24px 65px rgba(16,36,59,.17);backdrop-filter:blur(18px)}
+.worldhub-main-nav .menu-panel a{min-height:42px;padding:11px 12px;border-radius:10px;color:#3d5068;font-size:12px;font-weight:650;transition:background .15s,color .15s,transform .15s}
+.worldhub-main-nav .menu-panel a:hover{background:#eff7fa;color:#087e8b;transform:translateX(2px)}
+.worldhub-main-nav .wh-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(180px,1fr));min-width:410px;gap:4px}
+.worldhub-main-nav .worldhub-signin{padding:11px 17px;margin-left:4px;border:0;border-radius:11px;background:linear-gradient(110deg,#087e8b,#315bd6);color:white;box-shadow:0 8px 20px rgba(49,91,214,.2)}
+.worldhub-main-nav .worldhub-signin:hover{background:linear-gradient(110deg,#076c77,#294db9);color:#fff;transform:translateY(-1px)}
+.worldhub-main-nav .nav-health{width:36px;height:36px;border:1px solid #dce7ef;background:#f7fafc;color:#087e8b}
+#whHomeLauncher{padding:28px 0 12px}
+#whHomeLauncher .wh-launcher-wrap{position:relative;overflow:hidden;padding:clamp(24px,4vw,48px);border:1px solid rgba(211,228,239,.95);border-radius:26px;background:linear-gradient(118deg,rgba(255,255,255,.98),rgba(241,249,250,.98) 52%,rgba(241,244,255,.98));box-shadow:0 20px 55px rgba(24,53,83,.08)}
+#whHomeLauncher .wh-launcher-wrap:before{content:"";position:absolute;width:360px;height:360px;right:-130px;top:-210px;border:1px solid rgba(49,91,214,.13);border-radius:50%;box-shadow:0 0 0 35px rgba(49,91,214,.025),0 0 0 75px rgba(8,126,139,.025);pointer-events:none}
+.wh-launcher-heading{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.wh-launcher-kicker{display:inline-flex;align-items:center;gap:8px;color:#087e8b;font-size:10px;font-weight:900;letter-spacing:.19em}
+.wh-launcher-heading h1{margin:12px 0 9px;color:#12263d;font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.06em}
+.wh-launcher-heading p{max-width:650px;margin:0;color:#64758b;font-size:14px;line-height:1.75}
+.wh-live-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #d6e9e5;border-radius:999px;background:#f0faf6;color:#237354;font-size:10px;font-weight:850;letter-spacing:.06em}
+.wh-live-pill i{width:7px;height:7px;border-radius:50%;background:#22a06b;box-shadow:0 0 0 4px #22a06b19}
+.wh-global-search{position:relative;display:flex;align-items:center;gap:12px;max-width:850px;margin-top:28px;padding:8px 12px 8px 17px;border:1px solid #d8e3ed;border-radius:15px;background:#fff;box-shadow:0 10px 25px rgba(25,55,90,.07)}
+.wh-global-search>span{font-size:24px;color:#087e8b}
+.wh-global-search input{flex:1;min-width:0;padding:11px 0;border:0;outline:0;background:transparent;color:#142238;font-size:14px;box-shadow:none}
+.wh-global-search kbd{padding:4px 8px;border:1px solid #e2e8f0;border-radius:6px;background:#f8fafc;color:#7b8ba0;font-size:11px}
+.wh-global-search button{width:31px;height:31px;border:0;border-radius:8px;background:#f0f5f8;color:#64758b;font-size:20px;cursor:pointer}
+.wh-search-meta{margin-top:10px;color:#8290a2;font-size:11px}
+.wh-search-results{max-width:850px;margin-top:10px;padding:8px;border:1px solid #e1e9f0;border-radius:15px;background:#fff;box-shadow:0 12px 30px rgba(20,42,70,.07)}
+.wh-search-result{border-radius:10px!important}
+#worldhubOverview .wh-dashboard{gap:18px}
+#worldhubOverview .wh-sidebar{border:1px solid #e0e8f0;border-radius:19px;background:linear-gradient(180deg,#142b43,#10243b);box-shadow:0 16px 38px rgba(16,36,59,.13)}
+#worldhubOverview .wh-side-brand{padding:20px 18px;color:#fff;font-weight:900;letter-spacing:.12em}
+#worldhubOverview .wh-side-label{padding:14px 18px 7px;color:#9fb4c8;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+#worldhubOverview .wh-side-link{margin:2px 9px;width:calc(100% - 18px);padding:11px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#d9e5f0;text-align:left;font-size:12px;font-weight:650;transition:.18s}
+#worldhubOverview .wh-side-link:hover,#worldhubOverview .wh-side-link.active{border-color:#ffffff1c;background:#ffffff13;color:#fff}
+#worldhubOverview .wh-side-link.active{box-shadow:inset 3px 0 #43c1bb}
+#worldhubOverview .wh-main{min-width:0}
+#worldhubOverview .wh-topline{gap:12px;margin-bottom:15px}
+#worldhubOverview .wh-topline input{min-height:43px;border:1px solid #dfe7ef;border-radius:11px;background:#fff}
+#worldhubOverview .wh-user-pill{padding:10px 13px;border:1px solid #dfe8ef;border-radius:999px;background:#fff;color:#53677e;font-size:11px;font-weight:750}
+#worldhubOverview .wh-welcome{padding:25px 27px;border:1px solid #dce8ee;border-radius:19px;background:linear-gradient(115deg,#e8f5f4,#f0f4ff 72%,#f7f4ff);box-shadow:0 10px 28px rgba(20,42,70,.045)}
+#worldhubOverview .wh-welcome h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.045em}
+#worldhubOverview .wh-kpis{gap:12px;margin:14px 0}
+#worldhubOverview .wh-kpi{padding:17px;border:1px solid #e1e9f0;border-radius:15px;background:#fff;box-shadow:0 7px 20px rgba(20,42,70,.035)}
+#worldhubOverview .wh-kpi strong{color:#087e8b;font-size:28px;letter-spacing:-.04em}
+#worldhubOverview .wh-panel{padding:20px;border:1px solid #e1e9f0;border-radius:17px;background:#fff;box-shadow:0 8px 24px rgba(20,42,70,.04)}
+#homeDashboard .worldhub-launcher{border:1px solid #dce7ef;border-radius:22px;background:linear-gradient(145deg,#fff,#f5f9fc);box-shadow:0 15px 38px rgba(20,42,70,.065)}
+#homeDashboard .worldhub-launcher-grid button{position:relative;overflow:hidden;border:1px solid #e0e8f0;border-radius:17px;background:linear-gradient(150deg,#fff,#f8fbfd);box-shadow:0 7px 20px rgba(20,42,70,.045)}
+#homeDashboard .worldhub-launcher-grid button:after{content:"↗";position:absolute;right:14px;bottom:12px;color:#9aabba;font-size:16px;transition:transform .18s,color .18s}
+#homeDashboard .worldhub-launcher-grid button:hover:after{transform:translate(2px,-2px);color:#087e8b}
+#homeDashboard .worldhub-launcher-grid button>span{width:44px;height:44px;border:1px solid #e1ecee;border-radius:14px;background:linear-gradient(135deg,#e9f7f5,#edf1ff)}
+#homepage-global-platforms{border-color:#e0e8f0!important;border-radius:22px!important;box-shadow:0 15px 40px rgba(20,42,70,.06)!important}
+#homepage-global-platforms .tile{border:1px solid #e3eaf1;background:linear-gradient(145deg,#fff,#f8fafc);transition:transform .18s,border-color .18s,box-shadow .18s}
+#homepage-global-platforms .tile:hover{transform:translateY(-3px);border-color:#9ac9ca;box-shadow:0 12px 24px rgba(20,42,70,.08)}
+@media(min-width:1100px){.worldhub-main-nav{flex-wrap:nowrap}.worldhub-main-nav .menu-panel{max-width:min(560px,90vw)}}
+@media(max-width:1099px){.worldhub-topbar{gap:8px 14px}.worldhub-main-nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;padding:3px 0 8px;scrollbar-width:thin}.worldhub-main-nav .menu-panel{position:fixed;top:118px;left:14px;right:14px;max-height:68vh;overflow:auto}.worldhub-main-nav .wh-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}}
+@media(max-width:700px){.wrap{width:calc(100% - 24px)}.worldhub-topbar{margin:0 -12px!important;padding:10px 12px!important;border-radius:0 0 15px 15px}.worldhub-topbar .brand{font-size:14px}.worldhub-topbar .mark{width:39px;height:39px}.worldhub-main-nav>a,.worldhub-main-nav>.menu-group>summary{padding:9px 10px;font-size:11px}.worldhub-main-nav .menu-panel{top:108px;left:9px;right:9px}.worldhub-main-nav .wh-menu-grid{grid-template-columns:1fr}.wh-launcher-heading h1{font-size:clamp(32px,9vw,43px)}#whHomeLauncher .wh-launcher-wrap{padding:23px 18px;border-radius:19px}.wh-live-pill{font-size:9px}.wh-global-search{margin-top:20px;padding-left:12px}.wh-global-search input{font-size:12px}#worldhubOverview .wh-sidebar{display:none}#worldhubOverview .wh-welcome{padding:19px}#worldhubOverview .wh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#worldhubOverview .wh-kpi{padding:13px}#worldhubOverview .wh-kpi strong{font-size:24px}}
+@media(max-width:390px){.worldhub-main-nav>a,.worldhub-main-nav>.menu-group>summary{padding:8px 9px;font-size:10px}.worldhub-main-nav .menu-panel{top:103px}.wh-launcher-heading h1{font-size:31px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
