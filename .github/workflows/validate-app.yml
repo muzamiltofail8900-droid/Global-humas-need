@@ -5,6 +5,17 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "operations.html"
+      - "workhub.html"
+      - "enterprise.html"
+      - "health.html"
+      - "privacy.html"
+      - "partners.html"
+      - "integrations.html"
+      - "sitemap.xml"
+      - "robots.txt"
+      - "scripts/**"
+      - "supabase/functions/**"
       - "manifest.webmanifest"
       - "sw.js"
       - "icon.svg"
@@ -137,6 +148,48 @@ jobs:
               if rule not in html:
                   raise SystemExit("Workspace visibility/deep-link recovery rule missing: " + rule)
           print(f"PASS: {len(keys)} workspace routes, {len(links)} navigation references, all target IDs and visibility recovery rules")
+          PY
+      - name: Verify Supabase-hosted bundle matches canonical website files
+        run: |
+          python scripts/build_worldhub_edge.py
+          git diff --exit-code -- supabase/functions/worldhub-web/index.ts
+      - name: Smoke-test the live Supabase-hosted website
+        run: |
+          python - <<'PY'
+          import json, time
+          from urllib.request import urlopen
+          base = "https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web"
+          routes = ["/health", "/", "/operations.html", "/workhub.html", "/enterprise.html", "/health.html", "/support.html", "/privacy.html", "/partners.html", "/integrations.html", "/sitemap.xml", "/robots.txt", "/manifest.webmanifest", "/sw.js", "/icon.svg", "/api/status"]
+          for route in routes:
+              last = None
+              for attempt in range(5):
+                  try:
+                      with urlopen(base + route, timeout=20) as response:
+                          body = response.read()
+                          if response.status != 200:
+                              raise RuntimeError(f"HTTP {response.status}")
+                          if route == "/health":
+                              payload = json.loads(body)
+                              if payload.get("service") != "WORLDHUB" or payload.get("status") != "ok":
+                                  raise RuntimeError("Invalid health payload")
+                          elif route == "/api/status":
+                              payload = json.loads(body)
+                              if payload.get("website_status") != "online":
+                                  raise RuntimeError("Primary website health check failed")
+                          elif route == "/":
+                              for marker in (b"forgotPasswordBtn", b"Paper Portfolio Simulator", b'id="whRoomToolCount">31</strong>'):
+                                  if marker not in body:
+                                      raise RuntimeError("Hosted dashboard is stale: " + marker.decode())
+                          elif route == "/sw.js" and b'CACHE_PREFIX + "v110"' not in body:
+                              raise RuntimeError("Hosted service worker cache is stale")
+                      last = None
+                      break
+                  except Exception as error:
+                      last = error
+                      time.sleep(3)
+              if last:
+                  raise SystemExit(f"Hosted route failed {route}: {last}")
+              print("PASS: " + route)
           PY
       - name: Browser-test every workspace route on desktop and mobile
         run: |

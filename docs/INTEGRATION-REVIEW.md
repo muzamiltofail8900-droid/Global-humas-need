@@ -1,6 +1,6 @@
 # WORLDHUB Professional Integration Review
 
-Review date: 26 December 2026 (database hardening follow-up)  
+Review date: 26 December 2026 (hosted deployment and release-gate follow-up)  
 Repository: `muzamiltofail8900-droid/Global-humas-need`  
 Primary web app: `index.html`  
 Backend project: Supabase project `fhwtjzvlnusexvuqbcek`
@@ -34,7 +34,7 @@ WORLDHUB has a functioning discovery dashboard, an email/password account founda
 
 The repository has GitHub Actions checks for browser routes, JavaScript syntax, HTML/PWA assets, archive integrity, reliability endpoints and publishing. A successful workflow verifies only the steps that it actually ran; it does not prove a provider integration, financial transaction, user journey or app-store release unless that exact flow was tested.
 
-The 26 December 2026 release checks for commit `f275e7ff7eb131f1aca601bda48a18e13664011d` completed successfully for GitHub Pages deployment and route smoke tests, desktop/mobile browser validation, website quality checks, archive validation and reliability checks. The Supabase project is `ACTIVE_HEALTHY`; `worldhub-web` is active at version 54. The Supabase-hosted route smoke test was skipped in this run, so publishing-secret configuration and that hosted deployment remain unverified. These checks verify only the steps that ran, not search-engine indexing or end-user account/payment journeys. A follow-up database hardening migration added an index for `commerce_enquiries.listing_id`, added an explicit deny-all RLS policy for browser roles on the service-only `commerce_request_limits` table, and changed `worldhub_submit_commerce_inquiry` to use an empty `search_path`. Verification confirmed that only the server `service_role` can execute that RPC, browser roles have no table privileges on the rate-limit ledger, and the RLS policy denies direct browser access. The Supabase linter no longer reports the missing-policy or unindexed-foreign-key findings; it still reports informational unused-index candidates, which should not be dropped until real workload data supports that decision.
+The GitHub Pages release for commit `8cf7b90596caecf91db7f6a0aadbd0a0a8c45a23` passed deployment and route smoke tests, desktop/mobile browser validation, website quality checks and archive validation. Supabase project status is `ACTIVE_HEALTHY`; security, performance and health checks report no current findings at warning/critical severity. The `worldhub-web` Edge Function has now been regenerated from the canonical repository pages and assets and directly deployed as active version 56. This corrected a stale hosted bundle that still embedded an older service-worker cache and pre-recovery account page. The source is now synchronized with the repository, including the v110 service worker, account password recovery and the educational paper portfolio. The CI workflow now regenerates the hosted bundle and checks all 16 public Supabase-hosted routes, including health and status endpoints, on subsequent validation runs. Deployment metadata confirms version 56 is active; the new route-level CI run is the remaining independent runtime verification. Supabase email delivery, user journeys and provider integrations are not implied by route availability.
 
 The latest source changes add:
 - Search-engine metadata and structured organization/site/application data to the homepage.
@@ -42,6 +42,8 @@ The latest source changes add:
 - Partner page and SEO asset routing in the Supabase Edge Function build.
 - Public-route smoke tests for partner and SEO assets.
 - A validator update that treats JSON-LD as structured data rather than JavaScript.
+- Regenerated Supabase Edge Function content from canonical HTML/PWA assets and deployed active `worldhub-web` version 56.
+- CI checks that fail if the hosted bundle is stale and smoke-test all 16 public Supabase-hosted routes.
 - Account password recovery controls using Supabase `resetPasswordForEmail`, the `PASSWORD_RECOVERY` event and `updateUser`; actual email delivery and the full recovery journey still require a dedicated test account and configured redirect URL.
 
 ## Acceptance criteria before declaring all six tracks production-complete
