@@ -125,6 +125,29 @@ try {
     assert.ok(state.childVisible, `${route.key}: nested workspace is not visible/active`);
   }
 
+  await page.goto(base + "/?toolcheck=tradingCenter#tool=tradingCenter", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.body.classList.contains("tool-mode"));
+  await page.locator("#worldhub-trading-center").waitFor({ state: "visible" });
+  await page.locator('#whRoomToolGrid [data-room-tool="percentage"]').click();
+  await page.locator("#whA").fill("100");
+  await page.locator("#whB").fill("125");
+  await page.locator("#whCalc").click();
+  await page.waitForFunction(() => document.querySelector("#whRoomResult")?.textContent.includes("25.0000%"));
+  await page.locator("#whRoomBack").click();
+  await page.locator('#whRoomToolGrid [data-room-tool="csv-to-json"]').click();
+  await page.locator("#whCsv").fill("name,value\\nalpha,12\\nbeta,18");
+  await page.locator("#whCalc").click();
+  await page.waitForFunction(() => document.querySelector("#whRoomResult")?.textContent.includes('"alpha"'));
+  await page.locator("#whRoomBack").click();
+  await page.locator('#whRoomToolGrid [data-room-tool="web-studio"]').click();
+  await page.locator("#whWebRun").click();
+  await page.frameLocator("#whWebPreview").getByText("Hello, WORLDHUB!").waitFor();
+  await page.frameLocator("#whWebPreview").getByRole("button", { name: "Test button" }).click();
+  await page.frameLocator("#whWebPreview").getByText("Your app is running!").waitFor();
+  await page.locator("#whWebSave").click();
+  assert.ok(await page.evaluate(() => localStorage.getItem("wh-room-web-studio")), "Web app project saves locally");
+  assert.deepEqual(failures, [], "Trading room tools and the sandboxed web app builder should not throw browser errors");
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
   await page.locator("#homeDashboard").waitFor({ state: "visible" });
