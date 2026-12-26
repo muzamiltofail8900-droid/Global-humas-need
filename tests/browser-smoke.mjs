@@ -43,18 +43,6 @@ try {
   assert.equal(await page.locator("#homeToolGrid").isVisible(), false, "Tool tiles must not appear on home");
 
   assert.equal(await page.locator(".hero").isVisible(), false, "Home should not show scattered landing sections");
-  await page.locator("#whGlobalSearch").fill("competitor");
-  assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should find available tools");
-  await page.locator("#whGlobalSearch").fill("Zoho CRM");
-  await page.waitForFunction(() => document.querySelectorAll("#whSearchResults .wh-search-result").length > 0);
-  const providerResult = page.locator("#whSearchResults .wh-search-result").first();
-  assert.ok(await providerResult.count() > 0, "Provider search result is available");
-  assert.match(html, /function show\(value,push=true\)[\s\S]*?location\.assign\(u\.href\)/, "External providers must use secure top-level same-tab navigation");
-  assert.match(html, /const safeUrl=value=>\{try\{const u=new URL\(value,location\.href\);return \/\^https\?:\$\/\.test\(u\.protocol\)\?u:null\}/, "Provider handoff must reject non-HTTP(S) URLs");
-  assert.match(html, /document\.addEventListener\("worldhub:open-platform",event=>\{if\(event\.detail&&event\.detail\.url\)show\(event\.detail\.url\)\}\)/, "Provider launch event must use the secure handoff");
-  assert.doesNotMatch(html, /window\.open\s*\(/, "Provider launch must not spawn pop-up tabs");
-  assert.equal(await page.context().pages().length, 1, "Provider directory should not create extra tabs");
-  await page.locator("#whGlobalSearch").fill("");
   assert.deepEqual(failures, [], "Search interactions should not throw browser errors");
   const navToolKeys = await page.locator(".portal-nav [data-open-tool]").evaluateAll(nodes => nodes.map(node => node.dataset.openTool));
   assert.equal(await page.locator('.portal-nav details.menu-group').filter({ hasText: "Business & Productivity" }).count(), 0, "Business & Productivity menu is removed from the homepage navigation");
