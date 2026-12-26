@@ -3574,9 +3574,7 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
    body='<div class="wh-room-panel"><div class="wh-room-label">WEB APP BUILDER</div><h3>'+t[1]+'</h3><p class="wh-room-muted">Edit HTML, CSS and JavaScript, preview the result in an isolated sandbox, save your project in this browser or download one self-contained HTML file. Network access from the preview is blocked.</p><div class="wh-room-form" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label>HTML<textarea id="whWebHtml" class="wh-room-editor" style="min-height:210px"></textarea></label><label>CSS<textarea id="whWebCss" class="wh-room-editor" style="min-height:210px"></textarea></label><label>JavaScript<textarea id="whWebJs" class="wh-room-editor" style="min-height:210px"></textarea></label></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="wh-room-btn" id="whWebRun">Run preview</button><button type="button" class="wh-room-btn alt" id="whWebSave">Save project</button><button type="button" class="wh-room-btn alt" id="whWebDownload">Download HTML</button><button type="button" class="wh-room-btn alt" id="whWebReset">Restore example</button></div><p id="whWebStatus" class="wh-room-muted" aria-live="polite">Ready. Your code runs only inside the isolated preview.</p><iframe id="whWebPreview" title="Your web app preview" sandbox="allow-scripts" style="display:block;width:100%;height:380px;margin-top:12px;border:1px solid #dce6ee;border-radius:12px;background:white"></iframe></div>';
    bind=()=>{
     const get=()=>({html:$("whWebHtml").value,css:$("whWebCss").value,js:$("whWebJs").value});
-    const doc=()=>{const v=get(),safeJs=v.js.replace(new RegExp("<"+"/"+"script","gi"),"<"+"\\/"+"script");return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'; object-src \'none\'"><style>'+v.css+'</style></head><body>'+v.html+'<script>'+safeJs+'<\/script>
-
-<style id="worldhub-trading-centered-workspace-v1">
+    const doc=()=>{const v=get(),safeJs=v.js.replace(new RegExp("<"+"/"+"script","gi"),"<"+"\\/"+"script");return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'; object-src \'none\'"><style>'+v.css+'</style></head><body>'+v.html+'<script>'+safeJs+'<\/script>'+`<style id="worldhub-trading-centered-workspace-v1">
 /* Trading tools stay in the main, centered workspace on desktop and mobile. */
 #worldhub-trading-center .wh-room-layout{grid-template-columns:minmax(0,1fr)!important}
 #worldhub-trading-center .wh-room-sidebar{display:none!important}
@@ -3591,8 +3589,7 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
 #worldhub-trading-center.wh-room-tool-open .wh-room-back{display:flex;justify-content:center;margin:0 auto 14px}
 @media(max-width:820px){#worldhub-trading-center .wh-room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#worldhub-trading-center .wh-room-main{padding:12px!important}}
 @media(max-width:420px){#worldhub-trading-center #whRoomFilters{gap:6px}#worldhub-trading-center .wh-room-filter button{padding:8px 10px}}
-</style>
-</body></html>'};
+</style>`+'</body></html>'};
     const run=()=>{$("whWebPreview").srcdoc=doc();$("whWebStatus").textContent="Preview refreshed in isolated sandbox. External network requests are blocked."};
     try{const saved=JSON.parse(localStorage.getItem(key)||"null");const v=saved||defaults;$("whWebHtml").value=v.html;$("whWebCss").value=v.css;$("whWebJs").value=v.js}catch{$("whWebHtml").value=defaults.html;$("whWebCss").value=defaults.css;$("whWebJs").value=defaults.js}
     $("whWebRun").onclick=run;
