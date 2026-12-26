@@ -2252,7 +2252,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
  }
  input.addEventListener("input",render);clear.addEventListener("click",()=>{input.value="";render();input.focus()});
  // Keep the index current when lazy-loaded directories and menu categories render.
- let refreshQueued=false;new MutationObserver(()=>{if(refreshQueued)return;refreshQueued=true;queueMicrotask(()=>{refreshQueued=false;index=collect();if(input.value.trim())render()})}).observe(document.querySelector("main")||document.body,{childList:true,subtree:true});
+ let refreshQueued=false;const refreshIndex=()=>{if(refreshQueued)return;refreshQueued=true;queueMicrotask(()=>{refreshQueued=false;index=collect();if(input.value.trim())render()})};["#enterpriseAppDirectory","#universalSoftwareResults","#worldwideToolsMenuCategories"].forEach(selector=>{const node=document.querySelector(selector);if(node)new MutationObserver(refreshIndex).observe(node,{childList:true,subtree:true})});
  document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement?.tagName||"")){e.preventDefault();input.focus()}if(e.key==="Escape"&&document.activeElement===input){input.value="";render();input.blur()}});
  document.querySelectorAll(".portal-nav .menu-group>summary").forEach(summary=>summary.addEventListener("click",()=>setTimeout(()=>{index=collect()},0)));
 })();
