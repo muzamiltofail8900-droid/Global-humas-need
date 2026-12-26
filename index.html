@@ -239,6 +239,40 @@ body.tool-mode #businessSuite .suite-card.tool-subactive{display:block!important
  body.tool-mode main>section.tool-active{padding-top:8px}
 }
 </style>
+<style id="worldhub-global-visual-refresh">
+:root{--wh-ink:#12243a;--wh-muted:#63748b;--wh-teal:#087e8b;--wh-line:#dce6ef}
+body{background:#f4f7fb;color:var(--wh-ink)}
+.wrap{max-width:1480px;padding-left:22px;padding-right:22px}
+.worldhub-topbar{position:sticky;top:0;z-index:500;display:flex;align-items:center;gap:18px;padding:12px 18px!important;margin:0 -22px!important;border-bottom:1px solid #dce6ef;box-shadow:0 8px 26px #132b4510}
+.worldhub-topbar .brand{font-size:20px;letter-spacing:-.04em}
+.worldhub-topbar .brand .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#087e8b,#315bd6);color:white}
+.worldhub-main-nav{gap:5px;align-items:center}
+.worldhub-main-nav>a,.worldhub-main-nav .menu-group>summary{border-radius:10px;padding:10px 11px;font-size:12px;font-weight:800;color:#33465e}
+.worldhub-main-nav>a:hover,.worldhub-main-nav .menu-group[open]>summary,.worldhub-main-nav .menu-group>summary:hover{background:#eaf4f5;color:#087e8b}
+.worldhub-main-nav .menu-group{position:relative}
+.worldhub-main-nav .menu-panel{z-index:800;min-width:250px;padding:9px;border:1px solid #dce6ef;border-radius:15px;background:#fff;box-shadow:0 20px 48px #12243a20}
+.worldhub-main-nav .menu-panel>a{display:flex;gap:9px;align-items:center;padding:11px 12px;border-radius:9px;font-size:12px;font-weight:700;color:#33465e}
+.worldhub-main-nav .menu-panel>a:hover{background:#eef7f7;color:#087e8b}
+.worldhub-main-nav .wh-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(155px,1fr));min-width:390px}
+.hero{padding:clamp(24px,4vw,48px);border:1px solid #dce6ef;border-radius:24px;background:radial-gradient(circle at 88% 10%,#d9f2ee 0,transparent 33%),linear-gradient(125deg,#fff 0%,#f3f7ff 65%,#eef8f7 100%);box-shadow:0 16px 42px #152b4510}
+.hero h1{letter-spacing:-.055em}
+.hero-card{border:1px solid #d9e6ef;box-shadow:0 14px 34px #1b36500d}
+#homeDashboard{margin-top:18px}
+.wh-dashboard{border:1px solid #dce6ef;border-radius:22px;overflow:hidden;box-shadow:0 18px 48px #12243a0d}
+.wh-sidebar{background:linear-gradient(180deg,#10263c,#153e54);color:#e8f3fa}
+.wh-side-link{border-radius:10px!important}
+.wh-side-link.active,.wh-side-link:hover{background:#ffffff1c!important;color:#fff!important}
+.wh-main{background:#f8fafc}
+.wh-kpi,.wh-panel,.dashboard-tool{border-radius:16px!important}
+.workspace-back{border:1px solid #dce6ef;border-radius:12px;background:#fff;padding:10px 14px}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #36a8ad!important;outline-offset:2px}
+#worldhub-internal-platform-viewer{background:#f4f7fb}
+#worldhub-internal-platform-viewer .wh-viewer-bar{min-height:58px}
+#worldhub-internal-platform-viewer button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:1100px){.worldhub-topbar{align-items:flex-start;flex-direction:column;gap:8px}.worldhub-main-nav{width:100%}}
+@media(max-width:820px){.wrap{padding-left:13px;padding-right:13px}.worldhub-topbar{margin:0 -13px!important;padding:9px 12px!important}.worldhub-main-nav .menu-panel{top:108px;max-height:72vh;overflow:auto}.worldhub-main-nav .wh-menu-grid{grid-template-columns:1fr 1fr;min-width:0}.hero{border-radius:18px}.worldhub-main-nav{padding-bottom:3px}}
+@media(max-width:480px){.worldhub-main-nav .wh-menu-grid{grid-template-columns:1fr}.worldhub-main-nav .menu-panel{left:8px;right:8px}.wh-welcome{gap:12px}}
+</style>
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
@@ -250,6 +284,10 @@ body.tool-mode #businessSuite .suite-card.tool-subactive{display:block!important
 <details class="menu-group worldwide-tools-menu"><summary>🌍 Worldwide Tools <span class="nav-chevron">⌄</span></summary><div class="menu-panel"><a href="#" data-open-tool="globalSoftwareCenter" data-worldwide-category="all"><strong>🌐 All Worldwide Platforms</strong> · 213</a><div class="worldwide-tools-menu-label">Browse by category</div><div id="worldwideToolsMenuCategories" class="worldwide-tools-menu-categories"></div></div></details>
 <details class="menu-group"><summary>Insights <span class="nav-chevron">⌄</span></summary><div class="menu-panel"><a href="#" data-open-tool="globalData">Global data directory</a><a href="#" data-open-tool="worldWebExplorer">WorldWeb explorer</a><a href="#" data-open-tool="nasaData">NASA data hub</a><a href="#" data-open-tool="historicalData">Historical data explorer</a><a href="#" data-open-tool="liveDataCenter">Live data center</a><a href="#" data-open-tool="competitorIntel">Competitor intelligence · 23 platforms</a></div></details>
 <details class="menu-group"><summary>Workspace <span class="nav-chevron">⌄</span></summary><div class="menu-panel"><a href="#" data-open-tool="workHub">WorkHub · Projects &amp; Team</a><a href="#" data-open-tool="worldExcel">World Excel</a><a href="#" data-open-tool="erpWorkspace">ERP Inventory &amp; Sales</a><a href="#" data-open-tool="erpAccounting">General Ledger</a><a href="#" data-open-tool="professionalTools">Professional tools</a><a href="#" data-open-tool="quickTools">Quick calculator</a><a href="#" data-open-tool="countryExplorer">World countries</a><a href="#" data-open-tool="crypto">Digital asset tracker</a><a href="#" data-open-tool="unitConverter">Unit converter</a><a href="#" data-open-tool="cloud">Cloud workspace</a><a href="#" data-open-tool="messaging">Messages</a><a id="adminMenuLink" href="#" data-open-tool="adminPanel" hidden>Admin</a></div></details>
+<details class="menu-group wh-mega-group"><summary>AI &amp; Research <span class="nav-chevron">⌄</span></summary><div class="menu-panel wh-menu-grid"><a href="#" data-open-tool="aiAssistant">✦ AI Assistant</a><a href="#" data-open-tool="competitorIntel">◫ Competitor intelligence</a><a href="#" data-open-tool="globalData">▤ Global data</a><a href="#" data-open-tool="liveDataCenter">◉ Live data center</a><a href="#" data-open-tool="nasaData">🚀 NASA data hub</a><a href="#" data-open-tool="historicalData">▦ History &amp; archives</a></div></details>
+<details class="menu-group wh-mega-group"><summary>Business &amp; Money <span class="nav-chevron">⌄</span></summary><div class="menu-panel wh-menu-grid"><a href="#" data-open-tool="operations">▣ Business operations</a><a href="#" data-open-tool="erpWorkspace">▧ ERP inventory</a><a href="#" data-open-tool="erpAccounting">▤ Accounting &amp; ledger</a><a href="#" data-open-tool="shoppingMarketplace">🛍 Marketplace</a><a href="#" data-open-tool="enterpriseOS">🏢 Enterprise OS</a><a href="#" data-open-tool="publicListings">🌐 Public listings</a></div></details>
+<details class="menu-group wh-mega-group"><summary>Device &amp; Utilities <span class="nav-chevron">⌄</span></summary><div class="menu-panel wh-menu-grid"><a href="#" data-open-tool="quickTools">⚡ Quick tools</a><a href="#" data-open-tool="unitConverter">⇄ Unit converter</a><a href="#" data-open-tool="worldExcel">▦ World Excel</a><a href="#" data-open-tool="cloud">☁ Cloud workspace</a><a href="#" data-open-tool="account">⚙ Device &amp; account settings</a><a href="#" data-open-tool="messaging">✉ Messages</a></div></details>
+<details class="menu-group wh-mega-group"><summary>Discover &amp; Learn <span class="nav-chevron">⌄</span></summary><div class="menu-panel wh-menu-grid"><a href="#" data-open-tool="explore">⌕ Explore topics</a><a href="#" data-open-tool="countryExplorer">🌍 Countries</a><a href="#" data-open-tool="worldWebExplorer">◎ WorldWeb explorer</a><a href="#" data-open-tool="globalSoftwareCenter">▤ Worldwide platforms</a><a href="#" data-open-tool="workHub">♧ WorkHub</a><a href="#" data-open-tool="professionalTools">✧ Professional tools</a></div></details>
 <a class="nav-home" href="./support.html">About</a><a class="worldhub-signin" href="#" data-open-tool="account">Sign in <span aria-hidden="true">→</span></a><a class="nav-health" href="./health.html" title="System check" aria-label="System check">✓</a>
 </nav></header>
 <main>
@@ -2034,6 +2072,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
   <span class="wh-viewer-address" id="whViewerAddress">Choose a platform</span>
   <span id="whViewerStatus" role="status" aria-live="polite" style="font-size:11px;color:#64748b;min-width:90px">Ready</span>
   <button type="button" id="whViewerBack">← Back</button>
+  <button type="button" id="whViewerNext" disabled>Next →</button>
   <button type="button" id="whViewerReload">Reload</button>
   <button type="button" class="primary" id="whViewerExternal">Open in this tab</button>
   <button type="button" id="whViewerClose">✕ Close</button>
@@ -2052,33 +2091,34 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
 (()=> {
  const shell=document.getElementById("worldhub-internal-platform-viewer"),frame=document.getElementById("whViewerFrame"),address=document.getElementById("whViewerAddress");
  if(!shell||!frame||shell.dataset.ready==="1")return;shell.dataset.ready="1";
- let current="",history=[],loadTimer=0;const status=document.getElementById("whViewerStatus"),blocked=document.getElementById("whViewerBlocked"),continueBtn=document.getElementById("whViewerContinue");
- const blockedHosts=["gemini.google.com","chatgpt.com","claude.ai","copilot.microsoft.com","perplexity.ai"];
+ let current="",backStack=[],forwardStack=[],loadTimer=0;
+ const status=document.getElementById("whViewerStatus"),blocked=document.getElementById("whViewerBlocked"),continueBtn=document.getElementById("whViewerContinue"),backBtn=document.getElementById("whViewerBack"),nextBtn=document.getElementById("whViewerNext");
+ const blockedHosts=["gemini.google.com","chatgpt.com","claude.ai","copilot.microsoft.com","perplexity.ai","grok.com","poe.com","you.com","character.ai","labs.google","aistudio.google.com","bard.google.com"];
  function isBlockedHost(u){return blockedHosts.some(host=>u.hostname===host||u.hostname.endsWith("."+host))}
+ function syncNav(){backBtn.disabled=!backStack.length;nextBtn.disabled=!forwardStack.length}
  function renderBlocked(u){
   frame.src="about:blank";frame.style.display="none";blocked.hidden=false;blocked.style.display="flex";
-  document.getElementById("whViewerBlockedTitle").textContent="This provider needs direct browser access";
-  document.getElementById("whViewerBlockedText").textContent=u.hostname+" does not permit embedded viewing inside WORLDHUB. For secure sign-in and full compatibility, continue to the provider's official website in this same browser tab. Use your browser Back button to return to WORLDHUB.";
-  status.textContent="Embedded viewing blocked · same-tab access available";
+  document.getElementById("whViewerBlockedTitle").textContent="This provider blocks embedded viewing";
+  document.getElementById("whViewerBlockedText").textContent=u.hostname+" does not allow its page to be displayed inside another website. WORLDHUB cannot remove the provider's security restriction. Continue securely to the official provider in this same tab; use your browser Back button to return.";
+  status.textContent="Embedded page blocked · same-tab handoff ready";
  }
- frame.addEventListener("load",()=>{if(current&&status)status.textContent="Provider response received · if blank, use Open in this tab";clearTimeout(loadTimer);loadTimer=setTimeout(()=>{if(current&&shell.classList.contains("is-open")&&status)status.textContent="If the page is blank or blocked, use Open in this tab";},5000);});
+ frame.addEventListener("load",()=>{if(current&&status)status.textContent="Provider response received · if blank, use same-tab access";clearTimeout(loadTimer);loadTimer=setTimeout(()=>{if(current&&shell.classList.contains("is-open")&&status)status.textContent="Page may be blocked or slow · use same-tab access";},6500)});
  const safeUrl=value=>{try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u:null}catch{return null}};
  function show(value,push=true){
   const u=safeUrl(value);if(!u)return;
-  if(u.origin===location.origin){location.href=u.href;return}
-  if(push&&current)history.push(current);
-  current=u.href;address.textContent=u.hostname+u.pathname;
-  clearTimeout(loadTimer);blocked.hidden=true;blocked.style.display="none";frame.style.display="block";
-  shell.classList.add("is-open");document.body.style.overflow="hidden";
-  document.getElementById("whViewerBack").disabled=!history.length;
+  if(u.origin===location.origin){location.assign(u.href);return}
+  if(push&&current){backStack.push(current);forwardStack=[]}
+  current=u.href;address.textContent=u.hostname+u.pathname;clearTimeout(loadTimer);
+  blocked.hidden=true;blocked.style.display="none";frame.style.display="block";shell.classList.add("is-open");document.body.style.overflow="hidden";syncNav();
   if(isBlockedHost(u)){renderBlocked(u);return}
-  if(status)status.textContent="Loading…";frame.src=current;
-  loadTimer=setTimeout(()=>{if(status&&shell.classList.contains("is-open"))status.textContent="Still loading? Use Open in this tab";},8000);
+  status.textContent="Loading provider…";frame.src=current;
+  loadTimer=setTimeout(()=>{if(status&&shell.classList.contains("is-open"))status.textContent="Still loading? Provider may restrict embedding.";},9000);
  }
- function close(){clearTimeout(loadTimer);shell.classList.remove("is-open");frame.src="about:blank";frame.style.display="block";blocked.hidden=true;blocked.style.display="none";document.body.style.overflow="";current="";history=[];if(status)status.textContent="Ready"}
+ function close(){clearTimeout(loadTimer);shell.classList.remove("is-open");frame.src="about:blank";frame.style.display="block";blocked.hidden=true;blocked.style.display="none";document.body.style.overflow="";current="";backStack=[];forwardStack=[];syncNav();status.textContent="Ready"}
+ function stepBack(){if(!backStack.length)return;forwardStack.push(current);const p=backStack.pop();show(p,false);syncNav()}
+ function stepNext(){if(!forwardStack.length)return;backStack.push(current);const n=forwardStack.pop();show(n,false);syncNav()}
  document.addEventListener("click",event=>{
   const link=event.target.closest&&event.target.closest("a[href]");if(!link)return;
-  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   const u=safeUrl(link.href);if(!u||u.origin===location.origin)return;
   if(link.hasAttribute("download"))return;
   event.preventDefault();event.stopImmediatePropagation();show(u.href);
@@ -2086,10 +2126,14 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
  document.addEventListener("worldhub:open-platform",event=>{if(event.detail&&event.detail.url)show(event.detail.url)});
  continueBtn.addEventListener("click",()=>{if(current)location.assign(current)});
  document.getElementById("whViewerClose").addEventListener("click",close);
- document.getElementById("whViewerReload").addEventListener("click",()=>{if(current){if(status)status.textContent="Reloading…";clearTimeout(loadTimer);frame.src=current;loadTimer=setTimeout(()=>{if(status&&shell.classList.contains("is-open"))status.textContent="Still loading? Use Open in this tab";},8000)}});
- document.getElementById("whViewerBack").addEventListener("click",()=>{const previous=history.pop();if(previous)show(previous,false)});
+ document.getElementById("whViewerReload").addEventListener("click",()=>{if(current&&!isBlockedHost(new URL(current))){status.textContent="Reloading…";frame.src=current}});
+ document.getElementById("whViewerBack").addEventListener("click",stepBack);nextBtn.addEventListener("click",stepNext);
  document.getElementById("whViewerExternal").addEventListener("click",()=>{if(current)location.assign(current)});
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&shell.classList.contains("is-open"))close()});
+ // Remove new-tab targets now and from any dynamically added provider links.
+ function normaliseLinks(root){if(root.matches&&root.matches("a[target]"))root.removeAttribute("target");root.querySelectorAll?.("a[target]").forEach(a=>a.removeAttribute("target"))}
+ normaliseLinks(document.documentElement);
+ new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)normaliseLinks(node)}))).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 
