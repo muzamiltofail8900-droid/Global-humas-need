@@ -42,7 +42,7 @@ try {
     assert.ok((await page.locator("#whViewerBlockedText").textContent()).includes(host));
     await page.locator("#whViewerClose").click();
   }
-  assert.doesNotMatch(html, /window\\.open\\s*\\(/);
+  assert.doesNotMatch(html, /window\.open\s*\(/);
   assert.match(await page.locator(".wh-viewer-notice").textContent(), /If a page is blank/);
 
   for (const route of routes) {
