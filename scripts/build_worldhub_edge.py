@@ -38,9 +38,9 @@ assets = {
     for filename, (content_type, cache_control) in asset_types.items()
 }
 generated = (
-    start_marker + "\\n"
-    + "const PAGE_CONTENT: Record<string, string> = " + json.dumps(page_content, ensure_ascii=False) + ";\\n"
-    + "const ASSETS: Record<string, { body: string; type: string; cache: string }> = " + json.dumps(assets, ensure_ascii=False) + ";\\n"
+    start_marker + "\n"
+    + "const PAGE_CONTENT: Record<string, string> = " + json.dumps(page_content, ensure_ascii=False) + ";\n"
+    + "const ASSETS: Record<string, { body: string; type: string; cache: string }> = " + json.dumps(assets, ensure_ascii=False) + ";\n"
     + end_marker
 )
 source = source[:start] + generated + source[end + len(end_marker):]
