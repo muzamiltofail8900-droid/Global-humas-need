@@ -331,7 +331,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 #ptInvoicePreview .pt-total{text-align:right;font-size:19px;font-weight:850;color:#087e8b}
 @media print{body *{visibility:hidden!important}#ptInvoicePreview,#ptInvoicePreview *{visibility:visible!important}#ptInvoicePreview{position:absolute;inset:0;width:100%;border:0}}
 </style>
-</head>
+
+<style id="ci-execution-tracker-style">
+#ciExecutionTracker .ci-exec-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+#ciExecutionTracker .ci-exec-summary>div{padding:13px;border:1px solid #dce5ef;border-radius:12px;background:#f8fafc}
+#ciExecutionTracker .ci-exec-summary strong{display:block;font-size:25px;color:#087e8b}
+#ciExecutionTracker .ci-exec-summary span{font-size:11px;color:#62738b}
+.ci-exec-progress{height:10px;border-radius:99px;background:#e8eef5;overflow:hidden;margin:10px 0 16px}
+.ci-exec-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#087e8b,#315bd6);transition:width .2s}
+.ci-exec-list{display:grid;gap:8px;margin-top:12px}
+.ci-exec-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px;border:1px solid #e0e7f0;border-radius:12px;background:#fff}
+.ci-exec-row strong{display:block;font-size:13px;color:#142238}.ci-exec-row small{display:block;margin-top:4px;color:#62738b;font-size:11px;line-height:1.5}
+.ci-exec-row label{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:#31536a;white-space:nowrap}
+.ci-exec-row input{width:17px;height:17px;accent-color:#087e8b}
+@media(max-width:540px){#ciExecutionTracker .ci-exec-summary{gap:6px}#ciExecutionTracker .ci-exec-summary>div{padding:10px}.ci-exec-row{grid-template-columns:1fr}.ci-exec-row label{justify-self:start}}
+</style>
+\n</head>
 <body class="dashboard-mode">
 <div class="wrap">
 <header>
@@ -519,7 +534,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
   <div class="notice" style="margin-top:14px"><strong>Competitive principle:</strong> WORLDHUB should win by making common workflows simple and connected, not by pretending to reproduce proprietary services. External providers remain official links until an authorised integration is implemented.</div>
  </div>
- <p class="ci-disclaimer">This is a feature-level landscape, not a claim that WORLDHUB currently outperforms these platforms. Competitor profiles link to official sites; ratings and market-share scores are intentionally not fabricated.</p>
+
+ <div class="ci-panel" id="ciExecutionTracker">
+  <div class="eyebrow">WORLDHUB · EXECUTION SCORECARD</div>
+  <h3>Competitor-gap execution tracker</h3>
+  <p class="suite-muted">Track the practical work needed to close capability gaps. Progress is saved in this browser only; it is not a verified competitor ranking.</p>
+  <div class="ci-exec-summary">
+   <div><strong id="ciExecDone">0</strong><span>Completed</span></div>
+   <div><strong id="ciExecTotal">10</strong><span>Workstreams</span></div>
+   <div><strong id="ciExecPercent">0%</strong><span>Local progress</span></div>
+  </div>
+  <div class="ci-exec-progress" role="progressbar" aria-label="Competitor gap workstream progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ciExecBar"><span id="ciExecFill"></span></div>
+  <div class="ci-controls"><input class="field" id="ciExecSearch" type="search" placeholder="Search workstreams…" aria-label="Search competitor gap workstreams"><select class="field" id="ciExecFilter" aria-label="Filter workstream status"><option value="all">All workstreams</option><option value="open">Not completed</option><option value="done">Completed</option></select></div>
+  <div id="ciExecList" class="ci-exec-list"></div>
+  <div class="sheet-toolbar"><button class="btn secondary small" type="button" id="ciExecExport">Export scorecard CSV</button><button class="btn secondary small" type="button" id="ciExecReset">Reset local progress</button><span class="suite-muted" id="ciExecStatus" aria-live="polite">Progress stays in this browser.</span></div>
+ </div>
+\n <p class="ci-disclaimer">This is a feature-level landscape, not a claim that WORLDHUB currently outperforms these platforms. Competitor profiles link to official sites; ratings and market-share scores are intentionally not fabricated.</p>
 </section>
 <section id="globalSoftwareCenter" aria-label="Global Software Center">
  <div class="head"><div><div class="eyebrow">WORLDHUB · Software launchpad</div><h2>Global Software Center</h2><p>Browse 69 official software providers and 10 working WORLDHUB starter workspaces. Provider sites open securely in a new tab.</p></div></div>
@@ -1693,5 +1723,37 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
  renderTasks();renderNotes();
 })();
 </script>
-</body>
+
+<script id="ci-execution-tracker-js">
+(()=> {
+ const root=document.getElementById("ciExecList");if(!root||root.dataset.ready==="1")return;root.dataset.ready="1";
+ const tasks=[
+ ["Unified identity & access","Organisation accounts, role permissions, MFA options and session controls."],
+ ["AI assistant integration","Approved server-side model API, consent controls, rate limits and usage visibility."],
+ ["ERP shared data model","Connect finance, inventory, purchasing, HR and CRM records with validation."],
+ ["Accounting controls","Audit trail, period locks, reconciliation, tax review and professional accounting tests."],
+ ["Official provider integrations","OAuth consent, token protection, documented APIs and disconnect controls."],
+ ["Payments & subscriptions","Secure checkout, recurring billing, refunds, invoices and payout reconciliation."],
+ ["Cloud documents & versioning","File storage, access permissions, version history and recovery testing."],
+ ["Collaboration & notifications","Multi-user updates, shared permissions, activity history and notifications."],
+ ["Analytics & reporting","Cross-module reports, scheduled exports, source freshness and data definitions."],
+ ["Security, reliability & accessibility","Independent security review, backups, monitoring, automated tests and accessibility checks."]
+ ];
+ const key="wh_ci_execution_v1";let done={};try{done=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
+ const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function render(){
+  const q=$("ciExecSearch").value.trim().toLowerCase(),filter=$("ciExecFilter").value;
+  const rows=tasks.map((t,i)=>({t,i,ok:!!done[i]})).filter(x=>(filter==="all"||(filter==="done"&&x.ok)||(filter==="open"&&!x.ok))&&x.t.join(" ").toLowerCase().includes(q));
+  root.innerHTML=rows.length?rows.map(x=>'<article class="ci-exec-row"><div><strong>'+esc(x.t[0])+'</strong><small>'+esc(x.t[1])+'</small></div><label><input type="checkbox" data-ci-task="'+x.i+'" '+(x.ok?'checked':'')+'> Completed</label></article>').join(""):'<div class="empty">No matching workstreams.</div>';
+  const n=tasks.length,c=tasks.filter((t,i)=>!!done[i]).length,p=Math.round(c/n*100);
+  $("ciExecDone").textContent=c;$("ciExecTotal").textContent=n;$("ciExecPercent").textContent=p+"%";$("ciExecFill").style.width=p+"%";$("ciExecBar").setAttribute("aria-valuenow",String(p));
+ }
+ root.addEventListener("change",e=>{const cb=e.target.closest("[data-ci-task]");if(!cb)return;done[cb.dataset.ciTask]=cb.checked;try{localStorage.setItem(key,JSON.stringify(done));$("ciExecStatus").textContent="Progress saved on this device."}catch{$("ciExecStatus").textContent="Browser storage unavailable; progress may not persist."}render()});
+ $("ciExecSearch").addEventListener("input",render);$("ciExecFilter").addEventListener("change",render);
+ $("ciExecReset").addEventListener("click",()=>{done={};try{localStorage.removeItem(key)}catch{}$("ciExecStatus").textContent="Local progress reset.";render()});
+ $("ciExecExport").addEventListener("click",()=>{const lines=[["Workstream","Description","Completed"],...tasks.map((t,i)=>[t[0],t[1],done[i]?"Yes":"No"])];const csv=lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\\n");const a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=u;a.download="worldhub-competitor-gap-scorecard.csv";a.click();URL.revokeObjectURL(u)});
+ render();
+})();
+</script>
+\n</body>
 </html>
