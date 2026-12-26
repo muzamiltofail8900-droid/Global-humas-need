@@ -209,9 +209,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 /* One parent dashboard owns all workspace panels; never hide its ancestor. */
 body.tool-mode main>.hero,
 body.tool-mode main>#worldhubBuildNotice{display:none!important}
-body.tool-mode main>#homeDashboard{display:block!important;visibility:visible!important;opacity:1!important}
-body.tool-mode #homeDashboard>section{display:none!important;visibility:hidden!important}
-body.tool-mode #homeDashboard>section.tool-active{display:block!important;visibility:visible!important;opacity:1!important}
+body.tool-mode main>section#homeDashboard{display:block!important;visibility:visible!important;opacity:1!important}
+body.tool-mode main>section#homeDashboard>section:not(.tool-active){display:none!important;visibility:hidden!important}
+body.tool-mode main>section#homeDashboard>section.tool-active{display:block!important;visibility:visible!important;opacity:1!important}
 body.tool-mode #homeDashboard>section.tool-active .workspace-back{display:flex!important}
 body.tool-mode #homeDashboard>section.tool-active .tool-subactive{display:block!important;visibility:visible!important}
 body.dashboard-mode main>#homeDashboard{display:block!important;visibility:visible!important}
