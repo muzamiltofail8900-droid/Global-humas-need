@@ -3,7 +3,7 @@ import path from "node:path";
 import vm from "node:vm";
 
 const root = process.cwd();
-const required = ["index.html", "sw.js", "manifest.webmanifest", "icon.svg", "health.html", "support.html", "privacy.html"];
+const required = ["index.html", "sw.js", "manifest.webmanifest", "icon.svg", "health.html", "support.html", "privacy.html", "partners.html", "sitemap.xml", "robots.txt"];
 const errors = [];
 for (const file of required) if (!fs.existsSync(path.join(root, file))) errors.push("Missing required file: " + file);
 
@@ -21,7 +21,7 @@ for (const ref of refs) {
 const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 let checked = 0;
 for (const [, attrs, code] of scripts) {
-  if (!code.trim() || /\bsrc\s*=/.test(attrs) || /\btype\s*=\s*["']module["']/.test(attrs)) continue;
+  if (!code.trim() || /\bsrc\s*=/.test(attrs) || /\btype\s*=\s*["'](?:module|application\/ld\+json|application\/json)["']/.test(attrs)) continue;
   try { new vm.Script(code, { filename: "index.html:inline-script-" + (++checked) }); }
   catch (error) { errors.push("Inline JavaScript syntax error: " + error.message); }
 }
