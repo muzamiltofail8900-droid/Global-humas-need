@@ -40,13 +40,13 @@ try {
       const nested = child ? document.getElementById(child) : null;
       const visible = node => !!node && getComputedStyle(node).display !== "none" && node.getClientRects().length > 0;
       return {
-        dashboardVisible: visible(dashboard),
+        dashboardHidden: !visible(dashboard),
         panelVisible: visible(panel),
         active: panel?.classList.contains("tool-active") || false,
         childVisible: child ? visible(nested) && nested.classList.contains("tool-subactive") : true
       };
     }, route);
-    assert.ok(state.dashboardVisible, `${route.key}: dashboard container hidden`);
+    assert.ok(state.dashboardHidden, `${route.key}: dashboard should be hidden while a workspace is open`);
     assert.ok(state.panelVisible && state.active, `${route.key}: workspace panel is not visible/active`);
     assert.ok(state.childVisible, `${route.key}: nested workspace is not visible/active`);
   }
