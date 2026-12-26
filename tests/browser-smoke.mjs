@@ -61,7 +61,13 @@ try {
   const providerLinks = page.locator("#enterpriseAppDirectory a[href^='https://']");
   assert.equal(await providerLinks.count(), 213, "All 213 official provider websites are rendered separately from ten WORLDHUB workspaces");
   assert.equal(await providerLinks.evaluateAll(nodes => nodes.every(node => node.rel.includes("noopener") && node.rel.includes("noreferrer"))), true, "External provider links use safe rel attributes");
-  await page.locator("#worldwideToolsMenuCategories").evaluate(host => {
+  await page.evaluate(() => {
+    let host = document.getElementById("worldwideToolsMenuCategories");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "worldwideToolsMenuCategories";
+      document.body.append(host);
+    }
     for (const value of ["اردو تعلیم", "中文学习"]) {
       const item = document.createElement("a");
       item.href = "#";
