@@ -37,27 +37,6 @@ try {
   assert.match(html, /\.tool-active \.table-wrap[\s\S]*?overflow:auto/, "Workspace tables remain usable on compact screens");
   assert.match(html, /\.workspace-back strong/, "Workspace title bar receives the upgraded layout");
 
-  assert.equal(await page.locator("#whHomeShortcuts").count(), 0, "Home quick-access cards must be removed");
-  assert.equal(await page.locator("#worldhubOverview").isVisible(), false, "Dashboard overview must not appear on home");
-  assert.equal(await page.locator("#globalLaunchCenter").isVisible(), false, "Global launch directory must not appear on home");
-  assert.equal(await page.locator("#homeToolGrid").isVisible(), false, "Tool tiles must not appear on home");
-
-  assert.equal(await page.locator(".hero").isVisible(), false, "Home should not show scattered landing sections");
-  assert.deepEqual(failures, [], "Search interactions should not throw browser errors");
-  const navToolKeys = await page.locator(".portal-nav [data-open-tool]").evaluateAll(nodes => nodes.map(node => node.dataset.openTool));
-  assert.equal(await page.locator('.portal-nav details.menu-group').filter({ hasText: "Business & Productivity" }).count(), 0, "Business & Productivity menu is removed from the homepage navigation");
-  assert.equal(await page.locator('.portal-nav details.menu-group').filter({ hasText: "Community & Workspace" }).count(), 0, "Community & Workspace menu is removed from the homepage navigation");
-  for (const key of navToolKeys) assert.ok(routes.some(route => route.key === key), `Navigation item ${key} has no workspace route`);
-  const menuRouteKeys = new Set(navToolKeys);
-  const releaseOne = page.locator('.portal-nav details.menu-group').filter({ hasText: "New & Updated · Release 01" });
-  assert.equal(await releaseOne.locator('.menu-panel [data-open-tool]').count(), 10, "Release 01 contains exactly ten menu workspaces");
-  assert.ok(await page.getByText("Official Websites Directory · 213", { exact: true }).count() > 0, "Official website directory is clearly listed in the menu");
-  await page.locator('.portal-nav [data-open-tool="globalSoftwareCenter"]').first().evaluate(el => el.click());
-  await page.locator("#globalSoftwareCenter").waitFor({ state: "visible" });
-  await page.waitForFunction(() => document.getElementById("enterpriseTotalCount")?.textContent.trim() === "223");
-  const providerLinks = page.locator("#enterpriseAppDirectory a[href^='https://']");
-  assert.equal(await providerLinks.count(), 213, "All 213 official provider websites are rendered separately from ten WORLDHUB workspaces");
-  assert.equal(await providerLinks.evaluateAll(nodes => nodes.every(node => node.rel.includes("noopener") && node.rel.includes("noreferrer"))), true, "External provider links use safe rel attributes");
   await page.evaluate(() => {
     let host = document.getElementById("worldwideToolsMenuCategories");
     if (!host) {
@@ -79,6 +58,27 @@ try {
   await page.locator("#whGlobalSearch").fill("中文");
   assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search must preserve and match Chinese script");
 
+  assert.equal(await page.locator("#whHomeShortcuts").count(), 0, "Home quick-access cards must be removed");
+  assert.equal(await page.locator("#worldhubOverview").isVisible(), false, "Dashboard overview must not appear on home");
+  assert.equal(await page.locator("#globalLaunchCenter").isVisible(), false, "Global launch directory must not appear on home");
+  assert.equal(await page.locator("#homeToolGrid").isVisible(), false, "Tool tiles must not appear on home");
+
+  assert.equal(await page.locator(".hero").isVisible(), false, "Home should not show scattered landing sections");
+  assert.deepEqual(failures, [], "Search interactions should not throw browser errors");
+  const navToolKeys = await page.locator(".portal-nav [data-open-tool]").evaluateAll(nodes => nodes.map(node => node.dataset.openTool));
+  assert.equal(await page.locator('.portal-nav details.menu-group').filter({ hasText: "Business & Productivity" }).count(), 0, "Business & Productivity menu is removed from the homepage navigation");
+  assert.equal(await page.locator('.portal-nav details.menu-group').filter({ hasText: "Community & Workspace" }).count(), 0, "Community & Workspace menu is removed from the homepage navigation");
+  for (const key of navToolKeys) assert.ok(routes.some(route => route.key === key), `Navigation item ${key} has no workspace route`);
+  const menuRouteKeys = new Set(navToolKeys);
+  const releaseOne = page.locator('.portal-nav details.menu-group').filter({ hasText: "New & Updated · Release 01" });
+  assert.equal(await releaseOne.locator('.menu-panel [data-open-tool]').count(), 10, "Release 01 contains exactly ten menu workspaces");
+  assert.ok(await page.getByText("Official Websites Directory · 213", { exact: true }).count() > 0, "Official website directory is clearly listed in the menu");
+  await page.locator('.portal-nav [data-open-tool="globalSoftwareCenter"]').first().evaluate(el => el.click());
+  await page.locator("#globalSoftwareCenter").waitFor({ state: "visible" });
+  await page.waitForFunction(() => document.getElementById("enterpriseTotalCount")?.textContent.trim() === "223");
+  const providerLinks = page.locator("#enterpriseAppDirectory a[href^='https://']");
+  assert.equal(await providerLinks.count(), 213, "All 213 official provider websites are rendered separately from ten WORLDHUB workspaces");
+  assert.equal(await providerLinks.evaluateAll(nodes => nodes.every(node => node.rel.includes("noopener") && node.rel.includes("noreferrer"))), true, "External provider links use safe rel attributes");
   for (const route of routes) {
     await page.goto(base + "/?routecheck=" + encodeURIComponent(route.key) + "#tool=" + encodeURIComponent(route.key), { waitUntil: "domcontentloaded" });
     try {
