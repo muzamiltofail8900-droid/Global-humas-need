@@ -2249,5 +2249,37 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
  document.querySelectorAll(".portal-nav .menu-group>summary").forEach(summary=>summary.addEventListener("click",()=>setTimeout(()=>{index=collect()},0)));
 })();
 </script>
+
+<script id="worldhub-reliability-guard">
+(()=> {
+ if(window.__WH_RELIABILITY_GUARD__)return;window.__WH_RELIABILITY_GUARD__=true;
+ const KEY="wh_reliability_events_v1",MAX=40;
+ let events=[];try{events=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(events))events=[]}catch{events=[]}
+ const clean=(v)=>String(v??"").replace(/https?:\/\/\S+/g,"[external-url]").slice(0,240);
+ const save=(type,message)=>{const row={at:new Date().toISOString(),type:clean(type),message:clean(message)};events.push(row);events=events.slice(-MAX);try{localStorage.setItem(KEY,JSON.stringify(events))}catch{};render()};
+ const style=document.createElement("style");style.textContent="#whReliabilityPanel{position:fixed;z-index:2147483000;right:14px;bottom:76px;width:min(370px,calc(100vw - 28px));max-height:70vh;overflow:auto;background:#fff;color:#173247;border:1px solid #d7e2ea;border-radius:16px;box-shadow:0 16px 48px #102b3b30;padding:16px;font:14px/1.45 system-ui}#whReliabilityPanel[hidden]{display:none}#whReliabilityPanel button,#whReliabilityToggle{border:0;border-radius:9px;padding:9px 12px;font-weight:700;cursor:pointer}#whReliabilityToggle{position:fixed;z-index:2147482999;right:14px;bottom:14px;background:#087e8b;color:white;box-shadow:0 6px 20px #102b3b30}#whReliabilityPanel .wh-rel-row{padding:8px 0;border-bottom:1px solid #edf1f4}#whReliabilityPanel .wh-rel-muted{color:#617487;font-size:12px}#whReliabilityPanel .wh-rel-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}#whReliabilityPanel .wh-rel-actions button{background:#eaf2f5;color:#173247}#whReliabilityPanel .wh-rel-actions .primary{background:#087e8b;color:#fff}";document.head.appendChild(style);
+ const toggle=document.createElement("button");toggle.id="whReliabilityToggle";toggle.type="button";toggle.textContent="System Health";
+ const panel=document.createElement("section");panel.id="whReliabilityPanel";panel.hidden=true;panel.setAttribute("aria-label","WORLDHUB reliability and diagnostics");
+ panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:16px">WORLDHUB System Health</strong><button id="whRelClose" aria-label="Close">✕</button></div><p id="whRelStatus" class="wh-rel-row"></p><div id="whRelChecks"></div><div class="wh-rel-actions"><button class="primary" id="whRelCheck">Run checks</button><button id="whRelRetry">Reload WORLDHUB</button><button id="whRelCopy">Copy diagnostics</button><button id="whRelClear">Clear log</button></div><p class="wh-rel-muted">Automatic recovery retries temporary same-origin network failures and uses cached app files when offline. Third-party provider security rules are respected; blocked embeds are handed off to the provider website rather than bypassed.</p>';
+ document.body.append(toggle,panel);
+ const status=panel.querySelector("#whRelStatus"),checks=panel.querySelector("#whRelChecks");
+ function render(){if(!status||!checks)return;status.textContent=(navigator.onLine?"Online":"Offline")+" · "+events.length+" recent diagnostic events";checks.innerHTML=events.slice(-6).reverse().map(e=>'<div class="wh-rel-row"><strong>'+e.type.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</strong><div>'+e.message.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</div><div class="wh-rel-muted">'+e.at+'</div></div>').join("")||'<div class="wh-rel-row">No errors recorded.</div>'}
+ function runChecks(){const rows=[["Internet connection",navigator.onLine?"Connected":"Offline"],["Secure context",location.protocol==="https:"?"HTTPS active":"Not using HTTPS"],["Service worker","serviceWorker" in navigator?"Supported":"Not supported"],["Local storage",(()=>{try{localStorage.setItem("__wh_test","1");localStorage.removeItem("__wh_test");return "Available"}catch{return "Unavailable"}})()],["Browser"," "+navigator.userAgent.slice(0,100)]];save("health-check",rows.map(x=>x.join(": ")).join(" | "));render()}
+ toggle.addEventListener("click",()=>{panel.hidden=!panel.hidden;render()});panel.querySelector("#whRelClose").addEventListener("click",()=>panel.hidden=true);
+ panel.querySelector("#whRelCheck").addEventListener("click",runChecks);
+ panel.querySelector("#whRelRetry").addEventListener("click",()=>location.reload());
+ panel.querySelector("#whRelCopy").addEventListener("click",()=>{const data=JSON.stringify({url:location.origin,online:navigator.onLine,events},null,2);if(navigator.clipboard?.writeText)navigator.clipboard.writeText(data).then(()=>save("diagnostics","Copied to clipboard")).catch(()=>save("diagnostics","Clipboard unavailable"));else save("diagnostics","Clipboard API unavailable")});
+ panel.querySelector("#whRelClear").addEventListener("click",()=>{events=[];try{localStorage.removeItem(KEY)}catch{}render()});
+ window.addEventListener("error",e=>{const target=e.target;if(target&&target!==window){save("resource-error",(target.tagName||"resource")+" failed to load");return}save("javascript-error",e.message||"Unknown script error")},true);
+ window.addEventListener("unhandledrejection",e=>save("promise-rejection",e.reason?.message||e.reason||"Unhandled promise rejection"));
+ window.addEventListener("offline",()=>save("network","Browser went offline"));
+ window.addEventListener("online",()=>save("network","Connection restored"));
+ document.addEventListener("worldhub:open-platform",e=>{try{const u=new URL(e.detail?.url,location.href);if(!/^https?:$/.test(u.protocol))throw Error("Only HTTP and HTTPS provider links are allowed");save("provider-navigation","Opening "+u.hostname+" in the current tab")}catch(err){save("blocked-navigation",err.message)}});
+ document.addEventListener("securitypolicyviolation",e=>save("security-policy",e.violatedDirective+" · "+e.disposition+" · "+e.blockedURI));
+ if("serviceWorker" in navigator){navigator.serviceWorker.addEventListener("message",e=>{if(e.data?.type==="WH_RECOVERY")save("network-recovery",e.data.message)})}
+ runChecks();
+})();
+</script>
+
 </body>
 </html>
