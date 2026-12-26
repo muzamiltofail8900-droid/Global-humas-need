@@ -1674,10 +1674,10 @@ async function openPrivateChat(id,username){
  currentChatUser={id,username};
  $("chatHeading").textContent="Chat with @"+username;
  if(privateMessagePollTimer)clearInterval(privateMessagePollTimer);
- await loadPrivateSecure Community Messaging();
- privateMessagePollTimer=setInterval(()=>{if(!document.hidden&&currentUser&&currentChatUser)loadPrivateSecure Community Messaging()},8000);
+ await loadPrivateMessages();
+ privateMessagePollTimer=setInterval(()=>{if(!document.hidden&&currentUser&&currentChatUser)loadPrivateMessages()},8000);
 }
-async function loadPrivateSecure Community Messaging(){
+async function loadPrivateMessages(){
  if(!currentUser||!currentChatUser)return;
  const other=currentChatUser.id,me=currentUser.id;
  const {data,error}=await cloudClient.from("messages").select("id,sender_id,recipient_id,body,created_at,read_at").or("and(sender_id.eq."+me+",recipient_id.eq."+other+"),and(sender_id.eq."+other+",recipient_id.eq."+me+")").order("created_at",{ascending:true}).limit(100);
@@ -1692,7 +1692,7 @@ async function sendPrivateMessage(){
  if(!body||body.length>2000){$("messageStatus").textContent="Enter a message of 1–2000 characters.";return}
  const {error}=await cloudClient.from("messages").insert({sender_id:currentUser.id,recipient_id:currentChatUser.id,body});
  if(error){$("messageStatus").textContent="Message could not send: "+error.message;return}
- $("messageBody").value="";$("messageStatus").textContent="Message sent.";await loadPrivateSecure Community Messaging();
+ $("messageBody").value="";$("messageStatus").textContent="Message sent.";await loadPrivateMessages();
 }
 $("saveUsername").addEventListener("click",saveMyUsername);
 $("userSearch").addEventListener("input",searchMessageUsers);
