@@ -3048,9 +3048,6 @@ body.tool-mode main>section.tool-active .panel,body.tool-mode main>section.tool-
  apply();
 })();
 </script>
-
-</body>
-</html>
 <!-- WORLDHUB mobile viewport lock v3 -->
 <style id="worldhub-mobile-viewport-lock-v3">
 html,body{max-width:100%!important;overflow-x:hidden!important}
@@ -3065,6 +3062,5 @@ body.tool-mode>main>section.tool-active iframe{display:block!important;width:100
 <script id="worldhub-mobile-viewport-lock-v3-js">
 (()=>{const apply=()=>{if(!document.body.classList.contains("tool-mode"))return;const main=document.querySelector("body.tool-mode>main");const active=main&&main.querySelector(":scope>section.tool-active");if(!main||!active)return;[[main,{position:"fixed",left:"0px",right:"0px",top:"0px",width:"100vw",maxWidth:"100vw",margin:"0px",transform:"none"}],[active,{position:"relative",left:"0px",right:"auto",width:"100%",maxWidth:"100%",marginLeft:"0px",marginRight:"0px",transform:"none"}]].forEach(([el,styles])=>Object.entries(styles).forEach(([k,v])=>el.style.setProperty(k,v,"important")));main.scrollLeft=0;active.scrollLeft=0;document.documentElement.scrollLeft=0;document.body.scrollLeft=0;};const schedule=()=>{requestAnimationFrame(()=>requestAnimationFrame(apply));setTimeout(apply,100)};document.addEventListener("click",e=>{if(e.target.closest("[data-open-tool]"))schedule()});new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:["class"]});window.addEventListener("resize",schedule,{passive:true});window.addEventListener("orientationchange",schedule,{passive:true});if(window.visualViewport)window.visualViewport.addEventListener("resize",schedule,{passive:true});window.addEventListener("hashchange",schedule);schedule()})();
 </script>
-
 </body>
 </html>
