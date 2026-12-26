@@ -49,7 +49,10 @@ self.addEventListener("fetch", event => {
           }
           return response;
         })
-        .catch(async () => {\n          const cached = (await caches.match(request)) || (await caches.match("./index.html"));\n          return cached || Response.error();\n        })
+        .catch(async () => {
+          const cached = (await caches.match(request)) || (await caches.match("./index.html"));
+          return cached || Response.error();
+        })
     );
     return;
   }
