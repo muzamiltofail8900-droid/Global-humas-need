@@ -105,6 +105,36 @@ jobs:
                   raise SystemExit(f"Unsafe direct-publish policy found in {path}")
           print(f"PASS: checked {len(migrations)} migration file(s); no direct-publish bypass")
           PY
+
+      - name: Validate every workspace route and visibility rule
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r"const routes=\\{([\\s\\S]*?)\\n \\};", html)
+          if not match:
+              raise SystemExit("Workspace route registry not found")
+          keys = set(re.findall(r"^\\s*([A-Za-z0-9_]+):\\{", match.group(1), re.M))
+          ids = set(re.findall(r'\\bid="([^"]+)"', html))
+          routes = re.findall(r'section:"([^"]+)"(?:,child:"([^"]+)")?', match.group(1))
+          missing = sorted({name for section, child in routes for name in (section, child) if name and name not in ids})
+          if missing:
+              raise SystemExit("Workspace routes point to missing HTML IDs: " + ", ".join(missing))
+          links = set(re.findall(r'data-open-tool="([^"]+)"', html))
+          unknown = sorted(key for key in links if key not in keys and "'" not in key)
+          if unknown:
+              raise SystemExit("Navigation buttons point to unknown workspace keys: " + ", ".join(unknown))
+          required = [
+              'body.tool-mode main>#homeDashboard{display:block!important',
+              'body.tool-mode #homeDashboard>section.tool-active{display:block!important',
+              'main.querySelector("#homeDashboard > section.tool-active")'
+          ]
+          for rule in required:
+              if rule not in html:
+                  raise SystemExit("Workspace visibility/deep-link recovery rule missing: " + rule)
+          print(f"PASS: {len(keys)} workspace routes, {len(links)} navigation references, all target IDs and visibility recovery rules")
+          PY
       - name: Check JavaScript syntax
         run: |
           python - <<'PY'
