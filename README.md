@@ -8,6 +8,13 @@ WORLDHUB is an early-stage web/PWA platform for exploring business, learning, ca
 - Supabase-hosted fallback: https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/
 - Latest GitHub Pages deployment status is tracked in the repository Actions page; see the latest successful deployment run for the current commit.
 
+## Global Platform Directory
+
+- The dashboard includes a searchable catalogue of 100+ international platforms across AI, cloud, software, commerce, payments, education, research, social media, communications, travel, careers and productivity.
+- Each directory entry links to the provider's public website and developer documentation where publicly available; entries can be filtered by category and saved to a browser-local watchlist.
+- The directory is a discovery and integration-planning feature. A listing does not mean WORLDHUB has a live account connection, partnership, API entitlement or permission to reproduce a provider's proprietary product/source code.
+- Production connectors must be implemented one provider at a time using official APIs/OAuth, user consent, secure server-side secrets, provider terms/rate limits and end-to-end tests. No third-party credentials are collected by the directory.
+
 ## Open and install
 
 - Help and support: `support.html` provides troubleshooting, prototype limitations and a public issue-tracker route. It is not a staffed private support channel.
