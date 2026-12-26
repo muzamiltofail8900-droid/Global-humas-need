@@ -2045,18 +2045,20 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
 (()=> {
  const shell=document.getElementById("worldhub-internal-platform-viewer"),frame=document.getElementById("whViewerFrame"),address=document.getElementById("whViewerAddress");
  if(!shell||!frame||shell.dataset.ready==="1")return;shell.dataset.ready="1";
- let current="",history=[];const status=document.getElementById("whViewerStatus");
- frame.addEventListener("load",()=>{if(current&&status)status.textContent="Page loaded";});
+ let current="",history=[],loadTimer=0;const status=document.getElementById("whViewerStatus");
+ frame.addEventListener("load",()=>{clearTimeout(loadTimer);if(current&&status)status.textContent="Viewer response received · if blank, open in this tab";});
  const safeUrl=value=>{try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u:null}catch{return null}};
  function show(value,push=true){
   const u=safeUrl(value);if(!u)return;
   if(u.origin===location.origin){location.href=u.href;return}
   if(push&&current)history.push(current);
   current=u.href;address.textContent=u.hostname+u.pathname;
-  if(status)status.textContent="Loading…";frame.src=current;shell.classList.add("is-open");document.body.style.overflow="hidden";
+  if(status)status.textContent="Loading…";clearTimeout(loadTimer);frame.src=current;
+  loadTimer=setTimeout(()=>{if(status&&shell.classList.contains("is-open"))status.textContent="Still loading? Use Open in this tab";},8000);
+  shell.classList.add("is-open");document.body.style.overflow="hidden";
   document.getElementById("whViewerBack").disabled=!history.length;
  }
- function close(){shell.classList.remove("is-open");frame.src="about:blank";document.body.style.overflow="";current="";history=[];if(status)status.textContent="Ready"}
+ function close(){clearTimeout(loadTimer);shell.classList.remove("is-open");frame.src="about:blank";document.body.style.overflow="";current="";history=[];if(status)status.textContent="Ready"}
  document.addEventListener("click",event=>{
   const link=event.target.closest&&event.target.closest("a[href]");if(!link)return;
   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
@@ -2066,7 +2068,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
  },true);
  document.addEventListener("worldhub:open-platform",event=>{if(event.detail&&event.detail.url)show(event.detail.url)});
  document.getElementById("whViewerClose").addEventListener("click",close);
- document.getElementById("whViewerReload").addEventListener("click",()=>{if(current){if(status)status.textContent="Reloading…";frame.src=current}});
+ document.getElementById("whViewerReload").addEventListener("click",()=>{if(current){if(status)status.textContent="Reloading…";clearTimeout(loadTimer);frame.src=current;loadTimer=setTimeout(()=>{if(status&&shell.classList.contains("is-open"))status.textContent="Still loading? Use Open in this tab";},8000)}});
  document.getElementById("whViewerBack").addEventListener("click",()=>{const previous=history.pop();if(previous)show(previous,false)});
  document.getElementById("whViewerExternal").addEventListener("click",()=>{if(current)location.assign(current)});
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&shell.classList.contains("is-open"))close()});
