@@ -319,6 +319,28 @@ body.tool-mode main>section.tool-active{display:block!important}
 @media(max-width:900px){.worldhub-topbar{position:sticky;top:0}.worldhub-main-nav{gap:4px}.wh-launcher-heading{align-items:flex-start}}
 @media(max-width:620px){#whHomeLauncher{min-height:calc(100vh - 145px);padding:30px 5px}.wh-launcher-heading{display:block}.wh-live-pill{margin-top:16px}.wh-global-search{gap:8px;padding-left:12px}.wh-global-search input{font-size:14px}.wh-global-search kbd{display:none}.wh-search-results{grid-template-columns:1fr}.wh-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wh-shortcut-grid button{padding:12px 10px;grid-template-columns:32px 1fr;column-gap:8px}.wh-shortcut-grid button>span{width:32px;height:32px}}
 </style>
+<style id="worldhub-home-cleanup-final">
+/* Home is a clean search screen: never leak dashboard cards or directory previews. */
+body.dashboard-mode main>#worldhubBuildNotice,
+body.dashboard-mode main>.hero,
+body.dashboard-mode main>.portal-welcome,
+body.dashboard-mode main>.section,
+body.dashboard-mode main>section:not(#homeDashboard){display:none!important}
+body.dashboard-mode main>#homeDashboard{display:block!important;visibility:visible!important}
+body.dashboard-mode main>#homeDashboard>*:not(#whHomeLauncher){display:none!important;visibility:hidden!important}
+body.dashboard-mode #whHomeLauncher{display:block!important;visibility:visible!important;min-height:calc(100vh - 110px);padding:clamp(34px,7vh,88px) 16px;background:radial-gradient(ellipse at 18% 12%,#dff6f0 0,transparent 38%),radial-gradient(ellipse at 84% 8%,#e7edff 0,transparent 35%),linear-gradient(180deg,#f9fbff,#f2f6fb)}
+#whHomeLauncher .wh-launcher-wrap{max-width:900px}
+#whHomeLauncher .wh-launcher-heading{justify-content:center;text-align:center;margin:0 auto 30px}
+#whHomeLauncher .wh-launcher-heading>div{width:100%}
+#whHomeLauncher .wh-launcher-heading h1{font-size:clamp(34px,5vw,54px);font-weight:850;letter-spacing:-.06em}
+#whHomeLauncher .wh-launcher-heading p{font-size:15px}
+#whHomeLauncher .wh-live-pill{display:none!important}
+#whHomeLauncher .wh-home-shortcuts{display:none!important}
+#whHomeLauncher #whSearchMeta{min-height:20px;text-align:center}
+#whHomeLauncher .wh-global-search{max-width:850px;margin:0 auto;border-radius:18px;padding:10px 16px;box-shadow:0 18px 48px #142d4818}
+#whHomeLauncher .wh-search-results{max-width:850px;margin:18px auto;max-height:58vh;overflow:auto}
+body.tool-mode main>#homeDashboard{display:none!important}
+</style>
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
@@ -362,14 +384,7 @@ body.tool-mode main>section.tool-active{display:block!important}
   <div class="wh-global-search"><span aria-hidden="true">⌕</span><input id="whGlobalSearch" type="search" autocomplete="off" placeholder="Search tools, services, business, AI, countries…" aria-label="Search all WORLDHUB tools"><kbd> / </kbd><button type="button" id="whClearSearch" aria-label="Clear search">×</button></div>
   <div id="whSearchMeta" class="wh-search-meta">Browse tools from the top menu, or start typing to search the whole website.</div>
   <div id="whSearchResults" class="wh-search-results" aria-live="polite" hidden></div>
-  <div id="whHomeShortcuts" class="wh-home-shortcuts"><div class="wh-shortcut-title">QUICK ACCESS</div><div class="wh-shortcut-grid">
-   <button type="button" data-open-tool="globalSoftwareCenter"><span>🌍</span><b>Worldwide platforms</b><small>Browse global services</small></button>
-   <button type="button" data-open-tool="aiAssistant"><span>✦</span><b>AI assistant</b><small>Open AI workspace</small></button>
-   <button type="button" data-open-tool="workHub"><span>▣</span><b>WorkHub</b><small>Projects and productivity</small></button>
-   <button type="button" data-open-tool="operations"><span>▤</span><b>Business operations</b><small>Business workspace</small></button>
-   <button type="button" data-open-tool="competitorIntel"><span>◫</span><b>Competitor insights</b><small>Platform directory</small></button>
-   <button type="button" data-open-tool="account"><span>⚙</span><b>Settings &amp; device</b><small>Account preferences</small></button>
-  </div></div>
+iv></div>
  </div>
 </section>
 
