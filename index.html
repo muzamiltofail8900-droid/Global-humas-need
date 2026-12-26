@@ -575,6 +575,26 @@ body.tool-mode main>#homeDashboard{display:none!important}
   </div>
   <div class="notice" style="margin-top:14px"><strong>Important setup status:</strong> This panel records the selected business model only. It does not activate payments, ads, affiliate tracking or customer subscriptions. Before accepting customers worldwide, WORLDHUB still needs secure server-side billing, tax and privacy compliance for target countries, account access controls, refund/support policies and security testing. Never place payment secrets or API keys in public website code.</div>
  </section>
+
+ <section class="panel" id="whLaunchRadar" style="margin:18px 0 28px;padding:20px">
+  <div class="head"><div><div class="eyebrow">WORLDHUB · Growth & partner ecosystem</div><h2>Launch Radar & Partner Hub</h2><p>Discover new services, submit partner opportunities and prepare monetizable WORLDHUB listings.</p></div><span class="chip">Opportunity workspace</span></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+   <article class="tile"><div class="emoji">🚀</div><h3>New launch submissions</h3><p>Collect startup and software launch details for review before adding them to the global directory.</p></article>
+   <article class="tile"><div class="emoji">🤝</div><h3>Partner & affiliate leads</h3><p>Track official partner-program URLs, approval status, commission terms and disclosure requirements.</p></article>
+   <article class="tile"><div class="emoji">💼</div><h3>Sell WORLDHUB services</h3><p>Prepare paid listings, featured placement, business workspaces and service packages.</p></article>
+   <article class="tile"><div class="emoji">🔄</div><h3>Update queue</h3><p>Review submitted changes and verify official sources before publishing updates.</p></article>
+  </div>
+  <form id="whOpportunityForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:16px">
+   <label style="font-size:12px;font-weight:700">Opportunity / platform name<input class="field" name="name" required maxlength="100" placeholder="Platform or product name" style="display:block;width:100%;margin-top:5px"></label>
+   <label style="font-size:12px;font-weight:700">Official website or programme URL<input class="field" name="url" type="url" required placeholder="https://…" style="display:block;width:100%;margin-top:5px"></label>
+   <label style="font-size:12px;font-weight:700">Type<select class="field" name="type" style="display:block;width:100%;margin-top:5px"><option>Software launch</option><option>Affiliate programme</option><option>Technology partner</option><option>Business service</option><option>WORLDHUB paid listing</option></select></label>
+   <label style="font-size:12px;font-weight:700">Notes<textarea class="field" name="notes" maxlength="500" placeholder="Launch date, partner terms, source details…" style="display:block;width:100%;margin-top:5px"></textarea></label>
+   <button class="btn primary" type="submit" style="align-self:end">Save opportunity draft</button>
+  </form>
+  <div id="whOpportunityStatus" role="status" style="margin-top:10px;color:#087e8b;font-size:13px"></div>
+  <div style="margin-top:14px"><strong>Saved drafts</strong><div id="whOpportunityList" style="margin-top:8px;color:#64748b;font-size:13px">No opportunity drafts saved in this browser yet.</div></div>
+  <p class="notice" style="margin-top:14px">Automation boundary: WORLDHUB can publish only content submitted by its owner or supplied through authorized APIs, feeds, webhooks or partner agreements. It will not copy other people's sites, code, products or uploads without permission. Live global discovery, shared publishing, partner commissions and customer payments require connected data sources, verified accounts and payment-provider approval.</p>
+ </section>
  <div class="head"><div><div class="eyebrow">WORLDHUB · Main dashboard</div><h2>Browse all services</h2><p>Select a module to open its dedicated workspace.</p></div></div>
  <div class="grid" id="homeToolGrid">
   <button class="tile dashboard-tool" type="button" data-open-tool="quickTools"><span class="emoji">🧮</span><h3>Quick Calculator</h3><p>Percentage and everyday calculations.</p></button>
@@ -2278,6 +2298,19 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
  document.addEventListener("securitypolicyviolation",e=>save("security-policy",e.violatedDirective+" · "+e.disposition+" · "+e.blockedURI));
  if("serviceWorker" in navigator){navigator.serviceWorker.addEventListener("message",e=>{if(e.data?.type==="WH_RECOVERY")save("network-recovery",e.data.message)})}
  runChecks();
+})();
+</script>
+
+
+<script id="wh-launch-radar-js">
+(()=>{const form=document.getElementById("whOpportunityForm");if(!form||form.dataset.ready)return;form.dataset.ready="1";
+const KEY="wh_launch_opportunities_v1",status=document.getElementById("whOpportunityStatus"),list=document.getElementById("whOpportunityList");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[]}catch{return []}}
+function render(){const rows=read();list.innerHTML=rows.length?rows.map((r,i)=>'<div style="padding:10px 0;border-bottom:1px solid #e6edf2"><strong>'+esc(r.name)+'</strong> · '+esc(r.type)+'<div><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.url)+'</a></div><small>'+esc(r.createdAt)+' · Draft — not publicly published</small><button type="button" data-remove="'+i+'" style="margin-left:10px">Delete</button></div>').join(""):"No opportunity drafts saved in this browser yet."}
+form.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(form),url=String(d.get("url")||"");try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw Error()}catch{status.textContent="Enter a valid official HTTP or HTTPS URL.";return}
+const rows=read();rows.unshift({name:String(d.get("name")||"").trim(),url,type:String(d.get("type")||""),notes:String(d.get("notes")||"").trim(),createdAt:new Date().toISOString()});try{localStorage.setItem(KEY,JSON.stringify(rows.slice(0,100)));status.textContent="Opportunity saved as a private draft on this device. It has not been published.";form.reset();render()}catch{status.textContent="Browser storage is unavailable; draft could not be saved."}});
+list.addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b)return;const rows=read();rows.splice(Number(b.dataset.remove),1);localStorage.setItem(KEY,JSON.stringify(rows));render()});render();
 })();
 </script>
 
