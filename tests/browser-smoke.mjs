@@ -17,6 +17,11 @@ assert.match(html, /data-request-quote=/, "Buyers can request a quote from a mar
 assert.match(html, /id="sellerEnquiryRows"/, "Sellers have a private enquiry inbox");
 assert.match(html, /commerce_enquiries/, "Marketplace quote requests use the secured enquiry API");
 assert.match(html, /status:"pending_review"/, "Seller submissions enter moderator review rather than going public immediately");
+assert.match(html, /id="forgotPasswordBtn"/, "Account users can request a password reset email");
+assert.match(html, /id="passwordRecoveryPanel"/, "A dedicated new-password recovery panel is present");
+assert.match(html, /resetPasswordForEmail\(/, "Password recovery uses the Supabase reset-email API");
+assert.match(html, /event==="PASSWORD_RECOVERY"/, "The app handles the verified password-recovery callback");
+assert.match(html, /auth\.updateUser\(\{password\}\)/, "The recovery flow updates the password through Supabase Auth");
 assert.match(html, /u\.protocol!=="https:"/, "Seller website links must use HTTPS");
 
 
