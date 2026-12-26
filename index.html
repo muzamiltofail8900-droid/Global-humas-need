@@ -2244,13 +2244,15 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
  function openItem(item){if(!item)return;input.value="";results.hidden=true;if(shortcuts)shortcuts.hidden=false;meta.textContent="Browse tools from the top menu, or start typing to search the whole website.";if(item.element){item.element.click();return}const target=[...document.querySelectorAll('[data-open-tool]')].find(el=>el.dataset.openTool===item.key&&(item.title===" "||normal(el.innerText).includes(normal(item.title).slice(0,18))))||document.querySelector('[data-open-tool="'+item.key+'"]');if(target)target.click()}
  function render(){
   index=collect();const q=normal(input.value);results.replaceChildren();
-  if(!q){results.hidden=true;shortcuts.hidden=false;meta.textContent="Browse tools from the top menu, or start typing to search the whole website.";return}
+  if(!q){results.hidden=true;if(shortcuts)shortcuts.hidden=false;meta.textContent="Browse tools from the top menu, or start typing to search the whole website.";return}
   const terms=q.split(" ");const matches=index.map(item=>({...item,score:terms.reduce((n,t)=>n+(item.hay.includes(t)?(item.hay.startsWith(t)?4:2):0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title)).slice(0,30);
   if(shortcuts)shortcuts.hidden=true;results.hidden=false;meta.textContent=matches.length?matches.length+" matching tools and sections":"No matching WORLDHUB tools found. Try another keyword.";
   if(!matches.length){const empty=document.createElement("div");empty.className="wh-search-meta";empty.textContent="Try: AI, business, ERP, Excel, shopping, countries, data, platforms.";results.append(empty);return}
   matches.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="wh-search-result";const ico=document.createElement("span");ico.className="wh-result-icon";ico.textContent=item.icon;const copy=document.createElement("span");copy.className="wh-result-copy";const title=document.createElement("b");title.textContent=item.title;const sub=document.createElement("small");sub.textContent=item.category+" · "+item.key;copy.append(title,sub);const arrow=document.createElement("em");arrow.textContent="›";b.append(ico,copy,arrow);b.addEventListener("click",()=>openItem(item));results.append(b)});
  }
  input.addEventListener("input",render);clear.addEventListener("click",()=>{input.value="";render();input.focus()});
+ // Keep the index current when lazy-loaded directories and menu categories render.
+ let refreshQueued=false;new MutationObserver(()=>{if(refreshQueued)return;refreshQueued=true;queueMicrotask(()=>{refreshQueued=false;index=collect();if(input.value.trim())render()})}).observe(document.querySelector("main")||document.body,{childList:true,subtree:true});
  document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement?.tagName||"")){e.preventDefault();input.focus()}if(e.key==="Escape"&&document.activeElement===input){input.value="";render();input.blur()}});
  document.querySelectorAll(".portal-nav .menu-group>summary").forEach(summary=>summary.addEventListener("click",()=>setTimeout(()=>{index=collect()},0)));
 })();
