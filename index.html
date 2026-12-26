@@ -2995,5 +2995,33 @@ body.tool-mode main>section.tool-active .panel,body.tool-mode main>section.tool-
 (()=>{const apply=()=>{if(!document.body.classList.contains("tool-mode"))return;const main=document.querySelector("main");const panel=main&&main.querySelector(":scope > section.tool-active");if(!main||!panel)return;document.documentElement.scrollLeft=0;document.body.scrollLeft=0;main.scrollLeft=0;panel.scrollLeft=0;window.scrollTo({top:0,left:0,behavior:"instant"});};document.addEventListener("click",e=>{if(e.target.closest("[data-open-tool]")){requestAnimationFrame(()=>requestAnimationFrame(apply));setTimeout(apply,120)}if(e.target.closest("[data-dashboard-back]"))setTimeout(()=>window.scrollTo({top:0,left:0,behavior:"instant"}),50)});new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:["class"]});window.addEventListener("resize",apply,{passive:true});window.addEventListener("hashchange",()=>setTimeout(apply,50));setTimeout(apply,100)})();
 </script>
 
+
+<!-- WORLDHUB final centered workspace override 2026-12-26 -->
+<style id="worldhub-centered-workspace-final">
+/* One-column app stage: keep every opened tool in the center of the phone viewport. */
+body.tool-mode{overflow-x:hidden!important}
+body.tool-mode .wrap{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow-x:hidden!important;box-sizing:border-box!important}
+body.tool-mode #worldhubSiteHeader{display:none!important}
+body.tool-mode main{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center!important;align-items:start!important;gap:0!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0 12px!important;box-sizing:border-box!important;overflow-x:hidden!important}
+body.tool-mode main>section.tool-active{display:block!important;grid-column:1!important;justify-self:center!important;align-self:start!important;position:relative!important;inset:unset!important;float:none!important;transform:none!important;width:100%!important;max-width:1440px!important;min-width:0!important;margin:0 auto!important;padding:12px 0 28px!important;box-sizing:border-box!important;overflow-x:hidden!important}
+body.tool-mode main>section.tool-active>*{float:none!important;transform:none!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+body.tool-mode main>section.tool-active .workspace-back{position:relative!important;inset:unset!important;display:flex!important;width:100%!important;max-width:100%!important;margin:0 auto 14px!important;box-sizing:border-box!important}
+body.tool-mode main>section.tool-active .operations-frame-wrap{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 auto!important;overflow:hidden!important;box-sizing:border-box!important}
+body.tool-mode main>section.tool-active iframe{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 auto!important;box-sizing:border-box!important}
+@media(max-width:820px){
+ body.tool-mode main{width:100%!important;padding:0 8px!important}
+ body.tool-mode main>section.tool-active{width:100%!important;max-width:100%!important;padding:10px 0 24px!important}
+ body.tool-mode main>section.tool-active .operations-frame-wrap{height:calc(100dvh - 105px)!important;min-height:360px!important}
+ body.tool-mode main>section.tool-active iframe{height:100%!important}
+ body.tool-mode main>section.tool-active .enterprise-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:420px){
+ body.tool-mode main>section.tool-active .enterprise-app-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
+<script id="worldhub-centered-workspace-final-js">
+(()=>{const align=()=>{if(!document.body.classList.contains("tool-mode"))return;const stage=document.querySelector("body.tool-mode main");const active=stage&&stage.querySelector(":scope>section.tool-active");if(!stage||!active)return;stage.scrollLeft=0;active.scrollLeft=0;document.documentElement.scrollLeft=0;document.body.scrollLeft=0;};document.addEventListener("click",e=>{if(e.target.closest("[data-open-tool]"))requestAnimationFrame(()=>requestAnimationFrame(align));if(e.target.closest("[data-dashboard-back]"))window.scrollTo({top:0,left:0,behavior:"instant"});});window.addEventListener("resize",align,{passive:true});window.addEventListener("hashchange",()=>setTimeout(align,30));window.addEventListener("popstate",()=>setTimeout(align,30));new MutationObserver(align).observe(document.body,{attributes:true,attributeFilter:["class"]});})();
+</script>
+
 </body>
 </html>
