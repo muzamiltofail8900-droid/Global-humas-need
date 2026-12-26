@@ -21,6 +21,11 @@ try {
   assert.equal(await page.locator("body").evaluate(el => el.classList.contains("dashboard-mode")), true);
 
   assert.equal(await page.locator("#whHomeLauncher").isVisible(), true, "Home should show the focused launcher");
+  assert.equal(await page.locator("#whHomeShortcuts").count(), 0, "Home quick-access cards must be removed");
+  assert.equal(await page.locator("#worldhubOverview").isVisible(), false, "Dashboard overview must not appear on home");
+  assert.equal(await page.locator("#globalLaunchCenter").isVisible(), false, "Global launch directory must not appear on home");
+  assert.equal(await page.locator("#homeToolGrid").isVisible(), false, "Tool tiles must not appear on home");
+
   assert.equal(await page.locator(".hero").isVisible(), false, "Home should not show scattered landing sections");
   await page.locator("#whGlobalSearch").fill("competitor");
   assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should find available tools");
