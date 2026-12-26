@@ -31,6 +31,12 @@ try {
   assert.equal(await page.locator("#homeToolGrid").isVisible(), false, "Tool tiles must not appear on home");
 
   assert.equal(await page.locator(".hero").isVisible(), false, "Home should not show scattered landing sections");
+  await page.locator("#whGlobalSearch").fill("competitor");
+  assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should find available tools");
+  await page.locator("#whGlobalSearch").fill("Zoho CRM");
+  await page.waitForFunction(() => document.querySelectorAll("#whSearchResults .wh-search-result").length > 0);
+  const providerResult = page.locator("#whSearchResults .wh-search-result").first();
+  assert.ok(await providerResult.count() > 0, "Provider search result is available");
   assert.match(html, /function show\(value,push=true\)[\s\S]*?location\.assign\(u\.href\)/, "External providers must use secure top-level same-tab navigation");
   assert.match(html, /const safeUrl=value=>\{try\{const u=new URL\(value,location\.href\);return \/\^https\?:\$\/\.test\(u\.protocol\)\?u:null\}/, "Provider handoff must reject non-HTTP(S) URLs");
   assert.match(html, /document\.addEventListener\("worldhub:open-platform",event=>\{if\(event\.detail&&event\.detail\.url\)show\(event\.detail\.url\)\}\)/, "Provider launch event must use the secure handoff");
@@ -48,10 +54,6 @@ try {
   assert.ok(await page.getByText("Official Websites Directory · 213", { exact: true }).count() > 0, "Official website directory is clearly listed in the menu");
   await page.locator('.portal-nav [data-open-tool="globalSoftwareCenter"]').first().evaluate(el => el.click());
   await page.locator("#globalSoftwareCenter").waitFor({ state: "visible" });
-  await page.locator("#whGlobalSearch").fill("Zoho CRM");
-  await page.waitForFunction(() => document.querySelectorAll("#whSearchResults .wh-search-result").length > 0);
-  const providerResult = page.locator("#whSearchResults .wh-search-result").first();
-  assert.ok(await providerResult.count() > 0, "Provider search result is available");
   await page.locator("#whGlobalSearch").fill("competitor");
   assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should find available tools");
   await page.locator("#whGlobalSearch").fill("Zoho CRM");
