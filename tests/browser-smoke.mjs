@@ -35,6 +35,20 @@ try {
   assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should find available tools");
   await page.locator("#whGlobalSearch").fill("Zoho CRM");
   assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should index individual providers from the worldwide directory");
+  await page.locator("#worldhubModuleCatalog, #worldwideToolsMenuCategories").first().evaluate(() => {
+    const host = document.querySelector("#worldwideToolsMenuCategories");
+    if (!host) throw new Error("Worldwide category index is unavailable");
+    for (const value of ["اردو تعلیم", "中文学习"]) {
+      const item = document.createElement("div");
+      item.dataset.worldwideCategory = value;
+      item.textContent = value;
+      host.append(item);
+    }
+  });
+  await page.locator("#whGlobalSearch").fill("اردو");
+  assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search must preserve and match Urdu script");
+  await page.locator("#whGlobalSearch").fill("中文");
+  assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search must preserve and match Chinese script");
   const providerResult = page.locator("#whSearchResults .wh-search-result").first();
   assert.ok(await providerResult.count() > 0, "Provider search result is available");
   assert.match(html, /function show\(value,push=true\)[\s\S]*?location\.assign\(u\.href\)/, "External providers must use secure top-level same-tab navigation");
