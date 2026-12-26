@@ -1111,7 +1111,7 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
  <h2>Markets, Finance &amp; Developer Workbench</h2>
  <p>A practical workspace for financial literacy, market structure research, data inspection and software development. Open a tool, work with your own data, edit source code, and save your research locally.</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-  <div class="wh-room-pill"><strong id="whRoomToolCount">29</strong>&nbsp; WORKSPACE TOOLS</div>
+  <div class="wh-room-pill"><strong id="whRoomToolCount">30</strong>&nbsp; WORKSPACE TOOLS</div>
   <div class="wh-room-pill">LOCAL DATA WORKSPACE</div>
   <div class="wh-room-pill">PYTHON &amp; JAVASCRIPT EDITORS</div>
  </div>
@@ -1127,7 +1127,7 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
  </aside>
  <div class="wh-room-main">
   <div id="whRoomHome">
-   <div class="wh-room-label">YOUR TOOL DESK</div><h3 style="margin:6px 0;font-size:22px">Choose a workspace</h3><p class="wh-room-muted">29 tools are arranged into four practical areas. Use search or the category filters to find a tool.</p>
+   <div class="wh-room-label">YOUR TOOL DESK</div><h3 style="margin:6px 0;font-size:22px">Choose a workspace</h3><p class="wh-room-muted">30 tools are arranged into four practical areas. Use search or the category filters to find a tool.</p>
    <div class="wh-room-search"><input id="whRoomSearch" type="search" placeholder="Search tools, data, concepts or code…" aria-label="Search Trading Software Room"></div>
    <div class="wh-room-grid" id="whRoomToolGrid"></div>
    <p class="wh-room-muted" style="margin-top:14px">Your saved code and research notes remain in this browser. Download important work for your own backup.</p>
@@ -3280,6 +3280,7 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
  ["inflation-learning","Inflation & Purchasing Power","Calculate","🧾","Explore how an assumed inflation rate affects purchasing power over time.","inflation"],
  ["dataset-stats","Dataset Statistics","Data","📈","Summarize a list of numbers with count, mean, median, minimum and maximum.","stats"],
  ["ohlc-quality","OHLC Dataset Quality Checker","Data","🧪","Check an educational OHLC CSV for missing fields, invalid numbers, duplicate dates and inconsistent high/low values.","ohlc"],
+ ["series-analysis","Time-Series Change Analyzer","Data","📉","Calculate descriptive changes and variability from your own dated numeric dataset; no forecasts or trading advice.","series"],
  ["csv-inspector","CSV Data Inspector","Data","🗂️","Paste CSV data, inspect columns and preview rows in the browser.","csv"],
  ["json-workbench","JSON Formatter & Validator","Data","{ }","Format and validate JSON records and API response samples.","json"],
  ["api-response-lab","API Response Explorer","Data","🔌","Inspect a pasted JSON response and list its keys and value types.","api"],
@@ -3358,7 +3359,37 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
   $("whRoomHome").hidden=true;$("whRoomWorkspace").hidden=false;
   root.querySelectorAll("[data-room-tool]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.roomTool===id?"page":"false")));
   let body="",bind=()=>{};
-  if(id==="ohlc-quality"){
+  if(id==="series-analysis"){
+   body='<div class="wh-room-panel"><div class="wh-room-label">HISTORICAL DATA · DESCRIPTIVE STATISTICS</div><h3>'+t[1]+'</h3><p class="wh-room-muted">'+t[4]+' Paste a CSV with Date and Value columns. Values must be positive. The tool only describes the supplied observations; it does not forecast or recommend actions.</p><label style="display:grid;gap:7px;font-size:12px;font-weight:750">Dated observations CSV<textarea id="whSeriesCsv" class="wh-room-editor" style="min-height:190px" spellcheck="false" placeholder="Date,Value&#10;2026-01-01,100&#10;2026-01-02,102&#10;2026-01-03,101"></textarea></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="wh-room-btn" id="whSeriesCheck">Analyze dataset</button><button type="button" class="wh-room-btn alt" id="whSeriesExample">Load example</button></div><div class="wh-room-result" id="whSeriesResult" aria-live="polite">Paste your dated observations or load the example.</div></div>';
+   bind=()=>{
+    $("whSeriesExample").onclick=()=>{$("whSeriesCsv").value="Date,Value\\n2026-01-01,100\\n2026-01-02,102\\n2026-01-03,101\\n2026-01-04,104\\n2026-01-05,103";$("whSeriesResult").textContent="Example loaded. Select Analyze dataset."};
+    $("whSeriesCheck").onclick=()=>{
+     const out=$("whSeriesResult");
+     try{
+      const parsed=parseCsv($("whSeriesCsv").value),idx=Object.fromEntries(parsed.headers.map((h,i)=>[h.trim().toLowerCase(),i]));
+      const missing=["date","value"].filter(k=>!(k in idx));if(missing.length)throw new Error("Required columns missing: "+missing.join(", "));
+      const rows=[],seen=new Set(),issues=[];
+      parsed.objects.forEach((row,i)=>{
+       const line=i+2,raw=String(row[parsed.headers[idx.date]]??"").trim(),stamp=Date.parse(raw),v=Number(String(row[parsed.headers[idx.value]]??"").trim());
+       if(!raw||!Number.isFinite(stamp)){issues.push("Row "+line+": invalid date.");return}
+       if(!Number.isFinite(v)||v<=0){issues.push("Row "+line+": Value must be a positive number.");return}
+       const day=new Date(stamp).toISOString().slice(0,10);if(seen.has(day)){issues.push("Row "+line+": duplicate date "+day+".");return}seen.add(day);rows.push({day,stamp,value:v});
+      });
+      rows.sort((a,b)=>a.stamp-b.stamp);
+      const changes=[];for(let i=1;i<rows.length;i++)changes.push((rows[i].value/rows[i-1].value-1)*100);
+      const avg=changes.length?changes.reduce((a,b)=>a+b,0)/changes.length:0,sorted=[...changes].sort((a,b)=>a-b),mid=Math.floor(sorted.length/2),median=sorted.length?(sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2):0;
+      const sd=changes.length>1?Math.sqrt(changes.reduce((a,b)=>a+(b-avg)**2,0)/(changes.length-1)):0;
+      const fmt=x=>x.toFixed(4)+"%";
+      let report="Valid observations: "+rows.length+"\\nIntervals analyzed: "+changes.length+"\\nIssues found: "+issues.length;
+      if(changes.length)report+="\\nMean period change: "+fmt(avg)+"\\nMedian period change: "+fmt(median)+"\\nSample standard deviation: "+fmt(sd)+"\\nLargest increase: "+fmt(Math.max(...changes))+"\\nLargest decrease: "+fmt(Math.min(...changes));
+      if(issues.length)report+="\\n\\nData issues:\\n"+issues.slice(0,12).join("\\n")+(issues.length>12?"\\n…and "+(issues.length-12)+" more.":"");
+      else report+="\\n\\nNo date/value validation issues found.";
+      out.textContent=report;
+     }catch(error){out.textContent="Could not analyze dataset: "+error.message}
+    };
+   };
+  }
+  else if(id==="ohlc-quality"){
    body='<div class="wh-room-panel"><div class="wh-room-label">MARKET DATA QUALITY · LOCAL CSV</div><h3>'+t[1]+'</h3><p class="wh-room-muted">'+t[4]+' Paste a CSV with Date, Open, High, Low and Close columns; Volume is optional. No prices are fetched and no trading conclusions are produced.</p><label style="display:grid;gap:7px;font-size:12px;font-weight:750">OHLC CSV data<textarea id="whOhlcCsv" class="wh-room-editor" style="min-height:190px" spellcheck="false" placeholder="Date,Open,High,Low,Close,Volume&#10;2026-01-01,100,108,98,105,1200"></textarea></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="wh-room-btn" id="whOhlcCheck">Check data quality</button><button type="button" class="wh-room-btn alt" id="whOhlcExample">Load example</button></div><div class="wh-room-result" id="whOhlcResult" aria-live="polite">Paste a dataset or load the example to begin.</div></div>';
    bind=()=>{
     $("whOhlcExample").onclick=()=>{$("whOhlcCsv").value="Date,Open,High,Low,Close,Volume\n2026-01-01,100,108,98,105,1200\n2026-01-02,105,110,103,107,1350\n2026-01-03,107,109,101,103,980";$("whOhlcResult").textContent="Example loaded. Select Check data quality."};
