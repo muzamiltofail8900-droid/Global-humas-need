@@ -462,6 +462,31 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
 }
 @media(max-width:420px){#worldhubSiteHeader .worldhub-main-nav{gap:2px}#worldhubSiteHeader .worldhub-main-nav>a,#worldhubSiteHeader .worldhub-main-nav>.menu-group>summary{padding:7px 8px;font-size:10.5px}}
 </style>
+
+<style id="worldhub-brand-premium-2026">
+/* Make WORLDHUB unmistakable and keep the brand at the top of every screen. */
+#worldhubSiteHeader{position:sticky!important;top:0!important;z-index:500!important;display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:96px;padding:15px 28px!important;background:rgba(255,255,255,.98)!important;border-bottom:1px solid #dce8f1;box-shadow:0 10px 30px rgba(20,42,70,.09)!important}
+#worldhubSiteHeader>.brand{display:inline-flex!important;align-items:center;gap:14px;flex:0 0 auto;font-size:clamp(23px,2.25vw,31px)!important;font-weight:1000!important;letter-spacing:.055em!important;line-height:1!important;color:#142238!important;text-decoration:none!important}
+#worldhubSiteHeader>.brand .mark{width:58px!important;height:58px!important;display:grid;place-items:center;border-radius:18px!important;background:linear-gradient(135deg,#00a6a6 0%,#2463eb 52%,#8b45d8 100%)!important;color:#fff!important;font-size:31px!important;font-weight:1000!important;box-shadow:0 9px 22px rgba(49,91,214,.25)!important}
+#worldhubSiteHeader>.brand>span:last-child{display:inline-block;background:linear-gradient(95deg,#087e8b 0%,#315bd6 42%,#8b45d8 76%,#e15a85 100%);background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;font-size:inherit!important;font-weight:1000!important;letter-spacing:.065em!important;text-shadow:none!important}
+#worldhubSiteHeader .worldhub-main-nav{align-items:center}
+#worldhubSiteHeader .worldhub-main-nav>a,#worldhubSiteHeader .worldhub-main-nav>.menu-group>summary{font-size:13px;font-weight:750}
+@media(max-width:820px){
+ #worldhubSiteHeader{align-items:flex-start!important;gap:11px!important;min-height:0!important;padding:13px 15px!important}
+ #worldhubSiteHeader>.brand{align-self:flex-start;font-size:27px!important;gap:11px}
+ #worldhubSiteHeader>.brand .mark{width:50px!important;height:50px!important;font-size:27px!important;border-radius:15px!important}
+ #worldhubSiteHeader .worldhub-main-nav{width:100%;padding:5px 0 8px}
+}
+@media(max-width:440px){
+ #worldhubSiteHeader>.brand{font-size:25px!important}
+ #worldhubSiteHeader>.brand .mark{width:47px!important;height:47px!important;font-size:25px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #worldhubSiteHeader>.brand .mark{transition:transform .2s ease,box-shadow .2s ease}
+ #worldhubSiteHeader>.brand:hover .mark{transform:translateY(-2px) rotate(-3deg);box-shadow:0 13px 26px rgba(49,91,214,.3)!important}
+}
+</style>
+
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
