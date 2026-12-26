@@ -1751,7 +1751,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
  root.addEventListener("change",e=>{const cb=e.target.closest("[data-ci-task]");if(!cb)return;done[cb.dataset.ciTask]=cb.checked;try{localStorage.setItem(key,JSON.stringify(done));$("ciExecStatus").textContent="Progress saved on this device."}catch{$("ciExecStatus").textContent="Browser storage unavailable; progress may not persist."}render()});
  $("ciExecSearch").addEventListener("input",render);$("ciExecFilter").addEventListener("change",render);
  $("ciExecReset").addEventListener("click",()=>{done={};try{localStorage.removeItem(key)}catch{}$("ciExecStatus").textContent="Local progress reset.";render()});
- $("ciExecExport").addEventListener("click",()=>{const lines=[["Workstream","Description","Completed"],...tasks.map((t,i)=>[t[0],t[1],done[i]?"Yes":"No"])];const csv=lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\\n");const a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=u;a.download="worldhub-competitor-gap-scorecard.csv";a.click();URL.revokeObjectURL(u)});
+ $("ciExecExport").addEventListener("click",()=>{const lines=[["Workstream","Description","Completed"],...tasks.map((t,i)=>[t[0],t[1],done[i]?"Yes":"No"])];const csv=lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=u;a.download="worldhub-competitor-gap-scorecard.csv";a.click();URL.revokeObjectURL(u)});
  render();
 })();
 </script>
