@@ -20,11 +20,14 @@
 <ul>
 <li><strong>Account information:</strong> email address, account authentication data and optional display name, username and profile details.</li>
 <li><strong>Cloud content:</strong> listing drafts and published listings, saved-listing references, private messages and reports that users submit.</li>
+<li><strong>Commerce enquiries:</strong> contact name, email address, optional company, country, enquiry type, requested product or service and message. These details are used to review and respond to quote, supplier, partnership or general enquiries.</li>
+<li><strong>Abuse prevention:</strong> the enquiry endpoint uses a salted hash of a network identifier for short-window rate limiting. Hosting and infrastructure providers may separately process connection and security metadata.</li>
 <li><strong>Device-only notes:</strong> business, market and contact notes saved in this browser's local storage. These notes are not synced to the cloud by the current prototype.</li>
 <li><strong>Technical requests:</strong> when a user opens external data feeds, the browser makes requests to the relevant provider. Providers may receive normal connection information such as IP address and request metadata.</li>
 </ul>
 <h2>3. How information is used</h2>
 <p>Account and cloud information is used to authenticate users, display and manage their listings, support saved items and messaging, and process community reports and moderation. Device-only notes are used only to display the local workspace in that browser.</p>
+<p>Commerce enquiry details are stored in a private Supabase table and can be viewed only by accounts with the platform administrator role. Public visitors cannot browse or retrieve enquiry records. An enquiry is not an order, contract, payment authorisation or guarantee of supplier availability.</p>
 <h2>4. Service providers and external sources</h2>
 <ul>
 <li><strong>Supabase:</strong> provides authentication, database and server-side account-deletion services for cloud features.</li>
@@ -35,6 +38,7 @@
 <h2>5. Account deletion and retention</h2>
 <p>A signed-in user can request account deletion from the account section. The flow requires the current password again and an explicit confirmation. The server-side process is designed to remove the account and associated profile, listing, saved-item, report and message records. Do not assume deletion has succeeded unless the app confirms it. Device-only notes are not removed by cloud account deletion; clear this browser's site data to remove those notes.</p>
 <p>Cloud data is retained while an account remains active, subject to service-provider backup, security-log and legal-retention practices. A fixed backup/log deletion period has not yet been published by the project operator.</p>
+<p>Commerce enquiry retention and deletion periods have not yet been formally approved by the legal operator. The operator must review and delete enquiries that are no longer needed, subject to applicable legal and dispute-retention requirements. Do not submit sensitive personal information through the enquiry form.</p>
 <h2>6. Security</h2>
 <p>The project uses Supabase authentication and row-level database security for cloud records. No online service can guarantee absolute security. Do not enter passwords, bank details, card details, identity documents, PINs or one-time codes into local demo notes or public issue reports.</p>
 <h2>7. Children and age suitability</h2>
