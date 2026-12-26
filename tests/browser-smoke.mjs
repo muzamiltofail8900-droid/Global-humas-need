@@ -20,6 +20,14 @@ try {
   await page.locator("#homeDashboard").waitFor({ state: "visible" });
   assert.equal(await page.locator("body").evaluate(el => el.classList.contains("dashboard-mode")), true);
 
+  assert.equal(await page.locator("#whHomeLauncher").isVisible(), true, "Home should show the focused launcher");
+  assert.equal(await page.locator(".hero").isVisible(), false, "Home should not show scattered landing sections");
+  await page.locator("#whGlobalSearch").fill("competitor");
+  assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should find available tools");
+  await page.locator("#whGlobalSearch").fill("");
+  await page.locator('[data-open-tool="globalSoftwareCenter"]').first().click();
+  await page.locator("#globalSoftwareCenter").waitFor({ state: "visible" });
+
   // External provider cards must stay inside the WORLDHUB viewer, not spawn a tab.
   const providerLink = page.locator('a[href="https://www.google.com/"]').first();
   await providerLink.click();
