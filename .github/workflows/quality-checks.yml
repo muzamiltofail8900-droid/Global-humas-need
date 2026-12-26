@@ -78,6 +78,9 @@ jobs:
         run: |
           node --check /tmp/worldhub-inline.js
 
+      - name: Validate Global Services Hub catalogue
+        run: python scripts/validate_catalog.py
+
       - name: Validate Operations Center HTML and JavaScript
         run: |
           python - <<'PY'
@@ -152,6 +155,7 @@ jobs:
           test -s support.html
           test -s health.html
           test -s scripts/build_worldhub_edge.py
+          test -s scripts/validate_catalog.py
           python -m py_compile scripts/build_worldhub_edge.py
           test -s manifest.webmanifest
           test -s sw.js
