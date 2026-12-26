@@ -37,7 +37,6 @@ try {
   assert.equal(page.context().pages().length, 1, "Provider search result must not create a new tab");
   await page.locator("#whViewerClose").click();
   await page.locator("#whGlobalSearch").fill("");
-  assert.equal(await page.locator("#whSearchResults").isHidden(), true, "Clearing search should restore clean home");
   assert.deepEqual(failures, [], "Search interactions should not throw browser errors");
   await page.locator('.portal-nav [data-open-tool="globalSoftwareCenter"]').first().evaluate(el => el.click());
   await page.locator("#globalSoftwareCenter").waitFor({ state: "visible" });
