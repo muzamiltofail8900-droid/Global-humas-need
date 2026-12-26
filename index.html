@@ -520,9 +520,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <section id="globalSoftwareCenter" aria-label="Global Services Hub">
  <div class="head"><div><div class="eyebrow">WORLDHUB · Software launchpad</div><h2>Global Services Hub</h2><p>One workspace for people worldwide to access useful online services, business tools, learning, communication, cloud apps and digital workspaces.</p></div></div>
  <section class="enterprise-directory" aria-label="Global enterprise application directory">
-  <div class="enterprise-heading"><div><div class="eyebrow">WORLDHUB · Global app center</div><h2>Worldwide Services &amp; Workspaces</h2><p>Search for a service, open its official workspace, or use WORLDHUB tools without switching dashboard sections.</p></div><div class="enterprise-count"><strong>78</strong><span>service entries</span></div></div>
-  <div class="enterprise-controls"><input id="enterpriseAppSearch" class="field" type="search" placeholder="Search apps, features or providers…" aria-label="Search enterprise applications"><select id="enterpriseAppCategory" class="field" aria-label="Filter application category"><option value="all">All categories</option></select></div>
-  <div class="enterprise-meta"><span id="enterpriseAppCount" aria-live="polite">Loading application directory…</span><span>69 external providers · 10 WORLDHUB workspaces</span></div>
+  <div class="enterprise-heading"><div><div class="eyebrow">WORLDHUB · Worldwide platform directory</div><h2>Worldwide Platforms · Every Major Category</h2><p>Explore global and regional platforms across search, AI, shopping, learning, finance, communication, travel, media, work, government and more. Search by platform, service or category.</p></div><div class="enterprise-count"><strong id="enterpriseTotalCount">Loading…</strong><span>catalogue entries</span></div></div>
+  <div class="enterprise-controls"><input id="enterpriseAppSearch" class="field" type="search" placeholder="Search any platform, service or category…" aria-label="Search worldwide platforms"><select id="enterpriseAppCategory" class="field" aria-label="Filter platform category"><option value="all">All categories worldwide</option></select></div>
+  <div class="enterprise-meta"><span id="enterpriseAppCount" aria-live="polite">Loading worldwide platform directory…</span><span>Official provider links · global and regional services</span></div>
   <div id="enterpriseAppDirectory" class="enterprise-app-grid"></div>
   <section class="panel" id="universalSoftwareHub" style="margin-top:18px">
    <div class="head"><div><div class="eyebrow">WORLDHUB · Universal software access</div><h2>Discover &amp; launch software</h2><p>Search this curated directory or search the wider web for software not listed here.</p></div></div>
@@ -1543,10 +1543,80 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
  ["Security & Identity","Security awareness","Cloudflare","Internet performance, security and application services.","https://www.cloudflare.com/","🛡️"],
  ["Business Platforms","Unified business suite","Zoho One","Connected business applications across departments.","https://www.zoho.com/one/","🌐"],
  ["Business Platforms","Unified business suite","Bitrix24","Business collaboration, CRM and work management.","https://www.bitrix24.com/","🏬"],
- ["Business Platforms","Unified business suite","Odoo","Business applications including CRM, ERP and commerce.","https://www.odoo.com/","🟪"]
+ ["Business Platforms","Unified business suite","Odoo","Business applications including CRM, ERP and commerce.","https://www.odoo.com/","🟪"],
+ ["Search & Discovery","Search engine","Google Search","Search websites, images, maps and information worldwide.","https://www.google.com/","🔎"],
+ ["Search & Discovery","Search engine","Microsoft Bing","Web search, images, maps and discovery.","https://www.bing.com/","🌐"],
+ ["Search & Discovery","Privacy-focused search","DuckDuckGo","Search and browsing tools with privacy-focused features.","https://duckduckgo.com/","🦆"],
+ ["Social & Communities","Social networking","Facebook","Connect with communities, pages and public information.","https://www.facebook.com/","👥"],
+ ["Social & Communities","Photo and video community","Instagram","Photo, video and creator community platform.","https://www.instagram.com/","📸"],
+ ["Social & Communities","Professional networking","LinkedIn","Professional profiles, company pages and career information.","https://www.linkedin.com/","💼"],
+ ["Social & Communities","Interest communities","Pinterest","Discover and save ideas across interests and projects.","https://www.pinterest.com/","📌"],
+ ["Social & Communities","Short-form video","TikTok","Short-form video discovery and creator platform.","https://www.tiktok.com/","🎬"],
+ ["Social & Communities","Community discussions","Reddit","Topic-based communities and public discussions.","https://www.reddit.com/","💬"],
+ ["Video & Audio","Video platform","YouTube","Educational videos, creator channels, music and public media.","https://www.youtube.com/","▶️"],
+ ["Video & Audio","Music streaming","Spotify","Music, podcasts and audio discovery.","https://www.spotify.com/","🎵"],
+ ["Video & Audio","Audio community","SoundCloud","Independent music, audio creators and podcasts.","https://soundcloud.com/","🎧"],
+ ["Video & Audio","Video conferencing","Jitsi Meet","Open-source video meetings and collaboration.","https://meet.jit.si/","📹"],
+ ["Video & Audio","Live streaming","Twitch","Live broadcasts and gaming communities.","https://www.twitch.tv/","🟣"],
+ ["Shopping & Marketplaces","Global marketplace","Amazon","Product search and shopping across supported regions.","https://www.amazon.com/","📦"],
+ ["Shopping & Marketplaces","Global marketplace","eBay","New, used and collectible marketplace listings.","https://www.ebay.com/","🛒"],
+ ["Shopping & Marketplaces","Cross-border marketplace","AliExpress","International marketplace with sellers across many regions.","https://www.aliexpress.com/","🌏"],
+ ["Shopping & Marketplaces","Wholesale marketplace","Alibaba.com","Business-to-business sourcing and wholesale marketplace.","https://www.alibaba.com/","🏭"],
+ ["Shopping & Marketplaces","Handmade marketplace","Etsy","Handmade goods, craft supplies and independent creators.","https://www.etsy.com/","🎨"],
+ ["Shopping & Marketplaces","Retail marketplace","Walmart","Retail products and marketplace listings in supported locations.","https://www.walmart.com/","🏬"],
+ ["Shopping & Marketplaces","Pakistan marketplace","Daraz Pakistan","Online shopping marketplace serving Pakistan.","https://www.daraz.pk/","🇵🇰"],
+ ["Shopping & Marketplaces","India marketplace","Flipkart","Online shopping marketplace serving India.","https://www.flipkart.com/","🇮🇳"],
+ ["Shopping & Marketplaces","Japan marketplace","Rakuten","Japanese and international online marketplace services.","https://www.rakuten.com/","🇯🇵"],
+ ["Travel & Mobility","Travel booking information","Booking.com","Discover accommodation and travel options worldwide.","https://www.booking.com/","🧳"],
+ ["Travel & Mobility","Travel discovery","Tripadvisor","Travel guides, destination information and traveller reviews.","https://www.tripadvisor.com/","🗺️"],
+ ["Travel & Mobility","Air travel","Skyscanner","Compare flight options and travel dates.","https://www.skyscanner.net/","✈️"],
+ ["Travel & Mobility","Accommodation platform","Airbnb","Discover accommodation and experiences in supported locations.","https://www.airbnb.com/","🏡"],
+ ["Travel & Mobility","Public transport information","Rome2Rio","Explore route and transport options between destinations.","https://www.rome2rio.com/","🚆"],
+ ["Maps & Navigation","Global maps","Google Maps","Maps, directions, places and local discovery.","https://maps.google.com/","📍"],
+ ["Maps & Navigation","Open maps","OpenStreetMap","Community-built open geographic map data.","https://www.openstreetmap.org/","🌍"],
+ ["Maps & Navigation","Navigation and maps","HERE Technologies","Mapping, location and transport technology.","https://www.here.com/","🧭"],
+ ["Education & Reference","Online courses","Coursera","Online courses and professional learning programmes.","https://www.coursera.org/","🎓"],
+ ["Education & Reference","Online courses","edX","University and institution-led online learning.","https://www.edx.org/","📚"],
+ ["Education & Reference","Language learning","Duolingo","Language learning and practice resources.","https://www.duolingo.com/","🦉"],
+ ["Education & Reference","Free learning","Khan Academy","Free lessons and practice across school subjects.","https://www.khanacademy.org/","📖"],
+ ["Education & Reference","Open knowledge","Wikipedia","Free encyclopaedia and reference articles.","https://www.wikipedia.org/","📘"],
+ ["Education & Reference","Academic research","Google Scholar","Search scholarly literature and academic publications.","https://scholar.google.com/","🔬"],
+ ["AI & Research","AI assistant","ChatGPT","AI assistant for learning, writing, research and productivity.","https://chatgpt.com/","🤖"],
+ ["AI & Research","AI assistant","Google Gemini","Google AI assistant and research tools.","https://gemini.google.com/","✨"],
+ ["AI & Research","AI assistant","Claude","AI assistant for writing, analysis and learning.","https://claude.ai/","🧠"],
+ ["AI & Research","AI assistant","Microsoft Copilot","AI assistance across search and productivity workflows.","https://copilot.microsoft.com/","🔷"],
+ ["AI & Research","AI search","Perplexity","AI-powered answer and web research platform.","https://www.perplexity.ai/","🔍"],
+ ["AI & Research","AI development","Hugging Face","Open machine-learning models, datasets and developer community.","https://huggingface.co/","🤗"],
+ ["News & Media","International news","BBC News","International reporting and public-interest news.","https://www.bbc.com/news","📰"],
+ ["News & Media","International news","Reuters","Global news reporting and business information.","https://www.reuters.com/","🌐"],
+ ["News & Media","International news","Al Jazeera","International news and regional reporting.","https://www.aljazeera.com/","📡"],
+ ["News & Media","Pakistan news","Dawn","News, business and current affairs from Pakistan.","https://www.dawn.com/","🇵🇰"],
+ ["Jobs & Professional","Job search","Indeed","Search job listings and career information.","https://www.indeed.com/","💼"],
+ ["Jobs & Professional","Job search","Glassdoor","Company information, workplace insights and job listings.","https://www.glassdoor.com/","🏢"],
+ ["Jobs & Professional","Pakistan job search","Rozee.pk","Job search and career opportunities in Pakistan.","https://www.rozee.pk/","🇵🇰"],
+ ["Jobs & Professional","Pakistan job search","Mustakbil","Employment and recruitment listings in Pakistan.","https://www.mustakbil.com/","📋"],
+ ["Finance & Payments","Digital payments","PayPal","Online payment services in supported countries and regions.","https://www.paypal.com/","💳"],
+ ["Finance & Payments","International payments","Wise","International money transfer and multi-currency account information.","https://wise.com/","🌍"],
+ ["Finance & Payments","Business payments","Payoneer","Cross-border business payment and receiving services.","https://www.payoneer.com/","💱"],
+ ["Finance & Payments","Pakistan banking","Meezan Bank","Official website and public banking information for Pakistan.","https://www.meezanbank.com/","🏦"],
+ ["Finance & Payments","Pakistan banking","Bank Alfalah","Official banking products, services and public information.","https://www.bankalfalah.com/","🏦"],
+ ["Public Services & Government","International organisations","United Nations","Global public information, programmes and country resources.","https://www.un.org/","🌐"],
+ ["Public Services & Government","Global development","World Bank","Development projects, public data and country information.","https://www.worldbank.org/","🏛️"],
+ ["Public Services & Government","Pakistan government","Government of Pakistan","Official federal government information and public services.","https://pakistan.gov.pk/","🇵🇰"],
+ ["Public Services & Government","European public information","European Union","EU institutions, public information and citizen resources.","https://european-union.europa.eu/","🇪🇺"],
+ ["Health & Wellbeing","Public health information","World Health Organization","International public health guidance and data.","https://www.who.int/","🩺"],
+ ["Health & Wellbeing","Health information","MedlinePlus","Trusted health information from the US National Library of Medicine.","https://medlineplus.gov/","📗"],
+ ["Health & Wellbeing","Health research","PubMed","Search biomedical and life-sciences research publications.","https://pubmed.ncbi.nlm.nih.gov/","🧬"],
+ ["Design & Creative","Graphic design","Canva","Design presentations, graphics and visual materials.","https://www.canva.com/","🎨"],
+ ["Design & Creative","Interface design","Figma","Collaborative interface design and prototyping.","https://www.figma.com/","🖌️"],
+ ["Design & Creative","Creative software","Adobe Express","Create graphics, short videos and visual content.","https://www.adobe.com/express/","🧩"],
+ ["Design & Creative","3D creation","Blender","Open-source 3D creation and animation software.","https://www.blender.org/","🧊"]
  ];
  const search=document.getElementById("enterpriseAppSearch"),category=document.getElementById("enterpriseAppCategory"),count=document.getElementById("enterpriseAppCount");
  const cats=[...new Set(apps.map(a=>a[0]))];
+ const totalEntries=apps.length+10;
+ const totalNode=document.getElementById("enterpriseTotalCount");
+ if(totalNode) totalNode.textContent=String(totalEntries);
  category.innerHTML+='<option value="WORLDHUB">WORLDHUB in-app modules</option>'+cats.map(c=>'<option value="'+c.replace(/"/g,'&quot;')+'">'+c+'</option>').join("");
  const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function render(){
@@ -1567,7 +1637,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
   ].filter(a=>(cat==="all"||cat==="WORLDHUB")&&a.join(" ").toLowerCase().includes(q)).map(a=>'<article class="enterprise-app"><div class="enterprise-app-top"><span class="enterprise-app-icon">'+a[3]+'</span><div><small>WORLDHUB · IN-APP</small><h3>'+a[1]+'</h3></div></div><p>'+a[2]+'</p><button type="button" data-open-tool="'+a[4]+'">Open workspace →</button></article>').join(""):"";
   html+=rows.map(a=>'<article class="enterprise-app"><div class="enterprise-app-top"><span class="enterprise-app-icon">'+a[5]+'</span><div><small>'+esc(a[0])+'</small><h3>'+esc(a[2])+'</h3></div></div><p>'+esc(a[3])+'</p><a href="'+a[4]+'" target="_blank" rel="noopener noreferrer">Official provider website ↗</a></article>').join("");
   root.innerHTML=html||'<div class="empty">No matching applications. Try another search or category.</div>';
-  count.textContent=(html?root.querySelectorAll(".enterprise-app").length:0)+" applications shown · "+(apps.length+10)+" catalogue entries";
+  count.textContent=(html?root.querySelectorAll(".enterprise-app").length:0)+" platforms shown · "+totalEntries+" catalogue entries across "+cats.length+" platform categories.";
  }
  search.addEventListener("input",render);category.addEventListener("change",render);render();
 })();
