@@ -3,6 +3,11 @@ import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 
 const html = readFileSync("index.html", "utf8");
+const serviceWorker = readFileSync("sw.js", "utf8");
+for (const route of ["./operations.html", "./workhub.html", "./enterprise.html", "./payment-sandbox.html"]) {
+  assert.ok(serviceWorker.includes(`"${route}"`), `Offline app shell includes ${route}`);
+}
+assert.match(serviceWorker, /CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*"v111"/, "Offline shell cache is versioned after adding core workspaces");
 const registry = html.match(/const routes=\{([\s\S]*?)\n \};/)?.[1];
 assert.ok(registry, "Workspace route registry exists");
 const routes = [...registry.matchAll(/^\s*([A-Za-z0-9_]+):\{section:"([^"]+)"(?:,child:"([^"]+)")?/gm)]
