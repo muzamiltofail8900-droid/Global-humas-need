@@ -138,6 +138,14 @@ try {
   await page.locator("#whCalc").click();
   await page.waitForFunction(() => document.querySelector("#whRoomResult")?.textContent.includes("25.0000%"));
   await page.locator("#whRoomBack").click();
+  await page.locator('#whRoomToolGrid [data-room-tool="series-analysis"]').click();
+  await page.locator("#whSeriesExample").click();
+  await page.locator("#whSeriesCheck").click();
+  await page.waitForFunction(() => document.querySelector("#whSeriesResult")?.textContent.includes("Intervals analyzed: 4") && document.querySelector("#whSeriesResult")?.textContent.includes("Issues found: 0"));
+  await page.locator("#whSeriesCsv").fill("Date,Value\\n2026-01-01,100\\n2026-01-01,105\\n2026-01-03,-4");
+  await page.locator("#whSeriesCheck").click();
+  await page.waitForFunction(() => document.querySelector("#whSeriesResult")?.textContent.includes("duplicate date") && document.querySelector("#whSeriesResult")?.textContent.includes("positive number"));
+  await page.locator("#whRoomBack").click();
   await page.locator('#whRoomToolGrid [data-room-tool="ohlc-quality"]').click();
   await page.locator("#whOhlcExample").click();
   await page.locator("#whOhlcCheck").click();
