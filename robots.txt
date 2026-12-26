@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /payment-sandbox.html
+
+Sitemap: https://muzamiltofail8900-droid.github.io/Global-humas-need/sitemap.xml
