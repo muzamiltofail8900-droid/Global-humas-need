@@ -221,6 +221,16 @@ header{min-height:76px;gap:24px}
 @media(max-width:900px){#worldhubOverview .wh-dashboard{grid-template-columns:190px minmax(0,1fr)}#worldhubOverview .wh-main{padding:17px}#worldhubOverview .wh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#worldhubOverview .wh-columns{grid-template-columns:1fr}}
 @media(max-width:620px){#worldhubOverview .wh-dashboard{grid-template-columns:1fr;min-height:0}#worldhubOverview .wh-sidebar{padding:13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#worldhubOverview .wh-side-brand{grid-column:1/-1;padding:5px 8px 10px}#worldhubOverview .wh-side-label{grid-column:1/-1;padding:7px 8px 2px}#worldhubOverview .wh-side-link{font-size:11px;padding:10px 8px}#worldhubOverview .wh-main{padding:13px}#worldhubOverview .wh-topline{align-items:stretch;flex-direction:column;margin-bottom:13px}#worldhubOverview .wh-user-pill{align-self:flex-start}#worldhubOverview .wh-welcome{align-items:flex-start;flex-direction:column;padding:17px}#worldhubOverview .wh-kpis{gap:8px}#worldhubOverview .wh-kpi{padding:13px}#worldhubOverview .wh-kpi strong{font-size:24px}#worldhubOverview .wh-quick{grid-template-columns:1fr 1fr}}
 
+
+#globalPlatforms .global-platform-card{display:flex;flex-direction:column;min-height:210px;padding:17px;border:1px solid #dce5ef;border-radius:15px;background:#fff;box-shadow:0 5px 18px #1b355208}
+#globalPlatforms .global-platform-card h3{font-size:15px;margin:8px 0 4px;color:#142238}
+#globalPlatforms .global-platform-card p{font-size:12px;color:#62738b;line-height:1.55;margin:0 0 10px}
+#globalPlatforms .platform-category{font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#087e8b}
+#globalPlatforms .platform-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+#globalPlatforms .platform-actions a,#globalPlatforms .platform-actions button{font-size:11px;font-weight:800;padding:8px 10px;border-radius:8px;border:1px solid #d5deea;background:#f4f7fb;color:#315bd6}
+#globalPlatforms .platform-actions button[aria-pressed=true]{background:#e7f5f3;border-color:#8dc9c4;color:#087e8b}
+@media(max-width:540px){#globalPlatforms .grid{grid-template-columns:1fr!important}}
+
 </style>
 
 <style id="worldhub-professional-mobile-fix">
@@ -502,7 +512,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
    <button type="button" data-open-tool="messaging" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">💬</span><strong style="display:block;margin:7px 0 3px">Messages</strong><small style="color:#62738b">Private message workspace</small></button>
    <button type="button" data-open-tool="account" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🔐</span><strong style="display:block;margin:7px 0 3px">Account &amp; Security</strong><small style="color:#62738b">Profile and account controls</small></button>
   </div>
-  <p id="worldhub-module-count" aria-live="polite" style="margin:12px 0 0;color:#62738b;font-size:11px">Showing 23 workspaces</p>
+<button type="button" data-open-tool="globalPlatforms" data-module-card style="text-align:left;padding:15px;border:1px solid #dce5ef;border-radius:14px;background:#fff;color:#142238"><span style="font-size:22px">🌍</span><strong style="display:block;margin:7px 0 3px">Global Platform Directory</strong><small style="color:#62738b">Explore 80+ worldwide platforms &amp; integration routes</small></button>
+     <p id="worldhub-module-count" aria-live="polite" style="margin:12px 0 0;color:#62738b;font-size:11px">Showing 23 workspaces</p>
   <div id="worldhub-live-service-status" style="margin-top:18px;padding:16px;border:1px solid #dce5ef;border-radius:15px;background:#f8fbfd">
    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
     <div><strong style="display:block;color:#142238;font-size:14px">WORLDHUB service status</strong><span style="color:#62738b;font-size:11px">Live check of the public website and backend gateway</span></div>
@@ -1013,6 +1024,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  setInterval(sync,2000);setTimeout(sync,1200);
 })();
 </script>
+
+<section id="globalPlatforms" aria-labelledby="globalPlatformsTitle">
+ <div class="head"><div><div class="eyebrow">WORLDHUB · GLOBAL ECOSYSTEM</div><h2 id="globalPlatformsTitle">Global Platform Directory</h2><p>Discover major worldwide platforms by category. Open official websites, review developer portals and save platforms to your local integration watchlist.</p></div></div>
+ <div class="panel" style="margin-bottom:16px">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+   <input id="globalPlatformSearch" class="field" type="search" placeholder="Search platforms, categories or services…" style="flex:1;min-width:220px">
+   <select id="globalPlatformCategory" class="field" style="max-width:230px"><option value="all">All categories</option></select>
+   <button id="globalPlatformWatchOnly" class="btn secondary small" type="button" aria-pressed="false">My watchlist</button>
+  </div>
+  <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px">
+   <span class="badge">Official destinations</span><span class="badge">Developer resources where available</span><span class="badge">Searchable catalogue</span>
+  </div>
+  <p id="globalPlatformCount" class="suite-muted" aria-live="polite" style="margin:12px 0 0">Loading directory…</p>
+ </div>
+ <div id="globalPlatformGrid" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
+ <div class="notice" style="margin-top:18px"><strong>Integration status:</strong> This directory links to official public platforms; it does not copy proprietary source code or automatically connect third-party accounts. Live integrations require each provider’s approved API/OAuth access, user consent, secure server-side credentials, applicable fees and testing. Watchlist selections are saved only in this browser.</div>
+</section>
+
 </main>
 <footer><span>© <span id="year"></span> WORLDHUB</span><span><a href="./support.html">Support</a> · <a href="./privacy.html">Privacy notice</a> · Prototype release</span></footer>
 </div>
@@ -1043,6 +1072,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   nasaData:{section:"nasaData",title:"NASA Data Hub"},
   globalData:{section:"globalData",title:"Global Data Directory"},
   worldWebExplorer:{section:"worldWebExplorer",title:"WorldWeb Explorer"},
+  globalPlatforms:{section:"globalPlatforms",title:"Global Platform Directory"},
   historicalData:{section:"historicalData",title:"Historical Data Explorer"},
   explore:{section:"explore",title:"Explore Categories"},
   account:{section:"account",title:"Account & Security"},
@@ -1942,5 +1972,122 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
 <script id="worldhub-live-service-status-js">
 (()=>{const endpoint="https://fhwtjzvlnusexvuqbcek.supabase.co/functions/v1/worldhub-web/api/status";const button=document.getElementById("worldhub-status-refresh"),site=document.getElementById("worldhub-site-status"),api=document.getElementById("worldhub-api-status"),stamp=document.getElementById("worldhub-status-checked");if(!button||!site||!api||!stamp)return;async function check(){button.disabled=true;button.textContent="Checking…";site.textContent="Checking…";api.textContent="Checking…";try{const response=await fetch(endpoint,{method:"GET",cache:"no-store"});const data=await response.json();const online=response.ok&&data.service==="WORLDHUB"&&data.website_status==="online";const degraded=data.website_status==="degraded";site.textContent=online?"Online":degraded?"Degraded":"Unavailable";site.style.color=online?"#087e55":"#b45309";api.textContent=response.ok?"Healthy · HTTP "+response.status:"Error · HTTP "+response.status;api.style.color=response.ok?"#087e55":"#b45309";stamp.textContent="Last checked: "+new Date(data.checked_at||Date.now()).toLocaleString()}catch(error){site.textContent="Not confirmed";site.style.color="#b45309";api.textContent="Connection failed";api.style.color="#b45309";stamp.textContent="Could not reach the status endpoint. Please retry."}finally{button.disabled=false;button.textContent="Check again"}}button.addEventListener("click",check);check()})();
 </script>
+
+<script id="worldhub-global-platform-directory">
+(()=> {
+ const root=document.getElementById("globalPlatformGrid"),search=document.getElementById("globalPlatformSearch"),category=document.getElementById("globalPlatformCategory"),count=document.getElementById("globalPlatformCount"),watch=document.getElementById("globalPlatformWatchOnly");
+ if(!root||!search||!category||!count||!watch||root.dataset.ready==="1")return;root.dataset.ready="1";
+ const platforms=[
+ ["Google","Search & productivity","Search, maps, analytics, cloud and productivity.","https://about.google/","https://developers.google.com/"],
+ ["Microsoft","Productivity & cloud","Microsoft 365, Windows, Azure and enterprise services.","https://www.microsoft.com/","https://learn.microsoft.com/"],
+ ["Apple","Devices & ecosystem","Apple devices, operating systems and digital services.","https://www.apple.com/","https://developer.apple.com/"],
+ ["Amazon","Commerce & cloud","Global shopping, logistics, AWS and digital services.","https://www.amazon.com/","https://developer.amazon.com/"],
+ ["Meta","Social & messaging","Facebook, Instagram, WhatsApp and social technologies.","https://about.meta.com/","https://developers.facebook.com/"],
+ ["OpenAI","AI platforms","ChatGPT, AI models and developer platform.","https://openai.com/","https://platform.openai.com/docs/"],
+ ["Anthropic","AI platforms","Claude AI and developer API.","https://www.anthropic.com/","https://docs.anthropic.com/"],
+ ["Google Gemini","AI platforms","Google's Gemini AI products and API.","https://gemini.google.com/","https://ai.google.dev/"],
+ ["xAI","AI platforms","Grok AI and developer ecosystem.","https://x.ai/","https://docs.x.ai/"],
+ ["Mistral AI","AI platforms","AI models, assistants and developer services.","https://mistral.ai/","https://docs.mistral.ai/"],
+ ["Perplexity","AI search","AI-powered answer and research engine.","https://www.perplexity.ai/","https://docs.perplexity.ai/"],
+ ["Hugging Face","AI & developer tools","Open model hub, datasets and ML collaboration.","https://huggingface.co/","https://huggingface.co/docs"],
+ ["Salesforce","CRM & enterprise","Customer relationship management and business cloud.","https://www.salesforce.com/","https://developer.salesforce.com/"],
+ ["SAP","ERP & enterprise","Enterprise resource planning and business applications.","https://www.sap.com/","https://developers.sap.com/"],
+ ["Oracle","ERP & databases","Enterprise software, databases and cloud infrastructure.","https://www.oracle.com/","https://developer.oracle.com/"],
+ ["IBM","Enterprise & AI","Hybrid cloud, AI and enterprise technology.","https://www.ibm.com/","https://developer.ibm.com/"],
+ ["Adobe","Creative & documents","Creative Cloud, PDF and digital experience tools.","https://www.adobe.com/","https://developer.adobe.com/"],
+ ["Canva","Design & productivity","Online design, presentations and visual content.","https://www.canva.com/","https://www.canva.dev/"],
+ ["Figma","Design & collaboration","Interface design, prototyping and team collaboration.","https://www.figma.com/","https://www.figma.com/developers/"],
+ ["Notion","Knowledge & productivity","Documents, knowledge bases and project workspaces.","https://www.notion.com/","https://developers.notion.com/"],
+ ["Atlassian","Developer & teamwork","Jira, Confluence and software delivery collaboration.","https://www.atlassian.com/","https://developer.atlassian.com/"],
+ ["Slack","Communication","Business messaging and team collaboration.","https://slack.com/","https://api.slack.com/"],
+ ["Zoom","Communication","Video meetings, webinars and workplace communications.","https://zoom.us/","https://developers.zoom.us/"],
+ ["Dropbox","Cloud storage","File hosting, sharing and team content workflows.","https://www.dropbox.com/","https://www.dropbox.com/developers"],
+ ["Box","Cloud storage","Enterprise content management and secure file sharing.","https://www.box.com/","https://developer.box.com/"],
+ ["GitHub","Developer tools","Code hosting, version control and collaboration.","https://github.com/","https://docs.github.com/"],
+ ["GitLab","Developer tools","DevSecOps, source control and CI/CD.","https://about.gitlab.com/","https://docs.gitlab.com/"],
+ ["Docker","Developer tools","Container platform and application delivery.","https://www.docker.com/","https://docs.docker.com/"],
+ ["Cloudflare","Cloud & security","Web performance, DNS, edge and security services.","https://www.cloudflare.com/","https://developers.cloudflare.com/"],
+ ["AWS","Cloud infrastructure","Amazon Web Services cloud platform.","https://aws.amazon.com/","https://docs.aws.amazon.com/"],
+ ["Microsoft Azure","Cloud infrastructure","Microsoft cloud computing and developer services.","https://azure.microsoft.com/","https://learn.microsoft.com/azure/"],
+ ["Google Cloud","Cloud infrastructure","Google Cloud computing, data and AI services.","https://cloud.google.com/","https://cloud.google.com/docs"],
+ ["DigitalOcean","Cloud infrastructure","Cloud hosting and developer infrastructure.","https://www.digitalocean.com/","https://docs.digitalocean.com/"],
+ ["Vercel","Cloud & deployment","Frontend cloud platform and deployment workflows.","https://vercel.com/","https://vercel.com/docs"],
+ ["Netlify","Cloud & deployment","Web hosting, serverless functions and deployment.","https://www.netlify.com/","https://docs.netlify.com/"],
+ ["Shopify","E-commerce","Online store creation and merchant commerce tools.","https://www.shopify.com/","https://shopify.dev/"],
+ ["WooCommerce","E-commerce","Open-source commerce platform for WordPress.","https://woocommerce.com/","https://developer.woocommerce.com/"],
+ ["eBay","E-commerce","Global marketplace for new and pre-owned goods.","https://www.ebay.com/","https://developer.ebay.com/"],
+ ["Etsy","E-commerce","Marketplace for handmade and creative goods.","https://www.etsy.com/","https://developers.etsy.com/"],
+ ["Alibaba","B2B commerce","Global wholesale and business-to-business marketplace.","https://www.alibaba.com/","https://open.alibaba.com/"],
+ ["AliExpress","E-commerce","International consumer shopping marketplace.","https://www.aliexpress.com/","https://open.aliexpress.com/"],
+ ["Walmart","Retail & commerce","Retail marketplace and online shopping.","https://www.walmart.com/","https://developer.walmart.com/"],
+ ["Stripe","Payments & finance","Online payments and financial infrastructure.","https://stripe.com/","https://docs.stripe.com/"],
+ ["PayPal","Payments & finance","Digital payments and merchant services.","https://www.paypal.com/","https://developer.paypal.com/"],
+ ["Wise","Payments & finance","International money transfer and multi-currency accounts.","https://wise.com/","https://docs.wise.com/"],
+ ["Visa","Payments & finance","Global payment network and developer products.","https://www.visa.com/","https://developer.visa.com/"],
+ ["Mastercard","Payments & finance","Global payments network and digital payment services.","https://www.mastercard.com/","https://developer.mastercard.com/"],
+ ["Coinbase","Digital assets","Digital asset platform and developer resources.","https://www.coinbase.com/","https://docs.cdp.coinbase.com/"],
+ ["Binance","Digital assets","Digital asset exchange and developer resources.","https://www.binance.com/","https://developers.binance.com/"],
+ ["Coursera","Education","Online courses, professional certificates and degrees.","https://www.coursera.org/","https://partners.coursera.com/"],
+ ["edX","Education","Online learning from universities and institutions.","https://www.edx.org/","https://open.edx.org/"],
+ ["Khan Academy","Education","Free learning resources and practice.","https://www.khanacademy.org/","https://github.com/Khan"],
+ ["Duolingo","Education","Language learning and education products.","https://www.duolingo.com/","https://schools.duolingo.com/"],
+ ["Udemy","Education","Online courses and professional skills learning.","https://www.udemy.com/","https://www.udemy.com/developers/"],
+ ["Wikipedia","Knowledge & research","Free encyclopedia and open knowledge resources.","https://www.wikipedia.org/","https://www.mediawiki.org/wiki/API"],
+ ["arXiv","Research","Open scholarly preprints across science and technology.","https://arxiv.org/","https://info.arxiv.org/help/api/"],
+ ["PubMed","Research & health","Biomedical literature search and research records.","https://pubmed.ncbi.nlm.nih.gov/","https://www.ncbi.nlm.nih.gov/books/NBK25501/"],
+ ["NASA","Research & data","Space science, missions and public datasets.","https://www.nasa.gov/","https://api.nasa.gov/"],
+ ["European Space Agency","Research & data","Space science, Earth observation and missions.","https://www.esa.int/","https://earth.esa.int/eogateway/"],
+ ["World Bank","Research & data","Global development indicators and open data.","https://www.worldbank.org/","https://datahelpdesk.worldbank.org/"],
+ ["IMF","Research & data","International economic research and statistics.","https://www.imf.org/","https://www.imf.org/en/Data"],
+ ["UN Data","Research & data","United Nations global statistics and datasets.","https://data.un.org/","https://unstats.un.org/home/"],
+ ["WHO","Research & health","Global public health information and data.","https://www.who.int/","https://www.who.int/data"],
+ ["GitHub Copilot","AI & developer tools","AI coding assistance within developer workflows.","https://github.com/features/copilot","https://docs.github.com/en/copilot"],
+ ["Replit","AI & developer tools","Online development environment and app building.","https://replit.com/","https://docs.replit.com/"],
+ ["Cursor","AI & developer tools","AI-assisted code editor and development workflows.","https://cursor.com/","https://docs.cursor.com/"],
+ ["Jupyter","Developer & research","Interactive notebooks for code, data and research.","https://jupyter.org/","https://docs.jupyter.org/"],
+ ["MongoDB","Databases","Document database and developer data platform.","https://www.mongodb.com/","https://www.mongodb.com/docs/"],
+ ["PostgreSQL","Databases","Open-source relational database system.","https://www.postgresql.org/","https://www.postgresql.org/docs/"],
+ ["Supabase","Databases & backend","Open-source backend platform with database and auth.","https://supabase.com/","https://supabase.com/docs"],
+ ["Firebase","Databases & backend","Google app development platform and backend services.","https://firebase.google.com/","https://firebase.google.com/docs"],
+ ["Twilio","Communication APIs","Messaging, voice and customer engagement APIs.","https://www.twilio.com/","https://www.twilio.com/docs"],
+ ["SendGrid","Communication APIs","Email delivery and communications platform.","https://sendgrid.com/","https://www.twilio.com/docs/sendgrid"],
+ ["Mailchimp","Marketing","Email marketing and customer engagement.","https://mailchimp.com/","https://mailchimp.com/developer/"],
+ ["HubSpot","CRM & marketing","CRM, sales, marketing and customer service tools.","https://www.hubspot.com/","https://developers.hubspot.com/"],
+ ["Semrush","Marketing & analytics","Search marketing, SEO and competitive research.","https://www.semrush.com/","https://developer.semrush.com/"],
+ ["Ahrefs","Marketing & analytics","SEO research, backlinks and website analysis.","https://ahrefs.com/","https://ahrefs.com/api"],
+ ["Google Analytics","Marketing & analytics","Website and app analytics platform.","https://analytics.google.com/","https://developers.google.com/analytics"],
+ ["TikTok","Social & media","Short-form video and creator ecosystem.","https://www.tiktok.com/","https://developers.tiktok.com/"],
+ ["LinkedIn","Social & careers","Professional networking, hiring and business content.","https://www.linkedin.com/","https://learn.microsoft.com/linkedin/"],
+ ["Pinterest","Social & media","Visual discovery, ideas and shopping inspiration.","https://www.pinterest.com/","https://developers.pinterest.com/"],
+ ["Reddit","Social & communities","Community discussions, forums and public conversations.","https://www.reddit.com/","https://www.reddit.com/dev/api/"],
+ ["Discord","Social & communities","Community servers, chat and voice collaboration.","https://discord.com/","https://discord.com/developers/docs/"],
+ ["Telegram","Social & messaging","Messaging, channels and bot platform.","https://telegram.org/","https://core.telegram.org/"],
+ ["YouTube","Media & video","Video publishing, streaming and creator tools.","https://www.youtube.com/","https://developers.google.com/youtube/"],
+ ["Netflix","Media & streaming","Subscription video and entertainment service.","https://www.netflix.com/","https://partner.netflix.com/"],
+ ["Spotify","Media & streaming","Music, podcasts and audio streaming.","https://www.spotify.com/","https://developer.spotify.com/"],
+ ["Twitch","Media & streaming","Live streaming and creator communities.","https://www.twitch.tv/","https://dev.twitch.tv/"],
+ ["Google Maps","Maps & travel","Maps, places and location discovery.","https://maps.google.com/","https://developers.google.com/maps"],
+ ["Booking.com","Maps & travel","Travel accommodation and trip booking.","https://www.booking.com/","https://developers.booking.com/"],
+ ["Airbnb","Maps & travel","Accommodation and travel experiences marketplace.","https://www.airbnb.com/","https://www.airbnb.com/resources/hosting-homes"],
+ ["Uber","Maps & travel","Mobility, delivery and platform services.","https://www.uber.com/","https://developer.uber.com/"],
+ ["Grab","Maps & travel","Southeast Asian mobility and delivery platform.","https://www.grab.com/","https://developer.grab.com/"],
+ ["Indeed","Careers","Job search and employer hiring platform.","https://www.indeed.com/","https://docs.indeed.com/"],
+ ["Glassdoor","Careers","Company reviews, salary insights and job discovery.","https://www.glassdoor.com/","https://www.glassdoor.com/about/"],
+ ["Upwork","Freelance & work","Freelance talent marketplace and work platform.","https://www.upwork.com/","https://developers.upwork.com/"],
+ ["Fiverr","Freelance & work","Freelance services and digital work marketplace.","https://www.fiverr.com/","https://www.fiverr.com/openapi"],
+ ["Trello","Productivity","Boards and lightweight project management.","https://trello.com/","https://developer.atlassian.com/cloud/trello/"],
+ ["Asana","Productivity","Team projects, tasks and workflow management.","https://asana.com/","https://developers.asana.com/"],
+ ["Monday.com","Productivity","Work management and workflow automation.","https://monday.com/","https://developer.monday.com/"],
+ ["Airtable","Productivity","Connected data, apps and collaborative workflows.","https://www.airtable.com/","https://airtable.com/developers"]
+ ];
+ const key="worldhub_global_platform_watchlist_v1";let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch{saved=[]}if(!Array.isArray(saved))saved=[];
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const cats=[...new Set(platforms.map(p=>p[1]))].sort();cats.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;category.appendChild(o)});
+ function render(){const q=search.value.trim().toLowerCase(),cat=category.value,only=watch.getAttribute("aria-pressed")==="true";const rows=platforms.filter(p=>(cat==="all"||p[1]===cat)&&(!only||saved.includes(p[0]))&&(!q||p.join(" ").toLowerCase().includes(q)));root.innerHTML=rows.map(p=>'<article class="global-platform-card"><span class="platform-category">'+esc(p[1])+'</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[2])+'</p><div class="suite-muted">Public website · Provider API availability varies</div><div class="platform-actions"><a href="'+esc(p[3])+'" target="_blank" rel="noopener noreferrer">Official site ↗</a><a href="'+esc(p[4])+'" target="_blank" rel="noopener noreferrer">Developer docs ↗</a><button type="button" data-platform-save="'+esc(p[0])+'" aria-pressed="'+saved.includes(p[0])+'">'+(saved.includes(p[0])?"Saved ✓":"Add to watchlist")+'</button></div></article>').join("")||'<div class="empty">No platforms match this search.</div>';count.textContent=rows.length+" of "+platforms.length+" platforms shown · "+saved.length+" saved to this browser";}
+ root.addEventListener("click",e=>{const b=e.target.closest("[data-platform-save]");if(!b)return;const n=b.dataset.platformSave;saved=saved.includes(n)?saved.filter(x=>x!==n):[...saved,n];try{localStorage.setItem(key,JSON.stringify(saved))}catch{}render()});
+ search.addEventListener("input",render);category.addEventListener("change",render);watch.addEventListener("click",()=>{const on=watch.getAttribute("aria-pressed")!=="true";watch.setAttribute("aria-pressed",String(on));watch.textContent=on?"Show all platforms":"My watchlist";render()});render();
+})();
+</script>
+
 </body>
 </html>
