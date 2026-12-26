@@ -21,6 +21,18 @@ try {
   assert.equal(await page.locator("body").evaluate(el => el.classList.contains("dashboard-mode")), true);
 
   assert.equal(await page.locator("#whHomeLauncher").isVisible(), true, "Home should show the focused launcher");
+  await page.locator("#whGlobalSearch").fill("competitor");
+  assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should find available tools");
+  await page.locator("#whGlobalSearch").fill("Zoho CRM");
+  await page.waitForFunction(() => document.querySelectorAll("#whSearchResults .wh-search-result").length > 0);
+  const providerResult = page.locator("#whSearchResults .wh-search-result").first();
+  assert.ok(await providerResult.count() > 0, "Provider search result is available");
+  assert.match(html, /function show\(value,push=true\)[\s\S]*?location\.assign\(u\.href\)/, "External providers must use secure top-level same-tab navigation");
+  assert.match(html, /const safeUrl=value=>\{try\{const u=new URL\(value,location\.href\);return \/\^https\?:\$\/\.test\(u\.protocol\)\?u:null\}/, "Provider handoff must reject non-HTTP(S) URLs");
+  assert.match(html, /document\.addEventListener\("worldhub:open-platform",event=>\{if\(event\.detail&&event\.detail\.url\)show\(event\.detail\.url\)\}\)/, "Provider launch event must use the secure handoff");
+  assert.doesNotMatch(html, /window\.open\s*\(/, "Provider launch must not spawn pop-up tabs");
+  assert.equal(await page.context().pages().length, 1, "Provider directory should not create extra tabs");
+  await page.locator("#whGlobalSearch").fill("");
   assert.match(html, /id="worldhub-workspace-data-design-v1"/, "Tool workspaces include the unified data presentation system");
   assert.match(html, /\.tool-active \.table-wrap[\s\S]*?overflow:auto/, "Workspace tables remain usable on compact screens");
   assert.match(html, /\.workspace-back strong/, "Workspace title bar receives the upgraded layout");
@@ -54,10 +66,6 @@ try {
   assert.ok(await page.getByText("Official Websites Directory · 213", { exact: true }).count() > 0, "Official website directory is clearly listed in the menu");
   await page.locator('.portal-nav [data-open-tool="globalSoftwareCenter"]').first().evaluate(el => el.click());
   await page.locator("#globalSoftwareCenter").waitFor({ state: "visible" });
-  await page.locator("#whGlobalSearch").fill("competitor");
-  assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should find available tools");
-  await page.locator("#whGlobalSearch").fill("Zoho CRM");
-  assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should index individual providers from the worldwide directory");
   await page.waitForFunction(() => document.getElementById("enterpriseTotalCount")?.textContent.trim() === "223");
   const providerLinks = page.locator("#enterpriseAppDirectory a[href^='https://']");
   assert.equal(await providerLinks.count(), 213, "All 213 official provider websites are rendered separately from ten WORLDHUB workspaces");
