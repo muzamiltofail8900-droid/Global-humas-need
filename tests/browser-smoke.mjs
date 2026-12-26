@@ -138,6 +138,14 @@ try {
   await page.locator("#whCalc").click();
   await page.waitForFunction(() => document.querySelector("#whRoomResult")?.textContent.includes("25.0000%"));
   await page.locator("#whRoomBack").click();
+  await page.locator('#whRoomToolGrid [data-room-tool="ohlc-quality"]').click();
+  await page.locator("#whOhlcExample").click();
+  await page.locator("#whOhlcCheck").click();
+  await page.waitForFunction(() => document.querySelector("#whOhlcResult")?.textContent.includes("Issues found: 0"));
+  await page.locator("#whOhlcCsv").fill("Date,Open,High,Low,Close\\n2026-01-01,100,95,98,105\\n2026-01-01,105,110,103,107");
+  await page.locator("#whOhlcCheck").click();
+  await page.waitForFunction(() => document.querySelector("#whOhlcResult")?.textContent.includes("duplicate date") && document.querySelector("#whOhlcResult")?.textContent.includes("High is below"));
+  await page.locator("#whRoomBack").click();
   await page.locator('#whRoomToolGrid [data-room-tool="csv-to-json"]').click();
   await page.locator("#whCsv").fill("name,value\nalpha,12\nbeta,18");
   await page.locator("#whCalc").click();
