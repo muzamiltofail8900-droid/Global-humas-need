@@ -14,7 +14,8 @@ const APP_SHELL = [
   "./icon.svg",
   "./health.html",
   "./support.html",
-  "./privacy.html"
+  "./privacy.html",
+  "./partners.html"
 ];
 
 self.addEventListener("install", event => {
