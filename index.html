@@ -1127,6 +1127,34 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
    <h3>Practice activity</h3><p class="wh-trade-muted">A local record of simulated buys and sells.</p>
    <div style="overflow:auto;max-height:260px"><table class="wh-trade-table"><thead><tr><th>Time</th><th>Action</th><th>Instrument</th><th>Units</th></tr></thead><tbody id="whPaperHistory"><tr><td colspan="4">No practice activity yet.</td></tr></tbody></table></div>
   </article>
+
+  <article class="wh-trade-panel" id="whTradingDeveloperStudio" style="grid-column:span 12">
+   <h3>🧑‍💻 Trading Developer Studio</h3>
+   <p class="wh-trade-muted">Create and save your own strategy source code, download it, and test a built-in moving-average example against a clearly labelled synthetic dataset. Your code is not sent to a broker and this workspace cannot place live orders.</p>
+   <div class="wh-trade-tabs" role="group" aria-label="Choose code template">
+    <button type="button" data-wh-template="python" aria-pressed="true">Python strategy template</button>
+    <button type="button" data-wh-template="javascript" aria-pressed="false">JavaScript template</button>
+   </div>
+   <label class="wh-trade-label" for="whTradingCode">Strategy source editor</label>
+   <textarea id="whTradingCode" spellcheck="false" autocapitalize="off" autocomplete="off" class="wh-trade-field" style="min-height:290px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;tab-size:4" aria-label="Trading strategy source code"></textarea>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+    <button type="button" class="wh-trade-btn" id="whTradingSaveCode">Save code locally</button>
+    <button type="button" class="wh-trade-btn secondary" id="whTradingDownloadCode">Download source</button>
+    <button type="button" class="wh-trade-btn secondary" id="whTradingResetCode">Restore template</button>
+   </div>
+   <p id="whTradingCodeStatus" class="wh-trade-muted" role="status" aria-live="polite" style="margin-top:8px">Your source stays in this browser unless you download it.</p>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px">
+    <label class="wh-trade-label">Fast moving average<input id="whBtFast" class="wh-trade-field" type="number" min="2" max="30" value="5"></label>
+    <label class="wh-trade-label">Slow moving average<input id="whBtSlow" class="wh-trade-field" type="number" min="3" max="60" value="15"></label>
+    <div style="align-self:end"><button type="button" class="wh-trade-btn" id="whTradingBacktest">Run sample backtest</button></div>
+   </div>
+   <div id="whTradingBacktestResult" class="wh-trade-market-list" aria-live="polite">
+    <div class="wh-trade-market"><strong>Dataset</strong><span>Not run yet</span></div>
+    <div class="wh-trade-market"><strong>Strategy</strong><span>Moving-average crossover example</span></div>
+    <div class="wh-trade-market"><strong>Execution</strong><span>Local simulation only</span></div>
+   </div>
+   <p class="wh-trade-disclaimer"><strong>Backtest limitations:</strong> The built-in test uses generated sample prices, not historical exchange data. It ignores fees, spreads, taxes, slippage and liquidity. Past or simulated results do not predict future outcomes. The editor is a code workspace and download tool; arbitrary user code is not executed in this page.</p>
+  </article>
   <article class="wh-trade-panel" style="grid-column:span 12">
    <h3>Learn before you practise</h3><p class="wh-trade-muted">Short learning paths and trusted public education resources. These links are educational; they are not endorsements of a broker or a trading strategy.</p>
    <div class="wh-trade-market-list">
@@ -3281,6 +3309,45 @@ body.tool-mode>main>section.tool-active .operations-frame-wrap{overflow:hidden!i
   chart.src="https://s.tradingview.com/widgetembed/?symbol="+encodeURIComponent(symbol)+"&interval=D&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=F1F3F6&theme=light&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en";
  }));
  render();
+})();
+</script>
+
+<script id="worldhub-trading-developer-js">
+(()=> {
+ const root=document.getElementById("whTradingDeveloperStudio");if(!root||root.dataset.ready==="1")return;root.dataset.ready="1";
+ const $=id=>document.getElementById(id),store="worldhub-trading-source-v1";
+ const templates={
+ python:'# WORLDHUB strategy research template - educational example only\n# This source is editable and downloadable; this page does not execute it.\n\ndef moving_average(values, window):\n    if window <= 0 or len(values) < window:\n        return []\n    return [sum(values[i-window:i]) / window for i in range(window, len(values)+1)]\n\ndef generate_signal(fast_average, slow_average):\n    if fast_average > slow_average:\n        return "WATCH_UPTREND"\n    if fast_average < slow_average:\n        return "WATCH_DOWNTREND"\n    return "NO_SIGNAL"\n\n# Connect only to a licensed data source in a properly reviewed environment.\n# Never place live orders from this educational template.\n',
+ javascript:'// WORLDHUB strategy research template - educational example only\n// This source is editable and downloadable; this page does not execute it.\nfunction movingAverage(values, windowSize) {\n  if (windowSize <= 0 || values.length < windowSize) return [];\n  return values.slice(windowSize - 1).map((_, index) => {\n    const window = values.slice(index, index + windowSize);\n    return window.reduce((sum, value) => sum + value, 0) / windowSize;\n  });\n}\n\nfunction generateSignal(fastAverage, slowAverage) {\n  if (fastAverage > slowAverage) return "WATCH_UPTREND";\n  if (fastAverage < slowAverage) return "WATCH_DOWNTREND";\n  return "NO_SIGNAL";\n}\n\n// Educational template only: no broker connection or live order execution.\n'
+ };
+ let lang="python";
+ let code=templates.python;
+ try{const saved=JSON.parse(localStorage.getItem(store)||"null");if(saved&&templates[saved.lang]&&typeof saved.code==="string"){lang=saved.lang;code=saved.code}}catch{}
+ const editor=$("whTradingCode");editor.value=code;
+ function status(t){$("whTradingCodeStatus").textContent=t}
+ function choose(l){lang=l;root.querySelectorAll("[data-wh-template]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.whTemplate===l)));editor.value=templates[l];status("Template loaded. Save or download your edited source when ready.")}
+ root.querySelectorAll("[data-wh-template]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.whTemplate)));
+ $("whTradingSaveCode").addEventListener("click",()=>{try{localStorage.setItem(store,JSON.stringify({lang,code:editor.value}));status("Saved locally in this browser. No code was uploaded.")}catch{status("Could not save locally. Use Download source to keep a copy.")}});
+ $("whTradingDownloadCode").addEventListener("click",()=>{const ext=lang==="python"?"py":"js",blob=new Blob([editor.value],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="worldhub-strategy-template."+ext;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);status("Source download prepared.")});
+ $("whTradingResetCode").addEventListener("click",()=>{editor.value=templates[lang];status("Starter template restored in the editor. Save if you want to keep it.")});
+ $("whTradingBacktest").addEventListener("click",()=>{
+  const fast=Number($("whBtFast").value),slow=Number($("whBtSlow").value),out=$("whTradingBacktestResult");
+  if(!Number.isInteger(fast)||!Number.isInteger(slow)||fast<2||slow<=fast||slow>60){out.innerHTML='<div class="wh-trade-market"><strong>Invalid settings</strong><span>Choose whole numbers: fast 2 or more, slow greater than fast and at most 60.</span></div>';return}
+  // Deterministic synthetic prices, explicitly not exchange history or quotes.
+  const prices=Array.from({length:240},(_,i)=>100+i*.045+Math.sin(i/7)*2.4+Math.sin(i/19)*3.1+Math.cos(i/3.9)*.65);
+  const avg=(arr,end,n)=>{let sum=0;for(let k=end-n+1;k<=end;k++)sum+=arr[k];return sum/n};
+  let cash=10000,units=0,orders=0;
+  for(let i=slow;i<prices.length;i++){
+   const f=avg(prices,i,fast),sl=avg(prices,i,slow);
+   const prevF=avg(prices,i-1,fast),prevS=avg(prices,i-1,slow);
+   if(prevF<=prevS&&f>sl&&units===0){units=cash/prices[i];cash=0;orders++}
+   else if(prevF>=prevS&&f<sl&&units>0){cash=units*prices[i];units=0;orders++}
+  }
+  const finalValue=cash+units*prices[prices.length-1],pct=(finalValue/10000-1)*100;
+  const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(n);
+  const pctText=(pct>=0?"+":"")+pct.toFixed(2)+"%";
+  out.innerHTML='<div class="wh-trade-market"><strong>Final sample value</strong><span>'+money(finalValue)+'</span></div><div class="wh-trade-market"><strong>Sample return</strong><span>'+pctText+'</span></div><div class="wh-trade-market"><strong>Closed/open actions</strong><span>'+orders+' simulated signals</span></div><div class="wh-trade-market"><strong>Data source</strong><span>240 generated synthetic prices · not live or historical data</span></div>';
+ });
 })();
 </script>
 </body>
