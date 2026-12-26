@@ -2191,12 +2191,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
  function close(){clearTimeout(loadTimer);shell.classList.remove("is-open");frame.src="about:blank";frame.style.display="block";blocked.hidden=true;blocked.style.display="none";document.body.style.overflow="";current="";backStack=[];forwardStack=[];syncNav();status.textContent="Ready"}
  function stepBack(){if(!backStack.length)return;forwardStack.push(current);const p=backStack.pop();show(p,false);syncNav()}
  function stepNext(){if(!forwardStack.length)return;backStack.push(current);const n=forwardStack.pop();show(n,false);syncNav()}
- document.addEventListener("click",event=>{
-  const link=event.target.closest&&event.target.closest("a[href]");if(!link)return;
-  const u=safeUrl(link.href);if(!u||u.origin===location.origin)return;
-  if(link.hasAttribute("download"))return;
-  event.preventDefault();event.stopImmediatePropagation();show(u.href);
- },true);
+ // Provider links use ordinary browser navigation, not an embedded viewer.
  document.addEventListener("worldhub:open-platform",event=>{if(event.detail&&event.detail.url)show(event.detail.url)});
  continueBtn.addEventListener("click",()=>{if(current)location.assign(current)});
  document.getElementById("whViewerClose").addEventListener("click",close);
