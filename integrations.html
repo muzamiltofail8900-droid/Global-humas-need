@@ -30,7 +30,7 @@
 <section class="card wide"><div class="steps">
 <div class="step"><strong>10 / 10 public tables protected</strong><span>Row-level security is enabled on every public application table checked in this audit.</span></div>
 <div class="step"><strong>Private messaging access scoped</strong><span>Message reads are limited to sender and recipient. Recipients have update permission only for the read timestamp.</span></div>
-<div class="step"><strong>Owner-scoped records</strong><span>Saved items, reports, profile changes and cloud backup records use user-ownership checks; admin moderation uses app metadata roles.</span></div>
+<div class="step"><strong>Backup privileges hardened</strong><span>Removed anonymous access and unnecessary TRUNCATE, TRIGGER and REFERENCES privileges from cloud-backup tables; authenticated users retain owner-scoped CRUD only.</span></div>
 </div><p class="muted" style="margin:13px 0 0">Supabase security, performance and health checks completed with no findings at the time of this review. This is a point-in-time database audit, not a guarantee against every application or provider risk.</p></section>
 <div class="section-head"><h2>External activation requirements</h2><span class="muted">Only required where an outside provider controls access</span></div>
 <section class="card wide"><div class="steps">
