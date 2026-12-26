@@ -575,6 +575,112 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
 }
 </style>
 
+
+<style id="worldhub-graphic-navigation-v4">
+/* Color-rich, premium graphical navigation */
+#worldhubSiteHeader.worldhub-topbar{
+ background:
+  radial-gradient(ellipse at 5% 0%,rgba(20,184,166,.15),transparent 35%),
+  radial-gradient(ellipse at 95% 5%,rgba(139,92,246,.14),transparent 34%),
+  linear-gradient(120deg,#ffffff 0%,#f7faff 52%,#fff8fc 100%)!important;
+ border:1px solid rgba(202,216,235,.85)!important;
+ border-bottom:3px solid transparent!important;
+ border-image:linear-gradient(90deg,#06b6a4,#3b82f6,#8b5cf6,#ec4899) 1!important;
+ border-radius:0 0 25px 25px!important;
+ box-shadow:0 15px 38px rgba(37,62,105,.13),inset 0 1px rgba(255,255,255,.9)!important;
+}
+#worldhubSiteHeader>.brand .mark{
+ position:relative!important;overflow:hidden!important;
+ background:linear-gradient(145deg,#00b8a9 0%,#2676e8 52%,#9b4de0 100%)!important;
+ box-shadow:0 12px 26px rgba(61,104,218,.28),inset 0 1px 0 rgba(255,255,255,.45)!important;
+}
+#worldhubSiteHeader>.brand .mark:after{
+ content:"";position:absolute;width:38px;height:38px;right:-12px;top:-13px;
+ border:5px solid rgba(255,255,255,.35);border-radius:50%;
+}
+#worldhubSiteHeader>.brand>span:last-child{
+ filter:drop-shadow(0 3px 7px rgba(48,86,150,.10))!important;
+}
+#worldhubSiteHeader .worldhub-main-nav{
+ gap:10px!important;padding:14px 12px 4px!important;
+ border-top:1px solid rgba(201,215,234,.8)!important;
+}
+#worldhubSiteHeader .worldhub-main-nav>a,
+#worldhubSiteHeader .worldhub-main-nav>.menu-group>summary{
+ position:relative!important;gap:8px!important;overflow:hidden!important;
+ min-height:48px!important;padding:12px 17px!important;
+ border:1px solid rgba(198,211,232,.9)!important;border-radius:15px!important;
+ background:linear-gradient(145deg,#fff 0%,#f4f7ff 100%)!important;
+ color:#293c5d!important;font-size:14px!important;font-weight:850!important;
+ box-shadow:0 4px 12px rgba(37,60,100,.06),inset 0 1px 0 #fff!important;
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important;
+}
+#worldhubSiteHeader .worldhub-main-nav>a:before,
+#worldhubSiteHeader .worldhub-main-nav>.menu-group>summary:before{
+ display:inline-grid;place-items:center;width:27px;height:27px;flex:0 0 27px;
+ border-radius:9px;font-size:15px;line-height:1;
+ background:linear-gradient(135deg,#d9f7f2,#e5eaff);
+}
+#worldhubSiteHeader .worldhub-main-nav>a.nav-home:first-child:before{content:"⌂";color:#087e8b;font-size:21px}
+#worldhubSiteHeader .worldhub-main-nav>.menu-group:nth-of-type(1)>summary:before{content:"🌐";background:linear-gradient(135deg,#d8f7f1,#dceaff)}
+#worldhubSiteHeader .worldhub-main-nav>.menu-group:nth-of-type(2)>summary:before{content:"✦";color:#a05bd5;background:linear-gradient(135deg,#f3e5ff,#e2eaff)}
+#worldhubSiteHeader .worldhub-main-nav>.menu-group:nth-of-type(3)>summary:before{content:"✧";color:#c06a27;background:linear-gradient(135deg,#fff0d9,#ffe2ec)}
+#worldhubSiteHeader .worldhub-main-nav>a[href*="partners"]:before{content:"♧";color:#16865c;background:linear-gradient(135deg,#dcfce7,#d8f7f2)}
+#worldhubSiteHeader .worldhub-main-nav>a[href*="support"]:before{content:"ⓘ";color:#3569c9;background:linear-gradient(135deg,#dbeafe,#ede9fe)}
+#worldhubSiteHeader .worldhub-main-nav>.wh-account-menu>summary:before{content:"◉";color:#8b4dc4;background:linear-gradient(135deg,#f3e8ff,#ffe4f1)}
+#worldhubSiteHeader .worldhub-main-nav>a:hover,
+#worldhubSiteHeader .worldhub-main-nav>.menu-group>summary:hover,
+#worldhubSiteHeader .worldhub-main-nav>.menu-group[open]>summary{
+ transform:translateY(-2px)!important;
+ background:linear-gradient(115deg,#e4fbf7 0%,#edf1ff 55%,#f9eaff 100%)!important;
+ border-color:#9db9ed!important;color:#244f9b!important;
+ box-shadow:0 9px 20px rgba(59,92,164,.14)!important;
+}
+#worldhubSiteHeader .worldhub-main-nav>.menu-group[open]>summary{border-radius:15px 15px 11px 11px!important}
+#worldhubSiteHeader .worldhub-main-nav .menu-panel{
+ top:calc(100% + 11px)!important;min-width:275px!important;
+ padding:12px!important;border:1px solid rgba(190,207,233,.95)!important;
+ border-radius:19px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(244,248,255,.98))!important;
+ box-shadow:0 22px 55px rgba(30,53,94,.2)!important;
+ backdrop-filter:blur(18px)!important;
+}
+#worldhubSiteHeader .worldhub-main-nav .menu-panel>a{
+ position:relative!important;gap:10px!important;min-height:47px!important;
+ padding:11px 13px!important;border-radius:12px!important;
+ color:#304564!important;font-size:13px!important;font-weight:750!important;
+ transition:background .16s ease,transform .16s ease!important;
+}
+#worldhubSiteHeader .worldhub-main-nav .menu-panel>a:before{
+ content:"";width:8px;height:8px;flex:0 0 8px;border-radius:50%;
+ background:linear-gradient(135deg,#12b8a6,#5278ed,#a45be0);
+ box-shadow:0 0 0 4px rgba(82,120,237,.09);
+}
+#worldhubSiteHeader .worldhub-main-nav .menu-panel>a:hover{
+ transform:translateX(3px)!important;
+ background:linear-gradient(100deg,#e4faf5,#edf1ff,#f8eaff)!important;
+ color:#3159a8!important;
+}
+#worldhubSiteHeader .worldhub-main-nav>.wh-account-menu[open] .menu-panel{left:auto!important;right:0!important}
+@media(max-width:820px){
+ #worldhubSiteHeader.worldhub-topbar{border-radius:0 0 19px 19px!important}
+ #worldhubSiteHeader .worldhub-main-nav{padding:11px 3px 3px!important;gap:7px!important}
+ #worldhubSiteHeader .worldhub-main-nav>a,
+ #worldhubSiteHeader .worldhub-main-nav>.menu-group>summary{min-height:43px!important;padding:9px 12px!important;border-radius:13px!important;font-size:12px!important}
+ #worldhubSiteHeader .worldhub-main-nav>a:before,
+ #worldhubSiteHeader .worldhub-main-nav>.menu-group>summary:before{width:23px;height:23px;flex-basis:23px;font-size:13px}
+ #worldhubSiteHeader .worldhub-main-nav .menu-panel{min-width:min(275px,88vw)!important;border-radius:16px!important}
+}
+@media(max-width:440px){
+ #worldhubSiteHeader.worldhub-main-nav{gap:6px!important}
+ #worldhubSiteHeader .worldhub-main-nav>a,
+ #worldhubSiteHeader .worldhub-main-nav>.menu-group>summary{padding:8px 10px!important;font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #worldhubSiteHeader .worldhub-main-nav *{transition:none!important}
+}
+</style>
+
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
