@@ -21,7 +21,7 @@ try {
   assert.equal(await page.locator("body").evaluate(el => el.classList.contains("dashboard-mode")), true);
 
   for (const route of routes) {
-    await page.goto(base + "/#tool=" + encodeURIComponent(route.key), { waitUntil: "domcontentloaded" });
+    await page.goto(base + "/?routecheck=" + encodeURIComponent(route.key) + "#tool=" + encodeURIComponent(route.key), { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.classList.contains("tool-mode"), null, { timeout: 8000 });
     const state = await page.evaluate(({ section, child }) => {
       const dashboard = document.getElementById("homeDashboard");
@@ -43,7 +43,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
   await page.locator("#homeDashboard").waitFor({ state: "visible" });
-  await page.goto(base + "/#tool=globalSoftwareCenter", { waitUntil: "domcontentloaded" });
+  await page.goto(base + "/?mobilecheck=1#tool=globalSoftwareCenter", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.body.classList.contains("tool-mode"));
   assert.equal(await page.locator("#globalSoftwareCenter").isVisible(), true);
   if (failures.length) throw new Error("Browser JavaScript errors: " + failures.join(" | "));
