@@ -42,12 +42,19 @@ try {
   assert.deepEqual(failures, [], "Search interactions should not throw browser errors");
   const navToolKeys = await page.locator(".portal-nav [data-open-tool]").evaluateAll(nodes => nodes.map(node => node.dataset.openTool));
   for (const key of navToolKeys) assert.ok(routes.some(route => route.key === key), `Navigation item ${key} has no workspace route`);
+  const menuRouteKeys = new Set(navToolKeys);
+  for (const route of routes) {
+    if (route.key === "adminPanel" || route.key === "crypto") continue;
+    assert.ok(menuRouteKeys.has(route.key), `Workspace ${route.key} must be reachable from a homepage menu`);
+  }
+  const releaseOne = page.locator('.portal-nav details.menu-group').filter({ hasText: "New & Updated · Release 01" });
+  assert.equal(await releaseOne.locator('.menu-panel [data-open-tool]').count(), 10, "Release 01 contains exactly ten menu workspaces");
   assert.ok(await page.getByText("Official Websites Directory · 213", { exact: true }).count() > 0, "Official website directory is clearly listed in the menu");
   await page.locator('.portal-nav [data-open-tool="globalSoftwareCenter"]').first().evaluate(el => el.click());
   await page.locator("#globalSoftwareCenter").waitFor({ state: "visible" });
-  await page.waitForFunction(() => document.getElementById("enterpriseTotalCount")?.textContent.trim() === "213");
+  await page.waitForFunction(() => document.getElementById("enterpriseTotalCount")?.textContent.trim() === "223");
   const providerLinks = page.locator("#enterpriseAppDirectory a[href^='https://']");
-  assert.equal(await providerLinks.count(), 213, "All 213 official provider websites are rendered");
+  assert.equal(await providerLinks.count(), 213, "All 213 official provider websites are rendered separately from ten WORLDHUB workspaces");
   assert.equal(await providerLinks.evaluateAll(nodes => nodes.every(node => node.rel.includes("noopener") && node.rel.includes("noreferrer"))), true, "External provider links use safe rel attributes");
 
   for (const route of routes) {
