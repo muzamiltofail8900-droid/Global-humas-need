@@ -726,7 +726,7 @@ body.tool-mode main>section.tool-active{display:block!important}
    <div class="head"><div><div class="eyebrow">WORLDHUB · Universal software access</div><h2>Discover &amp; launch software</h2><p>Search this curated directory or search the wider web for software not listed here.</p></div></div>
    <div class="enterprise-controls"><input class="field" id="universalSoftwareSearch" type="search" placeholder="Find software by name or task…" aria-label="Search software"><select class="field" id="universalSoftwareCategory" aria-label="Filter software category"><option value="all">All software categories</option></select><button class="btn small" id="universalWebSearch" type="button">Search wider web ↗</button></div>
    <p class="status" id="universalSoftwareCount" aria-live="polite"></p><div class="grid" id="universalSoftwareResults" style="grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px"></div>
-   <div class="notice" style="margin-top:14px">Use <strong>Open official platform</strong> to launch the service in a new tab. Many providers block embedded previews, so direct launch is the reliable option. Sign-in, paid plans and permissions remain with each provider.</div>
+   <div class="notice" style="margin-top:14px">Choose <strong>Open official platform</strong> to open the provider in WORLDHUB’s same tab. Providers that block embedded previews use a secure same-tab handoff. Sign-in, paid plans and permissions remain with each provider. Sign-in, paid plans and permissions remain with each provider.</div>
    <div id="universalSoftwarePreview" hidden style="margin-top:16px"><div class="head"><div><h3 id="universalSoftwarePreviewTitle">Software workspace</h3><p id="universalSoftwarePreviewNote">External app preview</p></div><button class="btn secondary small" type="button" id="universalSoftwareClose">Close preview</button></div><div style="height:min(72vh,760px);min-height:420px;border:1px solid #dce4ef;border-radius:14px;overflow:hidden;background:#fff"><iframe id="universalSoftwareFrame" title="External software preview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads" style="width:100%;height:100%;border:0"></iframe></div></div>
   </section>
   <div class="enterprise-disclaimer"><strong>How this directory works</strong><p>WORLDHUB's own modules open inside this dashboard. Third-party services open their official websites. Their proprietary source code, private customer data, paid features and APIs are not copied; connections require each provider's permission, credentials and applicable licensing.</p></div>
@@ -2214,11 +2214,20 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
    if(!seen.has(key)||label.length>seen.get(key).title.length)seen.set(key,{key,title:label,icon:icons[key]||"◈",category:el.closest(".menu-group")?.querySelector("summary")?.innerText?.trim()||"WORLDHUB tools",hay:normal(label+" "+key)});
   });
   const extra=[...document.querySelectorAll("#worldwideToolsMenuCategories [data-worldwide-category]")];
-  extra.forEach(el=>{const title=(el.innerText||"").trim();const key="globalSoftwareCenter";const category=el.dataset.worldwideCategory||"all";const id="category:"+normal(category);if(!seen.has(id))seen.set(id,{key,title,icon:"🌐",category:"Worldwide platform category",hay:normal(title+" "+category+" worldwide platforms")})});
+  extra.forEach(el=>{const title=(el.innerText||"").trim();const key="globalSoftwareCenter";const category=el.dataset.worldwideCategory||"all";const id="category:"+normal(category);if(!seen.has(id))seen.set(id,{key,title,icon:"🌐",category:"Worldwide platform category",hay:normal(title+" "+category+" worldwide platforms"),element:el})});
+  // Index all curated external providers, including the full 213-entry directory.
+  document.querySelectorAll("#enterpriseAppDirectory a[href],#universalSoftwareResults a[href]").forEach(el=>{
+   const card=el.closest(".enterprise-app,.tile,article")||el.parentElement;
+   const title=card?.querySelector("h3,h4,strong")?.textContent?.trim()||el.textContent.trim();
+   const description=card?.innerText||title;
+   const host=(()=>{try{return new URL(el.href,location.href).hostname}catch{return ""}})();
+   const id="provider:"+normal(title+" "+host);
+   if(title&&!seen.has(id))seen.set(id,{key:"provider",title,icon:"↗",category:"Official provider · "+host,hay:normal(title+" "+description+" "+host),element:el});
+  });
   return [...seen.values()];
  }
  let index=collect();
- function openItem(item){if(!item)return;input.value="";results.hidden=true;shortcuts.hidden=false;meta.textContent="Browse tools from the top menu, or start typing to search the whole website.";const target=[...document.querySelectorAll('[data-open-tool]')].find(el=>el.dataset.openTool===item.key&&(item.title===" "||normal(el.innerText).includes(normal(item.title).slice(0,18))))||document.querySelector('[data-open-tool="'+item.key+'"]');if(target)target.click()}
+ function openItem(item){if(!item)return;input.value="";results.hidden=true;shortcuts.hidden=false;meta.textContent="Browse tools from the top menu, or start typing to search the whole website.";if(item.element){item.element.click();return}const target=[...document.querySelectorAll('[data-open-tool]')].find(el=>el.dataset.openTool===item.key&&(item.title===" "||normal(el.innerText).includes(normal(item.title).slice(0,18))))||document.querySelector('[data-open-tool="'+item.key+'"]');if(target)target.click()}
  function render(){
   index=collect();const q=normal(input.value);results.replaceChildren();
   if(!q){results.hidden=true;shortcuts.hidden=false;meta.textContent="Browse tools from the top menu, or start typing to search the whole website.";return}
