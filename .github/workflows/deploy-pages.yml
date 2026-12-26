@@ -63,7 +63,7 @@ jobs:
                   if tag == "script" and self.active:
                       self.scripts.append("".join(self.current))
                       self.active = False
-          for filename in ("index.html", "operations.html", "workhub.html", "enterprise.html", "health.html"):
+          for filename in ("index.html", "operations.html", "workhub.html", "enterprise.html", "health.html", "partners.html"):
               parser = InlineScripts()
               parser.feed(Path(filename).read_text(encoding="utf-8"))
               if not parser.scripts:
@@ -77,6 +77,7 @@ jobs:
           node --check /tmp/workhub.js
           node --check /tmp/enterprise.js
           node --check /tmp/health.js
+          node --check /tmp/partners.js
           node --check sw.js
 
       - name: Configure GitHub Pages
