@@ -206,18 +206,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(max-width:440px){.worldhub-topbar .mark{width:38px;height:38px}.worldhub-main-nav{gap:1px}.worldhub-main-nav>a,.worldhub-main-nav>.menu-group>summary{padding:9px 10px;font-size:11px}.worldhub-main-nav .menu-panel{top:105px}}
 </style>
 <style id="worldhub-final-workspace-visibility">
-/* One parent dashboard owns all workspace panels; never hide its ancestor. */
+/* Workspace panels are siblings of the dashboard under main. */
 body.tool-mode main>.hero,
 body.tool-mode main>#worldhubBuildNotice{display:none!important}
-body.tool-mode main>section#homeDashboard{display:block!important;visibility:visible!important;opacity:1!important}
-body.tool-mode main>section#homeDashboard>section:not(.tool-active){display:none!important;visibility:hidden!important}
-body.tool-mode main>section#homeDashboard>section.tool-active{display:block!important;visibility:visible!important;opacity:1!important}
-body.tool-mode #homeDashboard>section.tool-active .workspace-back{display:flex!important}
-body.tool-mode #homeDashboard>section.tool-active .tool-subactive{display:block!important;visibility:visible!important}
-body.dashboard-mode main>#homeDashboard{display:block!important;visibility:visible!important}
-body.dashboard-mode main>#homeDashboard>section{display:block}
+body.tool-mode main>section#homeDashboard{display:none!important}
+body.tool-mode main>section:not(.tool-active){display:none!important}
+body.tool-mode main>section.tool-active{display:block!important;visibility:visible!important;opacity:1!important}
+body.tool-mode main>section.tool-active .workspace-back{display:flex!important}
+body.tool-mode main>section.tool-active .tool-subactive{display:block!important;visibility:visible!important}
+body.dashboard-mode main>section#homeDashboard{display:block!important;visibility:visible!important}
+body.dashboard-mode main>section:not(#homeDashboard){display:none!important}
 body.dashboard-mode main>.hero{display:grid!important}
 body.dashboard-mode main>#worldhubBuildNotice{display:flex!important}
+body.tool-mode #businessSuite .suite-card{display:none!important}
+body.tool-mode #businessSuite .suite-card.tool-subactive{display:block!important;visibility:visible!important}
 .worldhub-main-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .worldhub-main-nav .menu-group{position:relative}
 .worldhub-main-nav .menu-group>summary{cursor:pointer;list-style:none}
@@ -228,7 +230,7 @@ body.dashboard-mode main>#worldhubBuildNotice{display:flex!important}
 @media(max-width:820px){
  .worldhub-main-nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;max-width:100%;scrollbar-width:thin}
  .worldhub-main-nav .menu-panel{position:fixed;left:10px;right:10px;top:112px;max-height:65vh;white-space:normal}
- body.tool-mode main>#homeDashboard{padding-top:8px}
+ body.tool-mode main>section.tool-active{padding-top:8px}
 }
 </style>
 </head>
@@ -1888,7 +1890,7 @@ search.addEventListener("input",render);document.getElementById("worldWebClear")
   const body=document.body,main=document.querySelector("main"),home=document.getElementById("homeDashboard"),hero=document.querySelector("main>.hero");
   if(!main||!home)return;
   const hash=location.hash.match(/^#tool=([^&]+)$/);
-  const active=main.querySelector("#homeDashboard > section.tool-active");
+  const active=main.querySelector(":scope>section.tool-active");
   if(hash&&active)return;
   body.classList.remove("tool-mode");
   body.classList.add("dashboard-mode");
