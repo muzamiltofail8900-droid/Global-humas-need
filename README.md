@@ -1,3 +1,7 @@
+### Homepage navigation cleanup — 26 December 2026
+- Removed the complete `Business & Productivity` and `Community & Workspace` dropdown menus from the homepage navigation; browser tests assert both remain absent.
+- Bumped the service-worker shell cache to `worldhub-cache-v91` so returning visitors receive the updated navigation.
+
 # WORLDHUB
 
 WORLDHUB is an early-stage web/PWA platform for exploring business, learning, careers, travel, technology and community categories.
