@@ -153,13 +153,41 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           python - <<'PY'
-          import re
+          from html.parser import HTMLParser
           from pathlib import Path
-          html = Path("index.html").read_text()
-          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
-          if not scripts:
+
+          class InlineScriptExtractor(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.active = False
+                  self.current = []
+                  self.scripts = []
+
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() != "script":
+                      return
+                  attributes = dict(attrs)
+                  script_type = (attributes.get("type") or "").lower()
+                  is_javascript = script_type in ("", "text/javascript", "application/javascript", "module")
+                  if not attributes.get("src") and is_javascript:
+                      self.active = True
+                      self.current = []
+
+              def handle_data(self, data):
+                  if self.active:
+                      self.current.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.active:
+                      self.scripts.append("".join(self.current))
+                      self.current = []
+                      self.active = False
+
+          parser = InlineScriptExtractor()
+          parser.feed(Path("index.html").read_text())
+          if not parser.scripts:
               raise SystemExit("No inline app script found")
-          Path("/tmp/worldhub-inline.js").write_text("\n".join(scripts))
+          Path("/tmp/worldhub-inline.js").write_text("\n".join(parser.scripts))
           PY
           node --check /tmp/worldhub-inline.js
           node --check sw.js
