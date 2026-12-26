@@ -180,7 +180,7 @@ jobs:
                               for marker in (b"forgotPasswordBtn", b"Paper Portfolio Simulator", b'id="whRoomToolCount">31</strong>'):
                                   if marker not in body:
                                       raise RuntimeError("Hosted dashboard is stale: " + marker.decode())
-                          elif route == "/sw.js" and b'CACHE_PREFIX + "v110"' not in body:
+                          elif route == "/sw.js" and b'CACHE_PREFIX + "v111"' not in body:
                               raise RuntimeError("Hosted service worker cache is stale")
                       last = None
                       break
