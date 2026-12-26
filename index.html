@@ -737,6 +737,30 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
 </style>
 
 <!-- WORLDHUB mobile workspace stage: mount main at body level for true viewport centering -->
+<!-- WORLDHUB performance optimization: defer off-screen dashboard rendering -->
+<style id="worldhub-performance-optimization-v1">
+/* Keep the first screen responsive; render long dashboard panels as they approach view. */
+#homeDashboard>section:nth-of-type(n+5){
+  content-visibility:auto;
+  contain-intrinsic-size:auto 560px;
+}
+#homeDashboard .dashboard-tool,
+#homeDashboard .wh-room-card{
+  -webkit-tap-highlight-color:transparent;
+}
+#homeDashboard img{
+  max-width:100%;
+  height:auto;
+}
+@media (prefers-reduced-motion:reduce){
+  #homeDashboard *,#homeDashboard *::before,#homeDashboard *::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
 </head>
 <body class="dashboard-mode">
 <div class="wrap">
