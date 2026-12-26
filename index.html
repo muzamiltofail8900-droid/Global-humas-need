@@ -1068,15 +1068,15 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
 #worldhub-trading-center .wh-room-hero h2{margin:8px 0;font-size:clamp(28px,4vw,42px);letter-spacing:-.04em}
 #worldhub-trading-center .wh-room-hero p{max-width:780px;color:#d9e8f0;line-height:1.7}
 #worldhub-trading-center .wh-room-pill{display:inline-flex;padding:7px 10px;border:1px solid #ffffff40;border-radius:999px;color:#eaf8f7;font-size:10px;font-weight:850;letter-spacing:.08em}
-#worldhub-trading-center .wh-room-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;margin-top:15px;align-items:start}
+#worldhub-trading-center .wh-room-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:15px;align-items:start}
 #worldhub-trading-center .wh-room-sidebar,#worldhub-trading-center .wh-room-main{min-width:0;border:1px solid #dce6ee;border-radius:17px;background:#fff;box-shadow:0 8px 24px #152c4509}
-#worldhub-trading-center .wh-room-sidebar{padding:14px;position:sticky;top:112px}
+#worldhub-trading-center .wh-room-sidebar{padding:14px;position:static;text-align:center}
 #worldhub-trading-center .wh-room-sidebar h3{margin:4px 8px 10px;font-size:13px}
-#worldhub-trading-center .wh-room-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#worldhub-trading-center .wh-room-filter{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #worldhub-trading-center .wh-room-filter button{border:1px solid #dce6ee;border-radius:9px;padding:7px 9px;background:#fff;color:#50647a;font-size:10px;font-weight:800}
 #worldhub-trading-center .wh-room-filter button[aria-pressed=true]{background:#eaf6f5;color:#087e8b;border-color:#9accc8}
-#worldhub-trading-center .wh-room-toolnav{display:grid;gap:5px;max-height:62vh;overflow:auto}
-#worldhub-trading-center .wh-room-toolnav button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;padding:9px;border:1px solid transparent;border-radius:10px;background:#fff;color:#31475f;font-size:11px;font-weight:750}
+#worldhub-trading-center .wh-room-toolnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;max-height:none;overflow:visible}
+#worldhub-trading-center .wh-room-toolnav button{display:flex;gap:9px;align-items:center;justify-content:center;width:100%;min-height:40px;text-align:center;padding:9px;border:1px solid #e3eaf1;border-radius:10px;background:#fff;color:#31475f;font-size:11px;font-weight:750}
 #worldhub-trading-center .wh-room-toolnav button:hover,#worldhub-trading-center .wh-room-toolnav button[aria-current=page]{background:#edf7f6;border-color:#cce5e2;color:#087e8b}
 #worldhub-trading-center .wh-room-main{padding:clamp(14px,2vw,22px);min-height:600px}
 #worldhub-trading-center .wh-room-search{display:flex;gap:8px;margin:14px 0}
@@ -1102,7 +1102,7 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(8,126,139,.09),transparent
 #worldhub-trading-center .wh-room-table td,#worldhub-trading-center .wh-room-table th{padding:8px;border-bottom:1px solid #e6edf2;text-align:left}
 #worldhub-trading-center .wh-room-warning{margin-top:14px;padding:12px;border:1px solid #e8d7a9;border-radius:11px;background:#fff9e9;color:#70551c;font-size:11px;line-height:1.65}
 #worldhub-trading-center .wh-room-back{display:inline-flex;margin-bottom:14px;border:1px solid #dce6ee;border-radius:9px;padding:8px 11px;background:#fff;color:#36516d;font-size:11px;font-weight:800}
-@media(max-width:900px){#worldhub-trading-center .wh-room-layout{grid-template-columns:1fr}#worldhub-trading-center .wh-room-sidebar{position:static}#worldhub-trading-center .wh-room-toolnav{display:flex;flex-wrap:wrap;max-height:none}#worldhub-trading-center .wh-room-toolnav button{width:auto;max-width:100%}}
+@media(max-width:900px){#worldhub-trading-center .wh-room-layout{grid-template-columns:minmax(0,1fr)}#worldhub-trading-center .wh-room-sidebar{position:static}#worldhub-trading-center .wh-room-toolnav{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}#worldhub-trading-center .wh-room-toolnav button{width:100%;max-width:none}}
 @media(max-width:600px){#worldhub-trading-center .wh-room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#worldhub-trading-center .wh-room-form{grid-template-columns:1fr}#worldhub-trading-center .wh-room-main{min-height:520px;padding:14px}#worldhub-trading-center .wh-room-card{min-height:128px;padding:11px}}
 </style>
 <div class="workspace-back"><strong>Trading Software &amp; Learning Room</strong><button class="btn secondary" type="button" data-dashboard-back>← Dashboard</button></div>
