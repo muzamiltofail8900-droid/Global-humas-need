@@ -35,20 +35,7 @@ try {
   assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should find available tools");
   await page.locator("#whGlobalSearch").fill("Zoho CRM");
   assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search should index individual providers from the worldwide directory");
-  await page.locator("#worldhubModuleCatalog, #worldwideToolsMenuCategories").first().evaluate(() => {
-    const host = document.querySelector("#worldwideToolsMenuCategories");
-    if (!host) throw new Error("Worldwide category index is unavailable");
-    for (const value of ["اردو تعلیم", "中文学习"]) {
-      const item = document.createElement("div");
-      item.dataset.worldwideCategory = value;
-      item.textContent = value;
-      host.append(item);
-    }
-  });
-  await page.locator("#whGlobalSearch").fill("اردو");
-  assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search must preserve and match Urdu script");
-  await page.locator("#whGlobalSearch").fill("中文");
-  assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search must preserve and match Chinese script");
+
   const providerResult = page.locator("#whSearchResults .wh-search-result").first();
   assert.ok(await providerResult.count() > 0, "Provider search result is available");
   assert.match(html, /function show\(value,push=true\)[\s\S]*?location\.assign\(u\.href\)/, "External providers must use secure top-level same-tab navigation");
@@ -74,6 +61,20 @@ try {
   const providerLinks = page.locator("#enterpriseAppDirectory a[href^='https://']");
   assert.equal(await providerLinks.count(), 213, "All 213 official provider websites are rendered separately from ten WORLDHUB workspaces");
   assert.equal(await providerLinks.evaluateAll(nodes => nodes.every(node => node.rel.includes("noopener") && node.rel.includes("noreferrer"))), true, "External provider links use safe rel attributes");
+  await page.locator("#worldwideToolsMenuCategories").evaluate(host => {
+    for (const value of ["اردو تعلیم", "中文学习"]) {
+      const item = document.createElement("a");
+      item.href = "#";
+      item.dataset.openTool = "globalSoftwareCenter";
+      item.dataset.worldwideCategory = value;
+      item.textContent = value;
+      host.append(item);
+    }
+  });
+  await page.locator("#whGlobalSearch").fill("اردو");
+  assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search must preserve and match Urdu script");
+  await page.locator("#whGlobalSearch").fill("中文");
+  assert.ok(await page.locator("#whSearchResults .wh-search-result").count() > 0, "Global search must preserve and match Chinese script");
 
   for (const route of routes) {
     await page.goto(base + "/?routecheck=" + encodeURIComponent(route.key) + "#tool=" + encodeURIComponent(route.key), { waitUntil: "domcontentloaded" });
