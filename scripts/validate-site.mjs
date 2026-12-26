@@ -3,7 +3,7 @@ import path from "node:path";
 import vm from "node:vm";
 
 const root = process.cwd();
-const required = ["index.html", "sw.js", "manifest.webmanifest", "icon.svg", "health.html", "support.html", "privacy.html", "partners.html", "integrations.html", "sitemap.xml", "robots.txt"];
+const required = ["index.html", "sw.js", "manifest.webmanifest", "icon.svg", "health.html", "support.html", "privacy.html", "partners.html", "integrations.html", "operations.html", "workhub.html", "enterprise.html", "payment-sandbox.html", "sitemap.xml", "robots.txt"];
 const errors = [];
 for (const file of required) if (!fs.existsSync(path.join(root, file))) errors.push("Missing required file: " + file);
 
