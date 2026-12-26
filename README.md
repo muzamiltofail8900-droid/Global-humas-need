@@ -107,3 +107,10 @@ Never commit passwords, API keys, service-role keys, payment secrets, bank-card 
 - Requires a freshly re-authenticated user session (last sign-in within five minutes), and performs server-side cleanup before deleting the authenticated user.
 - Never expose the service-role key in the browser. The endpoint validates the caller's bearer token and uses the server-side secret only inside the Edge Function.
 - Account deletion is irreversible. Test only with dedicated test accounts. The app does not delete device-only local notes.
+
+
+## Global commerce marketplace
+
+The public marketplace supports moderated product, service and business listings with category, city, country, optional price/currency and a secure HTTPS website link. Sellers save private drafts and submit them for moderator review; only approved listings are public. Buyers can search/filter the directory, save listings, report concerns and contact sellers through WORLDHUB messaging when the seller has a public username.
+
+The marketplace is a discovery and enquiry platform. Checkout, escrow, shipping fulfilment, seller payouts, tax handling and payment processing are not active. Do not represent a listing as verified, a sale as completed, or a payment as collected unless separately confirmed by the relevant authorised provider. The commerce metadata migration is tracked at `supabase/migrations/20261226175135_global_commerce_listing_metadata.sql`.
